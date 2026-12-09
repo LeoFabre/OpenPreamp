@@ -1,0 +1,10 @@
+{
+    "autodeskProduct": "Fusion360",
+    "type": "script",
+    "author": "nexus-preamp",
+    "description": {
+        "": "Main Module faceplate generator (parametric 480x176x3 mm plate, anodised aluminium)."
+    },
+    "supportedOS": "windows|mac",
+    "editEnabled": true
+}

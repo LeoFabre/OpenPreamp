@@ -1,0 +1,137 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-10-01T11:40:03",
+    "ignored_checks": [
+        {
+            "description": "Footprint has no courtyard defined",
+            "key": "missing_courtyard"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "key": "track_not_centered_on_via"
+        },
+        {
+            "description": "Tuning profile track geometries",
+            "key": "tuning_profile_track_geometries"
+        },
+        {
+            "description": "Footprint doesn't match symbol's footprint filters",
+            "key": "footprint_filters_mismatch"
+        },
+        {
+            "description": "PTH inside courtyard",
+            "key": "pth_inside_courtyard"
+        },
+        {
+            "description": "NPTH inside courtyard",
+            "key": "npth_inside_courtyard"
+        },
+        {
+            "description": "Footprint component type doesn't match footprint pads",
+            "key": "footprint_type_mismatch"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning"
+    ],
+    "kicad_version": "10.0.6",
+    "schematic_parity": [],
+    "source": "ctrl_motherboard_smd_reordered.kicad_pcb",
+    "unconnected_items": [],
+    "violations": [
+        {
+            "description": "Connexion de frein thermique à la zone incomplète (couche In2.Cu ; 2 rayons connectés à des ilots isolés)",
+            "items": [
+                {
+                    "description": "Zone [+5V] sur In2.Cu, priorité 0",
+                    "pos": {
+                        "x": 64.06,
+                        "y": 68.0
+                    },
+                    "uuid": "032cb082-a548-4f1e-bb67-b9a04c324c6d"
+                },
+                {
+                    "description": "Pad métallisé 3 [+5V] de J15",
+                    "pos": {
+                        "x": 218.81,
+                        "y": 121.56
+                    },
+                    "uuid": "eaba975c-b663-4cb3-a923-84663206403e"
+                }
+            ],
+            "severity": "error",
+            "type": "starved_thermal"
+        },
+        {
+            "description": "Connexion de frein thermique à la zone incomplète (couche In1.Cu ; 1 rayons connectés à des ilots isolés)",
+            "items": [
+                {
+                    "description": "Zone [GND] sur In1.Cu, priorité 0",
+                    "pos": {
+                        "x": 64.06,
+                        "y": 62.64
+                    },
+                    "uuid": "3e0e99e8-e992-4a20-8a83-c11207aebc57"
+                },
+                {
+                    "description": "Pad métallisé 6 [GND] de J10",
+                    "pos": {
+                        "x": 173.35,
+                        "y": 124.1
+                    },
+                    "uuid": "86f189e6-ca4d-43ab-ac05-d061ab1029a9"
+                }
+            ],
+            "severity": "error",
+            "type": "starved_thermal"
+        },
+        {
+            "description": "Connexion de frein thermique à la zone incomplète (couche In1.Cu ; 2 rayons connectés à des ilots isolés)",
+            "items": [
+                {
+                    "description": "Zone [GND] sur In1.Cu, priorité 0",
+                    "pos": {
+                        "x": 64.06,
+                        "y": 62.64
+                    },
+                    "uuid": "3e0e99e8-e992-4a20-8a83-c11207aebc57"
+                },
+                {
+                    "description": "Pad métallisé 7 [GND] de J21",
+                    "pos": {
+                        "x": 81.3,
+                        "y": 131.72
+                    },
+                    "uuid": "5d1fe2d5-b6b3-4c79-b27e-c709ff703ae2"
+                }
+            ],
+            "severity": "error",
+            "type": "starved_thermal"
+        },
+        {
+            "description": "Connexion de frein thermique à la zone incomplète (couche In2.Cu ; zone nbre min de rayons 2 ; réel 1)",
+            "items": [
+                {
+                    "description": "Zone [+5V] sur In2.Cu, priorité 0",
+                    "pos": {
+                        "x": 64.06,
+                        "y": 68.0
+                    },
+                    "uuid": "032cb082-a548-4f1e-bb67-b9a04c324c6d"
+                },
+                {
+                    "description": "Pad métallisé 3 [+5V] de J11",
+                    "pos": {
+                        "x": 194.81,
+                        "y": 121.56
+                    },
+                    "uuid": "0c2cab03-e5f4-4b04-bd65-91c029456edd"
+                }
+            ],
+            "severity": "error",
+            "type": "starved_thermal"
+        }
+    ]
+}

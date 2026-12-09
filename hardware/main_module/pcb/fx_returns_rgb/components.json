@@ -1,0 +1,207 @@
+[
+  {
+    "ref": "RV1",
+    "lib": "nexus:R_Potentiometer_MP",
+    "value": "10k / Return",
+    "footprint": "Potentiometer_THT:Potentiometer_Alps_RK09L_Single_Vertical",
+    "x": 30.48,
+    "y": 38.1,
+    "nets": {
+      "1": "+3V3",
+      "2": "POT_1",
+      "3": "GND",
+      "MP": "GND"
+    },
+    "uuid": "c22dd3fd-fbde-5a56-8992-012fc29c9b73"
+  },
+  {
+    "ref": "C3",
+    "lib": "Device:C",
+    "value": "100n / 50V X7R radial",
+    "footprint": "Capacitor_THT:C_Disc_D3.0mm_W1.6mm_P2.50mm",
+    "x": 50.8,
+    "y": 38.1,
+    "nets": {
+      "1": "POT_1",
+      "2": "GND"
+    },
+    "uuid": "7669b9d0-2839-5360-8fae-99f7225a4bfc",
+    "mpn": "Vishay K104K15X7RF5TL2"
+  },
+  {
+    "ref": "RV2",
+    "lib": "nexus:R_Potentiometer_MP",
+    "value": "10k / Tone",
+    "footprint": "Potentiometer_THT:Potentiometer_Alps_RK09L_Single_Vertical",
+    "x": 30.48,
+    "y": 63.5,
+    "nets": {
+      "1": "+3V3",
+      "2": "POT_2",
+      "3": "GND",
+      "MP": "GND"
+    },
+    "uuid": "22ad07dd-9eb8-5ab2-9ea5-5bec66edc26d"
+  },
+  {
+    "ref": "C4",
+    "lib": "Device:C",
+    "value": "100n / 50V X7R radial",
+    "footprint": "Capacitor_THT:C_Disc_D3.0mm_W1.6mm_P2.50mm",
+    "x": 50.8,
+    "y": 63.5,
+    "nets": {
+      "1": "POT_2",
+      "2": "GND"
+    },
+    "uuid": "c19208f6-32e9-5575-a963-053a1b43ed14",
+    "mpn": "Vishay K104K15X7RF5TL2"
+  },
+  {
+    "ref": "RV3",
+    "lib": "nexus:R_Potentiometer_MP",
+    "value": "10k / Level",
+    "footprint": "Potentiometer_THT:Potentiometer_Alps_RK09L_Single_Vertical",
+    "x": 30.48,
+    "y": 88.9,
+    "nets": {
+      "1": "+3V3",
+      "2": "POT_3",
+      "3": "GND",
+      "MP": "GND"
+    },
+    "uuid": "a284b154-f54d-59fa-90a9-2b66e4494c66"
+  },
+  {
+    "ref": "C5",
+    "lib": "Device:C",
+    "value": "100n / 50V X7R radial",
+    "footprint": "Capacitor_THT:C_Disc_D3.0mm_W1.6mm_P2.50mm",
+    "x": 50.8,
+    "y": 88.9,
+    "nets": {
+      "1": "POT_3",
+      "2": "GND"
+    },
+    "uuid": "0df8ea3c-9341-52a1-a2e6-a7cb50c9cc57",
+    "mpn": "Vishay K104K15X7RF5TL2"
+  },
+  {
+    "ref": "R1",
+    "lib": "Device:R",
+    "value": "33R / serie DOUT",
+    "footprint": "Resistor_THT:R_Axial_DIN0204_L3.6mm_D1.6mm_P2.54mm_Vertical",
+    "x": 228.6,
+    "y": 76.2,
+    "nets": {
+      "1": "DOUT_LED",
+      "2": "DOUT"
+    },
+    "uuid": "7429764a-e70a-5731-adc7-b2958f5373dd",
+    "mpn": "33 R 0204 1/4 W, 1 %"
+  },
+  {
+    "ref": "D1",
+    "lib": "LED:WS2812B-2020",
+    "value": "RGB status",
+    "footprint": "nexus:LED_WS2812B-2020_HandSolder",
+    "x": 152.4,
+    "y": 38.1,
+    "nets": {
+      "2": "GND",
+      "3": "DIN",
+      "4": "+5V",
+      "1": "DOUT_LED"
+    },
+    "uuid": "7e969470-fb12-58ec-8542-19698e594420",
+    "datasheet": "https://www.lcsc.com/product-detail/C52917434.html",
+    "lcsc": "C52917434"
+  },
+  {
+    "ref": "C1",
+    "lib": "Device:C",
+    "value": "100n / 50V X7R radial",
+    "footprint": "Capacitor_THT:C_Disc_D3.0mm_W1.6mm_P2.50mm",
+    "x": 152.4,
+    "y": 76.2,
+    "nets": {
+      "1": "+5V",
+      "2": "GND"
+    },
+    "uuid": "dcdcf761-6d41-5ec0-8ddb-df44abd9fc5c",
+    "mpn": "Vishay K104K15X7RF5TL2"
+  },
+  {
+    "ref": "C2",
+    "lib": "Device:C",
+    "value": "100n / 50V X7R radial",
+    "footprint": "Capacitor_THT:C_Disc_D3.0mm_W1.6mm_P2.50mm",
+    "x": 190.5,
+    "y": 76.2,
+    "nets": {
+      "1": "+3V3",
+      "2": "GND"
+    },
+    "uuid": "0be8ecfe-c4ae-5c55-b5e6-5b408f4881d4",
+    "mpn": "Vishay K104K15X7RF5TL2"
+  },
+  {
+    "ref": "J1",
+    "lib": "Connector_Generic:Conn_02x06_Odd_Even",
+    "value": "FX_RETURNS RGB-3 - WS2812B STATUS",
+    "footprint": "Connector_IDC:IDC-Header_2x06_P2.54mm_Vertical",
+    "x": 152.4,
+    "y": 152.4,
+    "nets": {
+      "1": "POT_1",
+      "2": "POT_2",
+      "3": "POT_3",
+      "4": "GND",
+      "5": "+3V3",
+      "6": "+5V",
+      "7": "DIN",
+      "8": "DOUT",
+      "9": "GND",
+      "10": "GND",
+      "11": "GND",
+      "12": "GND"
+    },
+    "uuid": "9493d0d1-4bb1-5c19-bd37-a450453f560b"
+  },
+  {
+    "ref": "#FLG01",
+    "lib": "power:PWR_FLAG",
+    "value": "PWR_FLAG",
+    "footprint": "",
+    "x": 228.6,
+    "y": 38.1,
+    "nets": {
+      "1": "+5V"
+    },
+    "uuid": "920b250b-8424-5b28-b3f7-bc4579d618c0"
+  },
+  {
+    "ref": "#FLG02",
+    "lib": "power:PWR_FLAG",
+    "value": "PWR_FLAG",
+    "footprint": "",
+    "x": 254.0,
+    "y": 38.1,
+    "nets": {
+      "1": "+3V3"
+    },
+    "uuid": "028e1467-2ea2-591f-8ded-62693a335a8a"
+  },
+  {
+    "ref": "#FLG03",
+    "lib": "power:PWR_FLAG",
+    "value": "PWR_FLAG",
+    "footprint": "",
+    "x": 279.4,
+    "y": 38.1,
+    "nets": {
+      "1": "GND"
+    },
+    "uuid": "050f58ef-08d5-5054-9b25-01a7e835854d"
+  }
+]

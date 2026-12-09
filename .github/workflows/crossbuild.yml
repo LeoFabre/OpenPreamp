@@ -1,0 +1,85 @@
+# Cross-build CI (shippable-appliance Piece 3).
+# Builds the aarch64 native-preamp engine + runs the host regression gate OFF-DEVICE on a
+# GitHub-hosted runner, reusing tools/crossbuild/. Publishes to two channels a maker can choose:
+#   - edge   : rolling pre-release tracking the latest master (refreshed on every master push, a daily
+#              cron, and on-demand via workflow_dispatch), tag `edge`
+#   - stable : from a semver tag `v*`, a normal Release
+# No deploy/soak (no device in CI) and no .swu packaging yet (blocked on Piece 2 / make-swu.sh).
+name: crossbuild
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+    paths:
+      - 'native-preamp/**'
+      - 'third_party/**'
+      - 'tools/crossbuild/**'
+      - 'tools/regression/**'
+      - '.github/workflows/crossbuild.yml'
+    tags: ['v*']
+  schedule:
+    - cron: '0 3 * * *'   # daily 03:00 UTC — refresh edge (catches sysroot/toolchain drift)
+  workflow_dispatch:       # manual on-demand edge refresh (run on master)
+
+concurrency:
+  group: crossbuild-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: write   # needed only by the publish steps; read covers gh sysroot download + gate
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}   # gh: sysroot download (read) + release publish (write)
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Siren core submodule (public)
+        run: git submodule update --init --depth 1 third_party/dubplex-siren-core
+
+      - name: Build cross-build image (pinned sysroot, sha256-verified)
+        run: bash tools/crossbuild/build-image.sh
+
+      - name: Host regression gate (cross-compiled aarch64, run under qemu)
+        run: bash tools/crossbuild/build-tests.sh run-all
+
+      - name: Cross-build the engine
+        run: bash tools/crossbuild/build-engine.sh
+
+      - name: Upload engine artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-preamp-aarch64
+          path: tools/crossbuild/out/native-preamp
+          if-no-files-found: error
+
+      # ── Channel: edge (rolling latest-master; every master push + daily cron + manual dispatch) ──
+      - name: Publish edge channel
+        if: >-
+          github.event_name == 'schedule' ||
+          ((github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+            && github.ref == 'refs/heads/master')
+        run: |
+          cp tools/crossbuild/out/native-preamp native-preamp-aarch64
+          # Recreate the rolling `edge` release so its tag tracks the current master commit.
+          gh release delete edge --cleanup-tag --yes 2>/dev/null || true
+          gh release create edge native-preamp-aarch64 \
+            --prerelease --target "$GITHUB_SHA" \
+            --title "Edge (latest master)" \
+            --notes "Rolling edge cross-build tracking master @ ${GITHUB_SHA}. Channel: edge."
+
+      # ── Channel: stable (from a semver tag v*) ──
+      - name: Publish stable channel
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          cp tools/crossbuild/out/native-preamp native-preamp-aarch64
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" native-preamp-aarch64 --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" native-preamp-aarch64 \
+              --title "$GITHUB_REF_NAME" \
+              --notes "Stable cross-build for ${GITHUB_REF_NAME}. Channel: stable."
+          fi

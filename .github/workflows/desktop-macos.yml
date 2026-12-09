@@ -1,0 +1,188 @@
+name: desktop-macos
+
+# Builds the OpenPreamp macOS installer (desktop/scripts/macos-pkg: universal .app with the bundled
+# nexus-bridge + SPA, Developer ID-signed, notarized, stapled .pkg) and attaches it to a DRAFT
+# release. Adapted from dpx-njd/build-macos.yml (story 7-10 Task 6).
+#
+# On tags v* and by hand ONLY: macOS minutes count ten times, and this job handles the Developer ID
+# certificates. Never on pull_request: a fork must not get near them.
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  macos:
+    runs-on: macos-15   # macos-14 refused by GitHub on 2026-11-12 ("macos-14-arm64-us-xl is not supported")
+    timeout-minutes: 90   # a stalled notary or a hung ctest must not bill hours of macOS minutes
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - name: Submodules (iPlug2 and the siren core, both public; the web UI is vendored in webapp/frontend)
+        run: |
+          git submodule update --init --depth 1 desktop/iplug2
+          git submodule update --init --depth 1 third_party/dubplex-siren-core
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-darwin x86_64-apple-darwin
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      # The host bridge, UNIVERSAL: both slices built then lipo'd (macos-pkg checks both arches).
+      - name: Build nexus-bridge (universal)
+        working-directory: webapp/backend
+        run: |
+          set -euo pipefail
+          cargo build --release --locked --target aarch64-apple-darwin
+          cargo build --release --locked --target x86_64-apple-darwin
+          mkdir -p "$GITHUB_WORKSPACE/stage"
+          lipo -create -output "$GITHUB_WORKSPACE/stage/nexus-bridge" \
+            target/aarch64-apple-darwin/release/nexus-bridge target/x86_64-apple-darwin/release/nexus-bridge
+          lipo -archs "$GITHUB_WORKSPACE/stage/nexus-bridge"
+
+      # `proto:gen` is deliberately NOT run: the generated stubs are committed in the frontend repo.
+      - name: Build SPA
+        working-directory: webapp/frontend
+        run: |
+          set -euo pipefail
+          npm ci
+          npm run build
+          test -f dist/index.html
+          cp -R dist "$GITHUB_WORKSPACE/stage/dist"
+
+      # Tag/version agreement: a v0.2.0 tag shipping an OpenPreamp-0.1.0.pkg would be a trap.
+      - name: Check the tag matches config.h
+        run: |
+          set -euo pipefail
+          VERSION=$(sed -n 's/^#define PLUG_VERSION_STR *"\(.*\)".*/\1/p' desktop/config.h)
+          [ -n "$VERSION" ] || { echo "::error::PLUG_VERSION_STR unreadable in desktop/config.h"; exit 1; }
+          if [[ "$GITHUB_REF" == refs/tags/v* ]] && [ "$GITHUB_REF_NAME" != "v$VERSION" ]; then
+            echo "::error::tag $GITHUB_REF_NAME, but PLUG_VERSION_STR is $VERSION"; exit 1
+          fi
+          # The installers embed LICENSE as the click-through text and the About box says PolyForm
+          # Shield: a release must not ship while the file is still the pre-decision AGPL
+          # (docs/superpowers/specs/2026-10-25-licensing-shield-cla-decision.md, step 1).
+          if [[ "$GITHUB_REF" == refs/tags/v* ]] && ! grep -q "PolyForm Shield" LICENSE; then
+            echo "::error::LICENSE is not the PolyForm Shield text yet — run the licensing checklist before tagging a release"; exit 1
+          fi
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+
+      # A THROWAWAY keychain, default for the job. macos-pkg finds the identities (security
+      # find-identity) and the notarytool profile without knowing it runs in CI. The six secrets are
+      # story 7-10 D9's (same names as dpx-njd). set-key-partition-list pre-authorizes codesign /
+      # productbuild: without it the first signature would wait for a prompt nobody will see.
+      - name: Signing keychain
+        env:
+          MACOS_CERT_APP_P12: ${{ secrets.MACOS_CERT_APP_P12 }}
+          MACOS_CERT_INSTALLER_P12: ${{ secrets.MACOS_CERT_INSTALLER_P12 }}
+          MACOS_CERT_PASSWORD: ${{ secrets.MACOS_CERT_PASSWORD }}
+          NOTARY_KEY_P8: ${{ secrets.NOTARY_KEY_P8 }}
+          NOTARY_KEY_ID: ${{ secrets.NOTARY_KEY_ID }}
+          NOTARY_ISSUER_ID: ${{ secrets.NOTARY_ISSUER_ID }}
+        run: |
+          set -euo pipefail
+          for s in MACOS_CERT_APP_P12 MACOS_CERT_INSTALLER_P12 MACOS_CERT_PASSWORD NOTARY_KEY_P8 NOTARY_KEY_ID NOTARY_ISSUER_ID; do
+            [ -n "${!s}" ] || { echo "::error::secret $s missing (desktop/README.md, 'Packaging')"; exit 1; }
+          done
+          KC="$RUNNER_TEMP/signing.keychain-db"
+          KC_PW=$(openssl rand -hex 24)
+          echo "KC=$KC" >> "$GITHUB_ENV"
+          security create-keychain -p "$KC_PW" "$KC"
+          security set-keychain-settings -lut 21600 "$KC"
+          security unlock-keychain -p "$KC_PW" "$KC"
+          # Intermediate CAs, both generations (G1 expires 2027-02-01): an identity without its chain
+          # is not "valid" for find-identity -v.
+          for ca in DeveloperIDCA DeveloperIDG2CA; do
+            curl -fsSL "https://www.apple.com/certificateauthority/$ca.cer" -o "$RUNNER_TEMP/$ca.cer"
+            security import "$RUNNER_TEMP/$ca.cer" -k "$KC"
+          done
+          printf '%s' "$MACOS_CERT_APP_P12"       | base64 --decode > "$RUNNER_TEMP/app.p12"
+          printf '%s' "$MACOS_CERT_INSTALLER_P12" | base64 --decode > "$RUNNER_TEMP/installer.p12"
+          for p in app installer; do
+            security import "$RUNNER_TEMP/$p.p12" -k "$KC" -P "$MACOS_CERT_PASSWORD" \
+              -T /usr/bin/codesign -T /usr/bin/productbuild -T /usr/bin/pkgbuild
+          done
+          rm -f "$RUNNER_TEMP/app.p12" "$RUNNER_TEMP/installer.p12"
+          security set-key-partition-list -S apple-tool:,apple:,codesign:,productbuild: -s -k "$KC_PW" "$KC" > /dev/null
+          security list-keychains -d user -s "$KC" $(security list-keychains -d user | tr -d '"')
+          security default-keychain -d user -s "$KC"
+          printf '%s' "$NOTARY_KEY_P8" > "$RUNNER_TEMP/AuthKey.p8"
+          xcrun notarytool store-credentials openpreamp-notary \
+            --key "$RUNNER_TEMP/AuthKey.p8" --key-id "$NOTARY_KEY_ID" --issuer "$NOTARY_ISSUER_ID" --keychain "$KC"
+          rm -f "$RUNNER_TEMP/AuthKey.p8"
+          security find-identity -v -p codesigning "$KC"
+
+      # Build (Release, universal, bridge + SPA staged into the bundle), sign, notarize, staple.
+      - name: Build, sign, notarize
+        env:
+          OPENPREAMP_TEAM_ID: ${{ vars.OPENPREAMP_TEAM_ID }}
+        run: ./desktop/scripts/macos-pkg --bridge "$GITHUB_WORKSPACE/stage/nexus-bridge" --spa "$GITHUB_WORKSPACE/stage/dist" --out "$GITHUB_WORKSPACE/build-macos-pkg"
+
+      # The supervisor lifecycle tests, on the tree the package was built from.
+      - name: Desktop lifecycle tests
+        run: ctest --test-dir build-macos-pkg/build --output-on-failure
+
+      - name: Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: OpenPreamp-macos-pkg-${{ github.sha }}   # the sha: a dispatched branch name may hold '/', which upload-artifact v4 rejects
+          path: |
+            build-macos-pkg/OpenPreamp-*.pkg
+            build-macos-pkg/OpenPreamp-*-macos-symbols.zip
+          if-no-files-found: error
+
+      - name: Logs on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: macos-pkg-logs-${{ github.run_id }}
+          path: |
+            build-macos-pkg/*.log
+            build-macos-pkg/notary-log.json
+          if-no-files-found: ignore
+
+      - name: Delete the keychain
+        if: always()
+        run: |
+          [ -n "${KC:-}" ] && security delete-keychain "$KC" || true
+
+  # A separate job: the only one that writes to the repo builds nothing and sees no secret. One
+  # DRAFT release per tag, SHARED with desktop-windows.yml (same concurrency group, so each sees the
+  # other's draft instead of creating a second one). Re-running replaces the file (--clobber).
+  #
+  # PUBLISH GATE (story 7.7 AC4, carried by 7-10 AC 8): nothing is attached unless the repo variable
+  # DESKTOP_PUBLISH_ENABLED is 'true' — which is set only once story 7.5 is `done`. A draft is still
+  # private, but the gate keeps a tag push from ever producing a release artifact by accident.
+  release:
+    needs: macos
+    if: startsWith(github.ref, 'refs/tags/v') && vars.DESKTOP_PUBLISH_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: desktop-release-${{ github.ref_name }}
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: OpenPreamp-macos-pkg-${{ github.sha }}   # the sha: a dispatched branch name may hold '/', which upload-artifact v4 rejects
+          path: dist
+      - name: Draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          PKG=$(ls dist/OpenPreamp-*.pkg)
+          SYM=$(ls dist/OpenPreamp-*-macos-symbols.zip)
+          if gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" "$PKG" "$SYM" --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" "$PKG" "$SYM" --draft --title "OpenPreamp $GITHUB_REF_NAME" --generate-notes
+          fi

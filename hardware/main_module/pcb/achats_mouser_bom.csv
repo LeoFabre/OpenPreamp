@@ -1,0 +1,22 @@
+Mouser Part Number,Manufacturer Part Number,Quantity,Description
+688-RK09L1140A2U,RK09L1140A2U,70,Pot 10k lin Alps RK09L axe 6mm meplat (65 + 5 rab)
+633-MN11B2B1W03,MN11B2B1W03,5,"Toggle NKK KILL Moses, picots PC, canon M12 B1 (4 + 1 rab, a verifier au panier)"
+710-61201621621,61201621621,14,Embase IDC 2x8 droite Wurth WR-BHD (12 + 2 rab)
+710-61201623021,61201623021,14,Connecteur IDC femelle 2x8 a sertir nappes VU (12 + 2 rab)
+710-63911615521CAB,63911615521CAB,5,"Cable plat 1.27 mm 16 voies Wurth WR-CAB, 1 m, nappes Moses/VU (6 x ~60 cm + rab : facade posee a plat devant le boitier)"
+710-63911215521CAB,63911215521CAB,5,"Cable plat 1.27 mm 12 voies Wurth WR-CAB, 1 m, nappes Input/FX (6 x ~60 cm + rab : facade posee a plat devant le boitier)"
+306-B5B-XH-A(LF)(SN),B5B-XH-A(LF)(SN),8,JST XH 1x5 mere : EQ J26-J30 + CAN IN/OUT J3/J4 (7 + 1 rab)
+306-B4B-XH-A(LF)(SN),B4B-XH-A(LF)(SN),2,JST XH 1x4 Bela I2C (1 + 1 rab)
+306-B5B-PH-K-S(LF)(SN),B5B-PH-K-S(LF)(SN),6,JST PH 1x5 cote cartes EQ (5 + 1 rab)
+306-SPH-002T-P0.5S,SPH-002T-P0.5S,40,Contact a sertir JST PH (25 + rab)
+651-1729128,1729128,2,Bornier Phoenix MKDS 1.5/2-5.08 entrees 5V (J1) et 12V (J5)
+358-SC0917,SC0917,1,Raspberry Pi Pico H (barrettes males soudees + connecteur SWD)
+200-SSW12001TS,SSW-120-01-T-S,2,"Barrette femelle 1x20 2.54 mm Samtec, support du Pico H sur U1 (a verifier au panier)"
+568-NC5FD-L-1,NC5FD-L-1,2,XLR5 femelle de panneau a souder CAN IN (1 + 1 rab)
+568-NC5MD-L-1,NC5MD-L-1,2,XLR5 male de panneau a souder CAN OUT (1 + 1 rab)
+594-K104K15X7RF5TL2,K104K15X7RF5TL2,60,100nF radial 2.54mm EQ + Input + FX (55 + 5 rab)
+594-5063JD33R00F1,MBA02040C3309FC100,10,"33R 0204 THT Vishay MBA0204 1% R1 Input/FX (6 + 4 rab, palier 10 ; la SFR16S 33R n'est plus chez Mouser)"
+667-ECA-1AM102,ECA-1AM102,2,1000uF 10V radial D10 P5 C4 mere (1 + 1 rab)
+709-RD85A,RD-85A,1,Alim Mean Well 5V 8A + 12V 4A (a verifier au panier)
+910-SMD291,SMD291,1,Flux gel no-clean Chip Quik seringue (retouches + LED Input/FX a l'air chaud) - verifier
+5878-60-2-5,60-2-5,1,Tresse a dessouder Chemtronics Soder-Wick no-clean 1.5mm 1.5 m (ponts SOIC)

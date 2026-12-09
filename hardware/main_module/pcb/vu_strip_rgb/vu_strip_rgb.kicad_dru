@@ -1,0 +1,18 @@
+(version 1)
+
+# Via dont le trou tombe dans une pastille CMS (via-in-pad) : la pate coule dans le trou a la refusion.
+# physical_hole_clearance s'applique quel que soit le net (meme un via GND dans une pastille GND).
+(rule "via dans pastille CMS"
+  (severity error)
+  (condition "A.Type == 'Via' && B.Type == 'Pad' && B.Pad_Type == 'SMD'")
+  (constraint physical_hole_clearance (min 0.05mm)))
+
+# Tete de la vis M2 du guide de lumiere (LG1, trou O2,2) : la plus grosse tete M2 courante fait O4,0 ; le cuivre
+# reste a 2,00 + 0,20 mm de l'axe, soit 1,10 mm du bord du trou. Meme seuil que check_strip_rgb.py (HEAD_R + 0,20).
+# Pistes, vias et pastilles seulement : une zone sous le vernis ne gene pas la tete. 1,0999 et non 1,1 : le routeur
+# pose ses pistes EXACTEMENT sur la borne, l'egalite est le cas normal.
+(rule "tete de vis M2 du guide de lumiere"
+  (severity error)
+  (condition "B.Reference == 'LG1' && A.Type != 'Zone' && A.Type != 'Footprint' && !A.memberOfFootprint('LG1')")
+  (constraint physical_hole_clearance (min 1.0999mm)))
+

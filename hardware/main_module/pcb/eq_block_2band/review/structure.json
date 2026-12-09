@@ -1,0 +1,36 @@
+{
+  "result": "PASS",
+  "footprints": 3,
+  "connected_pads": 17,
+  "nets": 4,
+  "outline_mm": [
+    32.35,
+    18.0
+  ],
+  "shaft_centres_mm": {
+    "RV1": [
+      6.8500000000000005,
+      6.25
+    ],
+    "RV2": [
+      25.5,
+      6.25
+    ]
+  },
+  "both_panel_positions_match": true,
+  "motherboard_connectors": [
+    "J29",
+    "J30"
+  ],
+  "original_schematic_connectivity_preserved": true,
+  "track_segments": 21,
+  "vias": 0,
+  "erc_violations": 0,
+  "drc_violations": 0,
+  "unconnected_items": 0,
+  "schematic_parity": 0,
+  "sha256": {
+    "eq_block_2band.kicad_pcb": "26fc274fbaa21cb283144f0d9b75e285a0e7b52d54164932b1a8911166595b8d",
+    "eq_block_2band.kicad_sch": "b0a10d673a983f001331be1097115ad8cf52a7139cb762a8c01408eb1167a60c"
+  }
+}

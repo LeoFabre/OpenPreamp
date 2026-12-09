@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- desktop/resources/OpenPreamp.entitlements — signed with the app under the hardened runtime
+     (scripts/macos-pkg). audio-input is what lets the Core Audio process tap (story 7.8) and a real
+     input device deliver samples; without it input is silent under a signed build. No sandbox: the
+     app spawns nexus-bridge and reads ~/SampleTower. -->
+<plist version="1.0">
+<dict>
+	<key>com.apple.security.device.audio-input</key>
+	<true/>
+</dict>
+</plist>

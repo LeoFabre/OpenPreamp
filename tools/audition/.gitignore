@@ -1,0 +1,9 @@
+# Audio artefacts: rendered A/B output and any source material copied in for it.
+# The tool and its README are versioned; the WAVs are not.
+out/
+out-*/
+dub-*/
+in/
+
+# Raw float32 dumps from alias_probe (regenerate with alias-probe.sh).
+probe-*/

@@ -1,0 +1,509 @@
+<title>Montage OpenPreamp</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Établi : liste des étapes à gauche, la carte au centre, les consignes à droite ; tout empilé sur téléphone.
+   Charte de dubplexaudio.com : thème unique sombre, violet = la marque (logo, emphase), cyan = action. */
+/* Univox Dubplex (CC0), réduite aux lettres du logotype. */
+@font-face { font-family: "Univox Dubplex"; src: url("data:font/woff;base64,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") format("woff"); font-display: block; }
+:root {
+  --bg: #080808; --panel: #111013; --ink: #f0ede8; --muted: #a8a4ad; --faint: #8e8a94;
+  --line: #1e1e1e; --line2: #3a3a3a;
+  --hot: oklch(68% 0.34 289);          /* violet de la marque */
+  --act: oklch(86% 0.15 205);          /* cyan des actions */
+  --act-ink: #061114;
+  --accent: var(--hot);
+  --sel: #17121f;
+  --done: var(--act);
+  --warn-bg: #120d1c; --warn-ink: var(--ink);
+  --viewer: #0d0c0f;
+  --hl: #ff9a2e;                       /* surlignage des pièces sur le PCB vert, comme sur les plans du banc */
+  --code-bg: #161519;
+  --radius: 4px;
+  --f-display: "Anton", "Archivo", "Arial Narrow", sans-serif;
+  --f-body: "Archivo", system-ui, "Helvetica Neue", Arial, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { background: var(--bg); color: var(--ink); font: 15px/1.55 var(--f-body); -webkit-font-smoothing: antialiased; }
+:focus-visible { outline: 2px solid var(--act); outline-offset: 2px; }
+.app { display: grid; grid-template-columns: 290px minmax(0, 1fr); height: 100%; }
+aside { border-right: 1px solid var(--line); background: var(--panel); overflow-y: auto;
+  padding-block: 18px 40px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: 12px; }
+.marque { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--hot); }
+/* Le logomark : trois arcs, trait 3 sur 100 ; le logotype Univox Dubplex étiré en hauteur, comme sur le site. */
+.arcs { width: 30px; height: 30px; flex: none; }
+.arcs path { fill: none; stroke: currentColor; stroke-width: 3; }
+.mot { display: inline-flex; flex-direction: column; gap: 4px; font: 400 8px/1 "Univox Dubplex", "Anton", sans-serif; letter-spacing: .13em;
+  text-transform: uppercase; white-space: nowrap; transform: scaleY(1.25); transform-origin: left center; }
+.mot .audio { font-size: .8em; letter-spacing: .09em; color: var(--muted); }
+.product { margin-top: 18px; font: 400 30px/1 var(--f-display); text-transform: uppercase; letter-spacing: .005em; }
+.product em { font-style: normal; color: var(--hot); }
+.product small { display: block; font: 400 13px/1.45 var(--f-body); color: var(--muted); text-transform: none; margin-top: 8px; }
+.mbrand { display: none; }
+.foot { margin-top: 28px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 12px; line-height: 1.5; color: var(--faint); }
+.foot a { color: var(--faint); }
+.foot a:hover { color: var(--ink); }
+.progress { margin-block: 14px 6px; height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; }
+.progress i { display: block; height: 100%; background: var(--done); width: 0; transition: width .3s; }
+.progress-label { font: 500 12px var(--f-mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+.phase { margin-top: 18px; }
+.phase h3 { font: 700 13px/1.2 var(--f-body); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 0 0 4px; }
+.phase ol { list-style: none; margin: 0; padding: 0; }
+.phase button { all: unset; box-sizing: border-box; display: grid; grid-template-columns: 26px 1fr 14px; gap: 6px; align-items: start;
+  width: 100%; padding: 5px 6px; border-radius: var(--radius); cursor: pointer; font-size: 14px; line-height: 1.3; }
+.phase button:hover { background: var(--sel); }
+.phase button:focus-visible { outline: 2px solid var(--act); }
+.phase button.cur { background: var(--sel); font-weight: 600; box-shadow: inset 2px 0 var(--hot); }
+.phase .n { font: 500 12px/1.6 var(--f-mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+.phase .ok { width: 14px; height: 14px; margin-top: 2px; border-radius: 50%; border: 1.5px solid var(--line); }
+.phase .ok.on { background: var(--done); border-color: var(--done); }
+.phase .ok.part { border-color: var(--done); background: linear-gradient(90deg, var(--done) 50%, transparent 50%); }
+
+main { overflow-y: auto; padding-block: 18px 60px; padding-left: 22px; padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.eyebrow { font: 700 13px var(--f-body); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+h1 { font: 400 40px/1.05 var(--f-display); text-transform: uppercase; letter-spacing: .005em; margin: 6px 0 12px; text-wrap: balance; }
+.chip { display: inline-block; font: 700 12px/1 var(--f-body); text-transform: uppercase; letter-spacing: .07em;
+  padding: 5px 8px 4px; border-radius: var(--radius); color: var(--ink); background: transparent; border: 1px solid var(--line2); }
+.chip.ghost { color: var(--muted); border-color: var(--line); }
+.nav { margin-left: auto; display: flex; gap: 6px; }
+.btn { all: unset; box-sizing: border-box; cursor: pointer; padding: 7px 12px; border-radius: var(--radius); border: 1px solid var(--line);
+  background: var(--panel); font: 600 14px var(--f-body); }
+.btn:hover { border-color: var(--muted); }
+
+.btn.primary { background: var(--act); color: var(--act-ink); border-color: var(--act); font-weight: 700; }
+.btn.primary:hover { border-color: var(--act); }
+.btn[disabled] { opacity: .4; pointer-events: none; }
+
+.grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 22px; margin-top: 14px; align-items: start; }
+.grid.noboard { grid-template-columns: minmax(0, 46rem); }
+.viewer { background: var(--viewer); border-radius: var(--radius); overflow: hidden; position: sticky; top: 0; }
+.vbar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 8px; }
+.vbar .seg { display: inline-flex; border: 1px solid var(--line2); border-radius: var(--radius); overflow: hidden; }
+.vbar .seg button { all: unset; cursor: pointer; padding: 5px 10px; font: 600 13px var(--f-body); color: var(--muted); }
+.vbar .seg button.on { background: var(--ink); color: var(--bg); }
+.vbar .seg button:focus-visible { outline: 2px solid var(--hl); }
+.vbar .bname { color: var(--ink); font: 700 14px var(--f-body); letter-spacing: .05em; text-transform: uppercase; margin-right: auto; padding-left: 4px; }
+.stage { position: relative; height: min(64vh, 620px); touch-action: none; cursor: grab; }
+.stage svg.pcb, .stage svg.fig { width: 100%; height: 100%; display: block; }
+.stage img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.stage .zoom { position: absolute; right: 8px; bottom: 8px; display: flex; flex-direction: column; gap: 4px; }
+.stage .zoom button { all: unset; cursor: pointer; width: 30px; height: 30px; text-align: center; line-height: 30px; border-radius: var(--radius);
+  background: var(--panel); color: var(--ink); border: 1px solid var(--line2); font: 600 16px var(--f-body); }
+.legend { color: var(--faint); font-size: 12px; padding: 0 10px 9px; }
+.board { fill: #1f5233; }
+.tracks line { stroke: #2d6d44; stroke-linecap: round; }
+.pads { fill: #c9a24a; }
+.holes ellipse { fill: #0b100d; }
+.silk { fill: #e8ece6; opacity: .9; }
+.dim .tracks, .dim .pads, .dim .silk { opacity: .55; }
+.hl rect { fill: rgba(255,154,46,.18); stroke: var(--hl); stroke-width: .35; }
+.hl rect.other { fill: none; stroke-dasharray: .9 .6; }
+.hl text { fill: var(--hl); font: 600 1.7px var(--f-mono); paint-order: stroke; stroke: #0b100d; stroke-width: .35px; }
+
+.col > section + section { margin-top: 18px; }
+.col h2 { font: 700 15px var(--f-body); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 0 0 6px; }
+.parts { width: 100%; border-collapse: collapse; font-size: 14px; }
+.parts td { padding: 6px 8px 6px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.parts td:first-child { font: 500 13px var(--f-mono); white-space: nowrap; color: var(--accent); }
+.parts td:last-child { color: var(--muted); font-size: 13px; }
+.tablewrap { overflow-x: auto; }
+.do { margin: 0; padding-left: 1.3em; }
+.do li { margin-bottom: 8px; max-width: 65ch; }
+.do li::marker { font: 600 13px var(--f-mono); color: var(--accent); }
+.do table { border-collapse: collapse; margin-top: 6px; font-size: 13px; }
+.do th, .do td { border: 1px solid var(--line); padding: 4px 8px; text-align: left; }
+.do th { background: var(--code-bg); font-weight: 600; }
+code { font: 13px var(--f-mono); background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+.box { border-radius: var(--radius); padding: 10px 12px; }
+.box ul { margin: 0; padding-left: 1.2em; }
+.box li + li { margin-top: 4px; }
+.check { border: 1px solid var(--done); }
+.check h2 { color: var(--done); }
+.warn { background: var(--warn-bg); color: var(--warn-ink); border-left: 3px solid var(--hot); }
+.warn h2 { color: var(--hot); }
+pre.script { background: var(--code-bg); border-radius: var(--radius); padding: 12px; overflow-x: auto; font: 12.5px/1.45 var(--f-mono); margin: 0; max-height: 420px; }
+.mp { margin-top: 10px; display: grid; gap: 6px; }
+.mp h3 { margin: 0; font-size: 12.5px; font-weight: 600; color: var(--muted); }
+.mpline { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.mpline span { flex: 1 1 100%; font-size: 13px; }
+.mpline code { flex: 1 1 0; min-width: 0; overflow-x: auto; white-space: nowrap; background: var(--code-bg); border-radius: var(--radius); padding: 6px 10px; font: 12.5px/1.45 var(--f-mono); }
+.scripthead { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+.allrow { display: flex; justify-content: flex-end; }
+.cards { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.cards label { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border: 1px solid var(--line); border-radius: var(--radius); cursor: pointer; background: var(--panel); font-weight: 500; }
+.cards input { accent-color: var(--done); width: 17px; height: 17px; }
+.mobile-steps { display: none; }
+.builds { margin-top: 14px; display: grid; gap: 6px; }
+.builds label { font: 700 12px var(--f-body); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+.builds .row { display: flex; gap: 6px; }
+.builds select, .builds input { flex: 1; min-width: 0; font: 500 14px var(--f-body); padding: 6px 8px; border-radius: var(--radius);
+  border: 1px solid var(--line); background: var(--panel); color: var(--ink); }
+.builds .btn { padding: 5px 10px; font-size: 13px; }
+.builds .hint { font-size: 12px; color: var(--muted); }
+ul.tick { list-style: none; margin: 0; padding: 0; }
+ul.tick li { max-width: 65ch; }
+ul.tick td:first-child { white-space: nowrap; }
+ul.tick label { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 6px; padding: 4px 0; cursor: pointer; align-items: start; }
+ul.tick input { accent-color: var(--done); width: 17px; height: 17px; margin: 2px 0 0; }
+ul.tick input:checked + span { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--line); }
+ul.tick .q { font: 600 13px var(--f-mono); color: var(--accent); font-variant-numeric: tabular-nums; margin-right: 6px; }
+ul.tick .r { display: block; font-size: 12.5px; color: var(--muted); }
+ul.tick .nb { font: 600 12px var(--f-mono); color: var(--accent); margin-right: 6px; }
+ul.tick .sub { font: 700 12px var(--f-body); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); padding-top: 8px; }
+.stepprog { font: 500 12px var(--f-mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+
+@media (max-width: 980px) {
+  .grid { grid-template-columns: minmax(0, 1fr); }
+  .viewer { position: static; }
+  .stage { height: 52vh; }
+}
+@media (max-width: 760px) {
+  .app { display: block; height: auto; }
+  aside { display: none; }
+  main { padding-left: max(16px, env(safe-area-inset-left, 0px)); overflow: visible; }
+  .mobile-steps { display: block; margin-bottom: 10px; }
+  .mbrand { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 12px; margin-bottom: 12px; border-bottom: 1px solid var(--line); }
+  .mbrand .product { margin: 0; font-size: 22px; }
+  .mbrand .mot { font-size: 7px; }
+  .mobile-steps select { width: 100%; font: 500 15px var(--f-body); padding: 8px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--panel); color: var(--ink); }
+  h1 { font-size: 28px; }
+  .nav { margin-left: 0; width: 100%; }
+  .nav .btn { flex: 1; text-align: center; }
+}
+@media (prefers-reduced-motion: reduce) { .progress i { transition: none; } }
+</style>
+
+<div class="app">
+  <aside>
+    <a class="marque" href="https://dubplexaudio.com" target="_blank" rel="noopener" aria-label="Dubplex Audio">
+      <svg class="arcs" viewBox="0 0 100 100" aria-hidden="true"><defs><clipPath id="arcs-clip"><rect x="0" y="2" width="100" height="96"/></clipPath></defs><g clip-path="url(#arcs-clip)"><path d="M 23.75,32.5 A 17.5,17.5 0 0 1 23.75,67.5"/><path d="M 23.75,15 A 35,35 0 0 1 23.75,85"/><path d="M 23.75,-2.5 A 52.5,52.5 0 0 1 23.75,102.5"/></g></svg>
+      <span class="mot" aria-hidden="true"><span>Dubplex</span><span class="audio">Audio</span></span>
+    </a>
+    <div class="product">Open<em>Preamp</em><small>Guide d'assemblage du main module : cartes, tests et flashs, dans l'ordre.</small></div>
+    <div class="builds">
+      <label for="buildsel">Montage suivi</label>
+      <div class="row"><select id="buildsel"></select><button class="btn" id="newbtn">Nouveau</button></div>
+      <form class="row" id="newform" hidden><input id="newname" placeholder="ex. Commande client Dupont" maxlength="60"><button class="btn primary" type="submit">Créer</button></form>
+      <div class="hint">Avancement enregistré dans ce navigateur.</div>
+    </div>
+    <div class="progress"><i id="bar"></i></div>
+    <div class="progress-label" id="barlabel"></div>
+    <nav id="toc"></nav>
+    <div class="foot">OpenPreamp est source-available (PolyForm Shield 1.0.0) : tu peux le construire pour toi.
+      <br><a href="https://dubplexaudio.com" target="_blank" rel="noopener">dubplexaudio.com</a></div>
+  </aside>
+  <main>
+    <div class="mbrand"><a class="marque" href="https://dubplexaudio.com" target="_blank" rel="noopener" aria-label="Dubplex Audio">
+      <svg class="arcs" viewBox="0 0 100 100" aria-hidden="true"><defs><clipPath id="arcs-clip-m"><rect x="0" y="2" width="100" height="96"/></clipPath></defs><g clip-path="url(#arcs-clip-m)"><path d="M 23.75,32.5 A 17.5,17.5 0 0 1 23.75,67.5"/><path d="M 23.75,15 A 35,35 0 0 1 23.75,85"/><path d="M 23.75,-2.5 A 52.5,52.5 0 0 1 23.75,102.5"/></g></svg>
+      <span class="mot" aria-hidden="true"><span>Dubplex</span><span class="audio">Audio</span></span>
+    </a><span class="product">Open<em>Preamp</em></span></div>
+    <div class="mobile-steps"><label for="stepsel" class="eyebrow">Étape</label><select id="stepsel"></select>
+      <label for="buildsel2" class="eyebrow">Montage</label><select id="buildsel2"></select></div>
+    <div class="head">
+      <span class="eyebrow" id="eyebrow"></span>
+      <div class="nav"><button class="btn" id="prev">← Précédente</button><button class="btn primary" id="next">Suivante →</button></div>
+    </div>
+    <h1 id="title"></h1>
+    <div class="head" id="chips"></div>
+    <div class="grid" id="grid">
+      <div class="viewer" id="viewer">
+        <div class="vbar">
+          <span class="bname" id="bname"></span>
+          <span class="seg" id="viewseg">
+            <button data-v="2d">2D</button><button data-v="3d">3D</button>
+          </span>
+          <span class="seg" id="sideseg">
+            <button data-s="F">Recto</button><button data-s="B">Verso</button>
+          </span>
+        </div>
+        <div class="stage" id="stage">
+          <div id="canvas" style="height:100%"></div>
+          <div class="zoom"><button id="zin" aria-label="Zoomer">+</button><button id="zout" aria-label="Dézoomer">−</button><button id="zfit" aria-label="Carte entière">⤢</button></div>
+        </div>
+        <div class="legend" id="legend"></div>
+      </div>
+      <div class="col" id="col"></div>
+    </div>
+  </main>
+</div>
+
+<script>
+const DATA = __DATA__;
+const SCRIPTS = __SCRIPTS__;
+const KIND = { prep: ['Préparation', '--prep'], solder: ['Soudure', '--solder'], test: ['Test', '--test'],
+  flash: ['Flash', '--flash'], cable: ['Câblage', '--cable'], meca: ['Mécanique', '--meca'] };
+const steps = DATA.steps;
+const $ = (id) => document.getElementById(id);
+// ---- stockage de l'avancement
+// Toute la persistance passe par Progress : c'est la seule chose à remplacer par des appels à une API
+// (VPS) quand l'app deviendra multi-utilisateur. Modèle : une liste de montages {id, name, created},
+// et pour chaque montage un objet {stepId: {cléItem: true}} — n0.. besoins, d0.. consignes,
+// c0.. contrôles, k0.. cartes.
+const Progress = {
+  _get(k, d) { try { const v = localStorage.getItem('op-asm:' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+  _set(k, v) { try { localStorage.setItem('op-asm:' + k, JSON.stringify(v)); } catch (e) {} },
+  builds() {
+    let b = this._get('builds', null);
+    if (!b || !b.length) { b = [{ id: 'b1', name: 'Préampli n° 1', created: new Date().toISOString().slice(0, 10) }]; this._set('builds', b); }
+    return b;
+  },
+  createBuild(name) {
+    const b = this.builds(), id = 'b' + Date.now().toString(36);
+    b.push({ id, name, created: new Date().toISOString().slice(0, 10) }); this._set('builds', b); return id;
+  },
+  load(buildId) { return this._get('p:' + buildId, {}); },
+  save(buildId, data) { this._set('p:' + buildId, data); },
+  pref(k, d) { return this._get(k, d); },
+  setPref(k, v) { this._set(k, v); },
+};
+let build = Progress.pref('build', 'b1'), prog = {};
+let cur = 0, view = '2d', side = 'F';
+
+function nCards(s) { const m = /^×(\d+)$/.exec(s.qty || ''); return m ? +m[1] : 1; }
+function keys(s) {
+  return [...s.need.map((_, i) => 'n' + i), ...(s.do || []).map((_, i) => 'd' + i),
+          ...(s.check || []).map((_, i) => 'c' + i), ...Array.from({ length: nCards(s) }, (_, i) => 'k' + i)];
+}
+function stepState(i) {
+  const s = steps[i], st = prog[s.id] || {}, ks = keys(s);
+  return [ks.filter(k => st[k]).length, ks.length];
+}
+function setItem(k, v) {
+  const id = steps[cur].id; prog[id] = prog[id] || {}; if (v) prog[id][k] = true; else delete prog[id][k];
+  Progress.save(build, prog); renderToc(); stepProg();
+}
+
+function renderBuilds() {
+  const bs = Progress.builds();
+  if (!bs.find(b => b.id === build)) build = bs[0].id;
+  prog = Progress.load(build);
+  for (const id of ['buildsel', 'buildsel2']) {
+    $(id).innerHTML = bs.map(b => `<option value="${b.id}">${esc(b.name)}</option>`).join('');
+    $(id).value = build;
+  }
+}
+function switchBuild(id) { build = id; Progress.setPref('build', id); renderBuilds(); render(); renderToc(); }
+
+function renderToc() {
+  const toc = $('toc'); toc.innerHTML = '';
+  const sel = $('stepsel'); sel.innerHTML = '';
+  let tot = 0, got = 0;
+  DATA.phases.forEach(([pid, pname]) => {
+    const idx = steps.map((s, i) => [s, i]).filter(([s]) => s.phase === pid);
+    if (!idx.length) return;
+    const div = document.createElement('div'); div.className = 'phase';
+    div.innerHTML = `<h3>${pname}</h3><ol></ol>`;
+    const og = document.createElement('optgroup'); og.label = pname;
+    idx.forEach(([s, i]) => {
+      const [d, n] = stepState(i); tot += n; got += d;
+      const li = document.createElement('li');
+      const b = document.createElement('button');
+      b.innerHTML = `<span class="n">${String(i + 1).padStart(2, '0')}</span><span>${s.title}</span><span class="ok ${d >= n ? 'on' : d ? 'part' : ''}"></span>`;
+      if (i === cur) b.className = 'cur';
+      b.onclick = () => go(i);
+      li.appendChild(b); div.querySelector('ol').appendChild(li);
+      const o = document.createElement('option'); o.value = i; o.textContent = `${i + 1}. ${s.title}${d >= n ? ' ✓' : ''}`;
+      og.appendChild(o);
+    });
+    toc.appendChild(div); sel.appendChild(og);
+  });
+  sel.value = cur;
+  const done = steps.filter((_, i) => { const [d, n] = stepState(i); return d >= n; }).length;
+  $('bar').style.width = (100 * got / tot) + '%';
+  $('barlabel').textContent = `${done} / ${steps.length} étapes terminées · ${Math.round(100 * got / tot)} %`;
+}
+
+function go(i) {
+  cur = Math.max(0, Math.min(steps.length - 1, i));
+  const s = steps[cur];
+  side = s.side || 'F'; view = '2d';
+  history.replaceState(null, '', '#etape-' + (cur + 1));
+  Progress.setPref('cur', cur);
+  render(); renderToc();
+  document.querySelector('main').scrollTop = 0;
+  const active = document.querySelector('.phase button.cur'); if (active) active.scrollIntoView({ block: 'nearest' });
+}
+
+function esc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
+function tick(k, html, st) {
+  return `<li><label><input type="checkbox" data-k="${k}" ${st[k] ? 'checked' : ''}><span>${html}</span></label></li>`;
+}
+function stepProg() { const [d, n] = stepState(cur); const el = $('stepprog'); if (el) el.textContent = `${d} / ${n} cochés`; }
+
+function render() {
+  const s = steps[cur], st = prog[s.id] || {};
+  const [kname, kvar] = KIND[s.kind];
+  $('eyebrow').textContent = `Étape ${cur + 1} / ${steps.length} · ${DATA.phases.find(p => p[0] === s.phase)[1]}`;
+  $('title').textContent = s.title;
+  const b = s.board ? DATA.boards[s.board] : null;
+  $('chips').innerHTML = `<span class="chip" style="--k:var(${kvar})">${kname}</span>`
+    + (b ? `<span class="chip ghost">${b.name}</span>` : '')
+    + (s.qty ? `<span class="chip ghost">${s.qty}</span>` : '')
+    + `<span class="stepprog" id="stepprog"></span>`;
+  $('prev').disabled = cur === 0; $('next').disabled = cur === steps.length - 1;
+
+  $('grid').classList.toggle('noboard', !b && !s.figure);
+  $('viewer').hidden = !b && !s.figure;
+  for (const id of ['viewseg', 'sideseg']) $(id).hidden = !b;
+  if (b) drawBoard();
+  else if (s.figure) {
+    $('bname').textContent = 'Plan';
+    $('canvas').innerHTML = DATA.figs[s.figure];
+    svgEl = $('canvas').querySelector('svg');
+    full = svgEl.getAttribute('viewBox').split(' ').map(Number); vb = full.slice();
+    $('legend').textContent = 'Molette ou pincement pour zoomer, glisser pour déplacer.';
+  }
+
+  let h = '';
+  const parts = s.need.map((n, i) => [n, i]).filter(([n]) => n.kind === 'part');
+  const tools = s.need.map((n, i) => [n, i]).filter(([n]) => n.kind === 'tool');
+  if (s.need.length) {
+    h += '<section><h2>Besoin</h2><ul class="tick">';
+    if (parts.length) h += `<li class="sub">Pièces${s.qty ? ' (' + s.qty + ')' : ''}</li>` + parts.map(([n, i]) =>
+      tick('n' + i, `<span class="q">${esc(n.qty)} ×</span>${n.label}<span class="r">${n.refs ? esc(n.refs) + ' · ' : ''}${esc(n.ref)}</span>`, st)).join('');
+    if (tools.length) h += '<li class="sub">Outillage</li>' + tools.map(([n, i]) => tick('n' + i, esc(n.label), st)).join('');
+    h += '</ul></section>';
+  }
+  if (s.do && s.do.length) h += `<section><h2>À faire</h2><ul class="tick">${s.do.map((d, i) => tick('d' + i, `<span class="nb">${i + 1}.</span>${d}`, st)).join('')}</ul></section>`;
+  if (s.check && s.check.length) h += `<section class="box check"><h2>Contrôle</h2><ul class="tick">${s.check.map((d, i) => tick('c' + i, d, st)).join('')}</ul></section>`;
+  if (s.warn && s.warn.length) h += `<section class="box warn"><h2>Attention</h2><ul>${s.warn.map(d => `<li>${d}</li>`).join('')}</ul></section>`;
+  if (s.script) {
+    h += `<section><div class="scripthead"><h2>${s.script}</h2><button class="btn" data-copy="${esc(SCRIPTS[s.script])}">Copier</button></div><pre class="script">${esc(SCRIPTS[s.script])}</pre>`;
+    const mp = DATA.mpremote[s.script] || [];
+    if (mp.length) h += `<div class="mp"><h3>Avec mpremote : copie le script dans un fichier <code>${s.script}</code>, puis depuis son dossier</h3>` + mp.map(([what, cmd]) =>
+      `<div class="mpline"><span>${esc(what)}</span><code>${esc(cmd)}</code><button class="btn" data-copy="${esc(cmd)}">Copier</button></div>`).join('') + '</div>';
+    h += '</section>';
+  }
+  const n = nCards(s);
+  h += `<section><h2>Fait</h2><div class="cards">${Array.from({ length: n }, (_, k) =>
+    `<label><input type="checkbox" data-k="k${k}" ${st['k' + k] ? 'checked' : ''}>${n > 1 ? 'Carte ' + (k + 1) : 'Étape faite'}</label>`).join('')}</div></section>`;
+  h += '<section class="allrow"><button class="btn" id="allbtn"></button></section>';
+  $('col').innerHTML = h;
+  const boxes = [...$('col').querySelectorAll('input[type=checkbox]')];
+  const allLabel = () => { $('allbtn').textContent = boxes.every(b => b.checked) ? 'Tout décocher' : 'Tout cocher'; };
+  boxes.forEach(inp => inp.onchange = () => { setItem(inp.dataset.k, inp.checked); allLabel(); });
+  $('allbtn').onclick = () => {
+    const v = !boxes.every(b => b.checked);
+    const id = steps[cur].id; prog[id] = prog[id] || {};
+    boxes.forEach(b => { b.checked = v; if (v) prog[id][b.dataset.k] = true; else delete prog[id][b.dataset.k]; });
+    Progress.save(build, prog); renderToc(); stepProg(); allLabel();
+  };
+  allLabel();
+  stepProg();
+  $('col').querySelectorAll('[data-copy]').forEach(cp => cp.onclick = () => {
+    navigator.clipboard.writeText(cp.dataset.copy).then(() => { cp.textContent = 'Copié'; setTimeout(() => cp.textContent = 'Copier', 1500); })
+      .catch(() => { const r = document.createRange(); r.selectNodeContents(cp.previousElementSibling); const sl = getSelection(); sl.removeAllRanges(); sl.addRange(r); });
+  });
+}
+
+// ---- vue de la carte
+let vb = null, full = null, svgEl = null;
+function setVB() { if (svgEl) svgEl.setAttribute('viewBox', vb.join(' ')); }
+function drawBoard() {
+  const s = steps[cur], b = DATA.boards[s.board];
+  $('bname').textContent = b.name;
+  document.querySelectorAll('#viewseg button').forEach(x => x.classList.toggle('on', x.dataset.v === view));
+  document.querySelectorAll('#sideseg button').forEach(x => x.classList.toggle('on', x.dataset.s === side));
+  const c = $('canvas');
+  if (view === '3d') {
+    svgEl = null;
+    c.innerHTML = `<img alt="Rendu 3D de ${b.name}, ${side === 'F' ? 'recto' : 'verso'}" src="img/${s.board}_${side}.webp">`;
+    $('legend').textContent = 'Rendu 3D KiCad. Les composants à poser à cette étape sont surlignés dans la vue 2D.';
+    return;
+  }
+  c.innerHTML = DATA.svg[s.board + '_' + side];
+  svgEl = c.querySelector('svg');
+  const [x0, y0, x1, y1] = b.edge;
+  const mx = (x) => side === 'F' ? x : x0 + x1 - x;
+  const refs = new Set(s.refs || []);
+  const g = svgEl.querySelector('.hl');
+  let ux0 = Infinity, uy0 = Infinity, ux1 = -Infinity, uy1 = -Infinity, other = [];
+  const labels = refs.size <= 14;
+  b.fps.forEach(f => {
+    if (!refs.has(f.ref)) return;
+    const visible = f.side === side || f.tht;
+    if (!visible) { other.push(f.ref); return; }
+    const a = mx(f.bb[0]), bx = mx(f.bb[2]);
+    const rx = Math.min(a, bx), ry = f.bb[1], w = Math.abs(bx - a), hh = f.bb[3] - f.bb[1];
+    const r = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+    r.setAttribute('x', rx - .3); r.setAttribute('y', ry - .3); r.setAttribute('width', w + .6); r.setAttribute('height', hh + .6); r.setAttribute('rx', .6);
+    if (f.side !== side) r.setAttribute('class', 'other');
+    g.appendChild(r);
+    if (labels) {
+      const t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+      t.setAttribute('x', rx); t.setAttribute('y', ry - .9); t.textContent = f.ref; g.appendChild(t);
+    }
+    ux0 = Math.min(ux0, rx); uy0 = Math.min(uy0, ry); ux1 = Math.max(ux1, rx + w); uy1 = Math.max(uy1, ry + hh);
+  });
+  svgEl.classList.toggle('dim', refs.size > 0);
+  full = svgEl.getAttribute('viewBox').split(' ').map(Number);
+  vb = full.slice();
+  const bw = x1 - x0, bh = y1 - y0;
+  // Zoom sur les composants de l'étape quand ils n'occupent qu'un coin de la carte (≥ 24 mm de champ).
+  if (ux1 > ux0 && (ux1 - ux0) * (uy1 - uy0) < 0.3 * bw * bh) {
+    const cx = (ux0 + ux1) / 2, cy = (uy0 + uy1) / 2;
+    const w = Math.max(24, ux1 - ux0 + 20), h = Math.max(24, uy1 - uy0 + 22);
+    vb = [cx - w / 2, cy - h / 2 - 1, w, h];
+  }
+  setVB();
+  let leg = side === 'F' ? 'Recto, vu de dessus.' : 'Verso, vu de dessous (carte retournée).';
+  if (refs.size) leg += ' En orange : les composants de cette étape' + (other.length ? ` ; sur l'autre face : ${other.join(', ')}.` : '.');
+  $('legend').textContent = leg;
+}
+
+function zoom(f, cx, cy) {
+  if (!vb) return;
+  cx = cx ?? vb[0] + vb[2] / 2; cy = cy ?? vb[1] + vb[3] / 2;
+  const w = Math.min(full[2] * 1.2, Math.max(4, vb[2] * f)), h = vb[3] * (w / vb[2]);
+  vb = [cx - (cx - vb[0]) * (w / vb[2]), cy - (cy - vb[1]) * (h / vb[3]), w, h]; setVB();
+}
+function toSvg(e) {
+  const r = svgEl.getBoundingClientRect();
+  const s = Math.max(vb[2] / r.width, vb[3] / r.height);
+  const ox = vb[0] + vb[2] / 2 - (r.width * s) / 2, oy = vb[1] + vb[3] / 2 - (r.height * s) / 2;
+  return [ox + (e.clientX - r.left) * s, oy + (e.clientY - r.top) * s, s];
+}
+const stage = $('stage'), ptrs = new Map(); let pinch0 = null;
+stage.addEventListener('wheel', e => { if (!svgEl) return; e.preventDefault(); const [x, y] = toSvg(e); zoom(e.deltaY > 0 ? 1.15 : 1 / 1.15, x, y); }, { passive: false });
+stage.addEventListener('pointerdown', e => { if (!svgEl || e.target.closest('.zoom')) return; stage.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, [e.clientX, e.clientY]); });
+stage.addEventListener('pointermove', e => {
+  if (!ptrs.has(e.pointerId) || !svgEl) return;
+  const prev = ptrs.get(e.pointerId); ptrs.set(e.pointerId, [e.clientX, e.clientY]);
+  if (ptrs.size === 1) { const [, , s] = toSvg(e); vb[0] -= (e.clientX - prev[0]) * s; vb[1] -= (e.clientY - prev[1]) * s; setVB(); }
+  else if (ptrs.size === 2) {
+    const [a, b] = [...ptrs.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]);
+    if (pinch0) { const mid = toSvg({ clientX: (a[0] + b[0]) / 2, clientY: (a[1] + b[1]) / 2 }); zoom(pinch0 / d, mid[0], mid[1]); }
+    pinch0 = d;
+  }
+});
+const up = e => { ptrs.delete(e.pointerId); if (ptrs.size < 2) pinch0 = null; };
+stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', up);
+$('zin').onclick = () => zoom(1 / 1.4); $('zout').onclick = () => zoom(1.4); $('zfit').onclick = () => { if (full) { vb = full.slice(); setVB(); } };
+document.querySelectorAll('#viewseg button').forEach(x => x.onclick = () => { view = x.dataset.v; drawBoard(); });
+document.querySelectorAll('#sideseg button').forEach(x => x.onclick = () => { side = x.dataset.s; drawBoard(); });
+$('prev').onclick = () => go(cur - 1); $('next').onclick = () => go(cur + 1);
+$('stepsel').onchange = (e) => go(+e.target.value);
+document.addEventListener('keydown', e => {
+  if (e.target.closest('input, select, textarea')) return;
+  if (e.key === 'ArrowRight') go(cur + 1); else if (e.key === 'ArrowLeft') go(cur - 1);
+});
+function fromHash() { const m = /^#etape-(\d+)$/.exec(location.hash); return m ? +m[1] - 1 : Progress.pref('cur', 0); }
+window.addEventListener('hashchange', () => { const i = fromHash(); if (i !== cur) go(i); });
+$('buildsel').onchange = (e) => switchBuild(e.target.value);
+$('buildsel2').onchange = (e) => switchBuild(e.target.value);
+$('newbtn').onclick = () => { $('newform').hidden = false; $('newname').focus(); };
+$('newform').onsubmit = (e) => {
+  e.preventDefault();
+  const name = $('newname').value.trim(); if (!name) return;
+  $('newname').value = ''; $('newform').hidden = true; switchBuild(Progress.createBuild(name));
+};
+renderBuilds();
+go(fromHash());
+</script>

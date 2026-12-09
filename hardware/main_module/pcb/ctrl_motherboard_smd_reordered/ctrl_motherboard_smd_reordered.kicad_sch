@@ -1,0 +1,378 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "6110e3b3-8492-5e78-b657-4243518c2fdc")
+	(paper "A3")
+	(title_block
+		(title "Control motherboard / CMS RGB-3")
+		(rev "CMS-2")
+	)
+	(lib_symbols)
+	(sheet
+		(at 220.98 149.86)
+		(size 165.1 38.1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "5d0e4585-6079-51fb-9e04-3dad675ac079")
+		(property "Sheetname" "led_lines"
+			(at 220.98 148.59 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "led_lines.kicad_sch"
+			(at 220.98 189.23 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "ctrl_motherboard_smd_reordered"
+				(path "/6110e3b3-8492-5e78-b657-4243518c2fdc"
+					(page "8")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 30.48 93.98)
+		(size 165.1 38.1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "7a226146-5032-5195-bb93-6f8e89d3103c")
+		(property "Sheetname" "can_bela"
+			(at 30.48 92.71 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "can_bela.kicad_sch"
+			(at 30.48 133.35 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "ctrl_motherboard_smd_reordered"
+				(path "/6110e3b3-8492-5e78-b657-4243518c2fdc"
+					(page "3")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 220.98 93.98)
+		(size 165.1 38.1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "c0976232-48fc-5d2b-8b3a-523eee7fd572")
+		(property "Sheetname" "can_port"
+			(at 220.98 92.71 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "can_port.kicad_sch"
+			(at 220.98 133.35 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "ctrl_motherboard_smd_reordered"
+				(path "/6110e3b3-8492-5e78-b657-4243518c2fdc"
+					(page "7")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 30.48 205.74)
+		(size 165.1 38.1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "d155101f-7470-5ab2-b130-7cb475a3c75c")
+		(property "Sheetname" "vu_connectors"
+			(at 30.48 204.47 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "vu_connectors.kicad_sch"
+			(at 30.48 245.11 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "ctrl_motherboard_smd_reordered"
+				(path "/6110e3b3-8492-5e78-b657-4243518c2fdc"
+					(page "5")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 30.48 149.86)
+		(size 165.1 38.1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "df48526c-c7f9-506c-aca5-1d022f71e38a")
+		(property "Sheetname" "power_sequence"
+			(at 30.48 148.59 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "power_sequence.kicad_sch"
+			(at 30.48 189.23 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "ctrl_motherboard_smd_reordered"
+				(path "/6110e3b3-8492-5e78-b657-4243518c2fdc"
+					(page "4")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 220.98 38.1)
+		(size 165.1 38.1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "dfa1032f-f554-54b9-85c1-45d6a72fcb1b")
+		(property "Sheetname" "analog_mux"
+			(at 220.98 36.83 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "analog_mux.kicad_sch"
+			(at 220.98 77.47 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "ctrl_motherboard_smd_reordered"
+				(path "/6110e3b3-8492-5e78-b657-4243518c2fdc"
+					(page "6")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 220.98 205.74)
+		(size 165.1 38.1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "e7fc6e07-35fa-5f77-a43c-31d926ef868f")
+		(property "Sheetname" "other_connectors"
+			(at 220.98 204.47 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "other_connectors.kicad_sch"
+			(at 220.98 245.11 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "ctrl_motherboard_smd_reordered"
+				(path "/6110e3b3-8492-5e78-b657-4243518c2fdc"
+					(page "9")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 30.48 38.1)
+		(size 165.1 38.1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "f22b9313-1296-596a-b742-7c9f76c3fee7")
+		(property "Sheetname" "controller"
+			(at 30.48 36.83 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "controller.kicad_sch"
+			(at 30.48 77.47 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "ctrl_motherboard_smd_reordered"
+				(path "/6110e3b3-8492-5e78-b657-4243518c2fdc"
+					(page "2")
+				)
+			)
+		)
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+	(embedded_fonts no)
+)

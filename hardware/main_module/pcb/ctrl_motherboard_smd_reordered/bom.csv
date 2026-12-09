@@ -1,0 +1,112 @@
+reference,value,footprint
+U1,RaspberryPi_Pico,Module:RaspberryPi_Pico_Common_THT
+H1,M3 / GND chassis,nexus:MountingHole_3.2mm_M3_Pad5.0
+H2,M3 / GND chassis,nexus:MountingHole_3.2mm_M3_Pad5.0
+H3,M3 / GND chassis,nexus:MountingHole_3.2mm_M3_Pad5.0
+H4,M3 / GND chassis,nexus:MountingHole_3.2mm_M3_Pad5.0
+U101,CD4051BM,Package_SO:SOIC-16_3.9x9.9mm_P1.27mm
+C101,100n / 16V X7R,Capacitor_SMD:C_0805_2012Metric
+U102,CD4051BM,Package_SO:SOIC-16_3.9x9.9mm_P1.27mm
+C102,100n / 16V X7R,Capacitor_SMD:C_0805_2012Metric
+U103,CD4051BM,Package_SO:SOIC-16_3.9x9.9mm_P1.27mm
+C103,100n / 16V X7R,Capacitor_SMD:C_0805_2012Metric
+U104,CD4051BM,Package_SO:SOIC-16_3.9x9.9mm_P1.27mm
+C104,100n / 16V X7R,Capacitor_SMD:C_0805_2012Metric
+U105,CD4051BM,Package_SO:SOIC-16_3.9x9.9mm_P1.27mm
+C105,100n / 16V X7R,Capacitor_SMD:C_0805_2012Metric
+U106,CD4051BM,Package_SO:SOIC-16_3.9x9.9mm_P1.27mm
+C106,100n / 16V X7R,Capacitor_SMD:C_0805_2012Metric
+U107,CD4051BM,Package_SO:SOIC-16_3.9x9.9mm_P1.27mm
+C107,100n / 16V X7R,Capacitor_SMD:C_0805_2012Metric
+U108,CD4051BM,Package_SO:SOIC-16_3.9x9.9mm_P1.27mm
+C108,100n / 16V X7R,Capacitor_SMD:C_0805_2012Metric
+U109,CD4051BM,Package_SO:SOIC-16_3.9x9.9mm_P1.27mm
+C109,100n / 16V X7R,Capacitor_SMD:C_0805_2012Metric
+J2,QWIIC_BELA,Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical
+U302,SN65HVD230DR,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm
+R301,10k,Resistor_SMD:R_0805_2012Metric
+R302,10k,Resistor_SMD:R_0805_2012Metric
+R305,10k,Resistor_SMD:R_0805_2012Metric
+R306,4k7,Resistor_SMD:R_0805_2012Metric
+R307,4k7,Resistor_SMD:R_0805_2012Metric
+C302,100n / 16V X7R,Capacitor_SMD:C_0805_2012Metric
+J3,CAN IN / XLR5 femelle NC5FD-L-1,Connector_JST:JST_XH_B5B-XH-A_1x05_P2.50mm_Vertical
+J4,CAN OUT / XLR5 male NC5MD-L-1,Connector_JST:JST_XH_B5B-XH-A_1x05_P2.50mm_Vertical
+L301,ACT45B-101-2P-TL003 / 100uH,nexus:L_CommonMode_TDK_ACT45B
+D301,NUP2105L,Package_TO_SOT_SMD:SOT-23
+J5,12V IN / RD-65A sortie 12 V,"TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal"
+F301,2.5A hold 5A trip / 2920 16V,Fuse:Fuse_2920_7451Metric
+C306,10u / 50V X5R,Capacitor_SMD:C_1206_3216Metric
+D302,SMAJ15A / TVS 12V,Diode_SMD:D_SMA
+U303,LM393DR2G,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm
+R310,1k,Resistor_SMD:R_0805_2012Metric
+R311,1k,Resistor_SMD:R_0805_2012Metric
+R312,10k,Resistor_SMD:R_0805_2012Metric
+R313,10k,Resistor_SMD:R_0805_2012Metric
+D303,1N4148W,Diode_SMD:D_SOD-123
+D304,1N4148W,Diode_SMD:D_SOD-123
+D305,1N4148W,Diode_SMD:D_SOD-123
+D306,1N4148W,Diode_SMD:D_SOD-123
+C303,1n / 50V X7R,Capacitor_SMD:C_0805_2012Metric
+C304,1n / 50V X7R,Capacitor_SMD:C_0805_2012Metric
+R314,10k,Resistor_SMD:R_0805_2012Metric
+R315,30k,Resistor_SMD:R_0805_2012Metric
+R316,30k,Resistor_SMD:R_0805_2012Metric
+R317,10k,Resistor_SMD:R_0805_2012Metric
+R318,1M,Resistor_SMD:R_0805_2012Metric
+R319,1M,Resistor_SMD:R_0805_2012Metric
+R320,10k,Resistor_SMD:R_0805_2012Metric
+R321,10k,Resistor_SMD:R_0805_2012Metric
+Q301,BSS138,Package_TO_SOT_SMD:SOT-23
+Q302,BSS138,Package_TO_SOT_SMD:SOT-23
+R308,120R,Resistor_SMD:R_0805_2012Metric
+R309,120R,Resistor_SMD:R_0805_2012Metric
+Q303,2N7002,Package_TO_SOT_SMD:SOT-23
+Q304,2N7002,Package_TO_SOT_SMD:SOT-23
+C305,100n / 16V X7R,Capacitor_SMD:C_0805_2012Metric
+J1,5V_IN,"TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal"
+F1,5A hold 10A trip / 2920,Fuse:Fuse_2920_7451Metric
+D2,SMAJ5.0A / TVS 5V,Diode_SMD:D_SMA
+L1,10uH 3.5A SRN8040 / DNP,Inductor_SMD:L_Bourns-SRN8040_8x8.15mm
+R608,0R / pont L1,Resistor_SMD:R_1206_3216Metric
+C4,1000u / 10V radial,Capacitor_THT:CP_Radial_D10.0mm_P5.00mm
+C1,100u / 16V / select MPN,Capacitor_SMD:CP_Elec_6.3x7.7
+C2,100u / 16V / select MPN,Capacitor_SMD:CP_Elec_6.3x7.7
+C3,10u / 16V X5R,Capacitor_SMD:C_1206_3216Metric
+D1,SS14 / USB backfeed block,Diode_SMD:D_SMA
+R501,100k / 1%,Resistor_SMD:R_0805_2012Metric
+R502,10k / 1%,Resistor_SMD:R_0805_2012Metric
+C502,1n / 50V X7R,Capacitor_SMD:C_0805_2012Metric
+R601,100R / serie donnees,Resistor_SMD:R_0805_2012Metric
+R602,100R / serie donnees,Resistor_SMD:R_0805_2012Metric
+R603,100R / serie donnees,Resistor_SMD:R_0805_2012Metric
+R604,100R / serie donnees,Resistor_SMD:R_0805_2012Metric
+R605,100R / serie donnees,Resistor_SMD:R_0805_2012Metric
+R606,100R / serie donnees,Resistor_SMD:R_0805_2012Metric
+C111,1n / 50V X7R,Capacitor_SMD:C_0805_2012Metric
+C112,1n / 50V X7R,Capacitor_SMD:C_0805_2012Metric
+C113,1n / 50V X7R,Capacitor_SMD:C_0805_2012Metric
+C114,1n / 50V X7R,Capacitor_SMD:C_0805_2012Metric
+C115,1n / 50V X7R,Capacitor_SMD:C_0805_2012Metric
+C116,1n / 50V X7R,Capacitor_SMD:C_0805_2012Metric
+C117,1n / 50V X7R,Capacitor_SMD:C_0805_2012Metric
+C118,1n / 50V X7R,Capacitor_SMD:C_0805_2012Metric
+C119,1n / 50V X7R,Capacitor_SMD:C_0805_2012Metric
+C120,1n / 50V X7R,Capacitor_SMD:C_0805_2012Metric
+J10,MOSES_1 / RGB-3,Connector_IDC:IDC-Header_2x08_P2.54mm_Vertical
+J11,MOSES_2 / RGB-3,Connector_IDC:IDC-Header_2x08_P2.54mm_Vertical
+J12,MOSES_3 / RGB-3,Connector_IDC:IDC-Header_2x08_P2.54mm_Vertical
+J13,MOSES_4 / RGB-3,Connector_IDC:IDC-Header_2x08_P2.54mm_Vertical
+J14,VU_MASTER / RGB-3,Connector_IDC:IDC-Header_2x08_P2.54mm_Vertical
+J15,VU_BOOTH / RGB-3,Connector_IDC:IDC-Header_2x08_P2.54mm_Vertical
+J20,INPUT_A / RGB-3,Connector_IDC:IDC-Header_2x06_P2.54mm_Vertical
+J21,INPUT_B / RGB-3,Connector_IDC:IDC-Header_2x06_P2.54mm_Vertical
+J22,INPUT_C / RGB-3,Connector_IDC:IDC-Header_2x06_P2.54mm_Vertical
+J23,INPUT_D / RGB-3,Connector_IDC:IDC-Header_2x06_P2.54mm_Vertical
+J24,RETURNS_A / RGB-3,Connector_IDC:IDC-Header_2x06_P2.54mm_Vertical
+J25,RETURNS_B / RGB-3,Connector_IDC:IDC-Header_2x06_P2.54mm_Vertical
+J26,EQ_1_3,Connector_JST:JST_XH_B5B-XH-A_1x05_P2.50mm_Vertical
+J27,EQ_4_6,Connector_JST:JST_XH_B5B-XH-A_1x05_P2.50mm_Vertical
+J28,EQ_7_9,Connector_JST:JST_XH_B5B-XH-A_1x05_P2.50mm_Vertical
+J29,EQ_10_11,Connector_JST:JST_XH_B5B-XH-A_1x05_P2.50mm_Vertical
+J30,EQ_12_13,Connector_JST:JST_XH_B5B-XH-A_1x05_P2.50mm_Vertical

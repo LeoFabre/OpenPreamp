@@ -1,0 +1,15 @@
+{
+  "led": "C52917434",
+  "leds": 36,
+  "ma_per_channel": 12.0,
+  "board_5v_current_a_white": 1.296,
+  "six_boards_5v_current_a_white": 7.776,
+  "sources": [
+    "https://www.lcsc.com/product-detail/C52917434.html"
+  ],
+  "assumptions": [
+    "12 mA/canal constant, 0.001 mA de repos par LED (fiche WS2812B-2020-V6).",
+    "Blanc plein sur toutes les LED, PWM 255/256 ignore : cas de mire, pas d usage. Le VU a pleine luminosite (vert/rouge 1 canal, ambre 2) tire ~0,4 du blanc.",
+    "Hors mere et rail +3V3 (pots)."
+  ]
+}

@@ -1,0 +1,18 @@
+; SPDX-License-Identifier: PolyForm-Shield-1.0.0
+; WS2812B-2020-V6, timing de FIRMWARE_LED_CHAINS.md a 20 MHz (50 ns le cycle) :
+;   bit 0 = T1 haut, T2 + T3 bas = 0,30 / 0,95 us
+;   bit 1 = T1 + T2 haut, T3 bas = 0,65 / 0,60 us
+; Sans donnee, la SM attend sur `out` avec side 0 : la ligne reste basse.
+.program ws2812
+.side_set 1
+.define public T1 6
+.define public T2 7
+.define public T3 12
+.wrap_target
+bitloop:
+    out x, 1        side 0 [T3 - 1]
+    jmp !x do_zero  side 1 [T1 - 1]
+    jmp bitloop     side 1 [T2 - 1]
+do_zero:
+    nop             side 0 [T2 - 1]
+.wrap

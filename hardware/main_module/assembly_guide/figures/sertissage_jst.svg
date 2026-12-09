@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 660" class="fig" role="img" aria-label="Sertir un contact JST, le mettre dans son boîtier, broche 1 aux deux bouts">
+<style>.fig .t{font:700 15px Archivo,sans-serif;letter-spacing:.04em;fill:#f0ede8}.fig .l{font:12px "IBM Plex Mono",monospace;fill:#e8ece6}.fig .s{font:11px "IBM Plex Mono",monospace;fill:#9aa59e}.fig .k{font:700 12px "IBM Plex Mono",monospace;fill:#121a15;text-anchor:middle;dominant-baseline:central}.fig .met{fill:#c9a24a}.fig .cu{fill:#d9824a}.fig .lead{stroke:#9aa59e;stroke-width:1;stroke-dasharray:3 3}</style>
+
+<!-- 1. le contact serti -->
+<text class="t" x="20" y="26">1. LE CONTACT SERTI, VU DE CÔTÉ</text>
+<rect x="318" y="102" width="322" height="34" rx="8" fill="#7a4a24"/>
+<rect x="236" y="108" width="84" height="22" class="cu"/>
+<line x1="236" y1="113" x2="320" y2="113" stroke="#f0b27a" stroke-width="1.2"/>
+<line x1="236" y1="119" x2="320" y2="119" stroke="#f0b27a" stroke-width="1.2"/>
+<line x1="236" y1="125" x2="320" y2="125" stroke="#f0b27a" stroke-width="1.2"/>
+<rect x="40" y="94" width="160" height="50" rx="3" class="met"/>
+<polyline points="120,94 178,74" fill="none" stroke="#c9a24a" stroke-width="5" stroke-linecap="round"/>
+<rect x="200" y="114" width="40" height="12" class="met"/>
+<rect x="240" y="100" width="60" height="38" rx="5" class="met" opacity=".6"/>
+<rect x="300" y="114" width="30" height="12" class="met"/>
+<rect x="330" y="92" width="72" height="54" rx="6" class="met" opacity=".6"/>
+<circle cx="120" cy="164" r="10" fill="#e8ece6"/><text class="k" x="120" y="164">A</text>
+<circle cx="270" cy="164" r="10" fill="#e8ece6"/><text class="k" x="270" y="164">B</text>
+<circle cx="366" cy="164" r="10" fill="#e8ece6"/><text class="k" x="366" y="164">C</text>
+<circle cx="178" cy="60" r="10" fill="#e8ece6"/><text class="k" x="178" y="60">D</text>
+<line x1="120" y1="144" x2="120" y2="154" class="lead"/>
+<line x1="270" y1="138" x2="270" y2="154" class="lead"/>
+<line x1="366" y1="146" x2="366" y2="154" class="lead"/>
+<text class="s" x="20" y="168">← embase</text>
+<text class="s" x="630" y="88" text-anchor="end">fil →</text>
+<path d="M 232 86 V 78 H 406 V 86" fill="none" stroke="#e8892a" stroke-width="2"/>
+<text class="s" x="319" y="70" text-anchor="middle" style="fill:#e8892a">dans la mâchoire : B et C seulement</text>
+<text class="l" x="20" y="198">A  douille : reçoit la broche. Pas de cuivre dedans.</text>
+<text class="l" x="20" y="218">B  petites ailettes : serrent le cuivre, dénudé 1,5 à 2 mm.</text>
+<text class="l" x="20" y="238">C  grandes ailettes : serrent l'isolant, pas le cuivre.</text>
+<text class="l" x="20" y="258">D  languette d'arrêt : hors de la pince, sinon aplatie.</text>
+
+<!-- 2. dans le boîtier -->
+<text class="t" x="20" y="306">2. DANS LE BOÎTIER : LANGUETTE CÔTÉ FENÊTRE</text>
+<rect x="30" y="336" width="230" height="74" rx="4" fill="#e8e4da"/>
+<rect x="128" y="336" width="44" height="14" fill="#1b211d"/>
+<rect x="40" y="356" width="150" height="34" rx="2" class="met"/>
+<polyline points="118,356 160,343" fill="none" stroke="#c9a24a" stroke-width="5" stroke-linecap="round"/>
+<rect x="190" y="367" width="30" height="12" class="met"/>
+<rect x="220" y="357" width="46" height="32" rx="5" class="met" opacity=".85"/>
+<rect x="266" y="358" width="70" height="30" rx="5" class="met" opacity=".85"/>
+<rect x="336" y="358" width="70" height="30" rx="8" fill="#7a4a24"/>
+<text class="s" x="150" y="328" text-anchor="middle">fenêtre</text>
+<path d="M 250 430 L 170 430" stroke="#e8ece6" stroke-width="2" fill="none" marker-end="url(#fl)"/>
+<defs><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e8ece6"/></marker></defs>
+<text class="s" x="258" y="434">pousse jusqu'au clic</text>
+<text class="l" x="420" y="350">Le boîtier est vu en coupe.</text>
+<text class="l" x="420" y="370">La languette entre dans</text>
+<text class="l" x="420" y="388">la fenêtre et bloque.</text>
+<text class="l" x="420" y="414">Pour ressortir un contact :</text>
+<text class="l" x="420" y="432">soulève la languette par</text>
+<text class="l" x="420" y="450">la fenêtre (aiguille), tire.</text>
+
+<!-- 3. broche 1 aux deux bouts -->
+<text class="t" x="20" y="496">3. LE MÊME FIL SUR LA BROCHE 1 AUX DEUX BOUTS</text>
+<line x1="86" y1="530" x2="554" y2="530" stroke="#8b5a2b" stroke-width="5"/>
+<line x1="86" y1="552" x2="554" y2="552" stroke="#d23c3c" stroke-width="5"/>
+<line x1="86" y1="574" x2="554" y2="574" stroke="#e8892a" stroke-width="5"/>
+<line x1="86" y1="596" x2="554" y2="596" stroke="#e6cf3a" stroke-width="5"/>
+<line x1="86" y1="618" x2="554" y2="618" stroke="#3fa65a" stroke-width="5"/>
+<rect x="34" y="516" width="52" height="116" rx="4" fill="#e8e4da"/>
+<rect x="554" y="518" width="40" height="112" rx="4" fill="#e8e4da"/>
+<g class="k" style="fill:#121a15"><text class="k" x="60" y="530">1</text><text class="k" x="60" y="552">2</text><text class="k" x="60" y="574">3</text><text class="k" x="60" y="596">4</text><text class="k" x="60" y="618">5</text>
+<text class="k" x="574" y="552">2</text><text class="k" x="574" y="574">3</text><text class="k" x="574" y="596">4</text><text class="k" x="574" y="618">5</text><text class="k" x="574" y="530">1</text></g>
+<circle cx="44" cy="530" r="5" fill="#d23c3c"/>
+<circle cx="586" cy="530" r="5" fill="#d23c3c"/>
+<text class="s" x="60" y="650" text-anchor="middle">mère (XH)</text>
+<text class="s" x="574" y="650" text-anchor="middle">EQ (PH)</text>
+<text class="s" x="320" y="516" text-anchor="middle">point au feutre = trou posé sur la broche 1 de l'embase</text>
+<text class="s" x="320" y="650" text-anchor="middle">fil 1 : marron (1re bande) ou bleu (2e bande)</text>
+</svg>

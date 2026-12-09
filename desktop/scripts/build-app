@@ -1,0 +1,161 @@
+#!/usr/bin/env bash
+# Builds the OpenPreamp desktop app (macOS) for local use: bridge + SPA + the iPlug2 app, with the
+# bridge and the SPA staged INSIDE the .app (Contents/Resources), so the result is self-contained and
+# behaves like the shipped layout. Signed with your Apple Development identity when one is in the
+# keychain (macOS then remembers its audio permissions across rebuilds), not packaged: for the .pkg,
+# see desktop/scripts/macos-pkg.
+#
+#   ./desktop/scripts/build-app                  full build (submodules, bridge, SPA, app)
+#   ./desktop/scripts/build-app --debug          Debug app (own build dir: desktop/build-debug)
+#   ./desktop/scripts/build-app --clean          wipe the CMake build dir first
+#   ./desktop/scripts/build-app --skip-bridge    reuse webapp/backend/target/release/nexus-bridge
+#   ./desktop/scripts/build-app --skip-spa       reuse webapp/frontend/dist
+#   ./desktop/scripts/build-app --app-only       = --skip-bridge --skip-spa
+#   ./desktop/scripts/build-app --test           also run ctest at the end
+#   ./desktop/scripts/build-app --check          only check the prerequisites
+#
+# Output: desktop/build/out/OpenPreamp.app (Release) or desktop/build-debug/out/OpenPreamp.app.
+# Launch it with desktop/scripts/run-app. Logs of each step: <build dir>/logs/.
+# Written for macOS's bash 3.2: no associative arrays, no ${x^^}.
+
+set -uo pipefail
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"      # desktop/
+REPO="$(cd "$ROOT/.." && pwd)"
+
+die()  { echo "ERROR: $*" >&2; exit 1; }
+step() { echo; echo "== $*"; }
+
+CONFIG=Release; CLEAN=0; BRIDGE=1; SPA=1; TEST=0; CHECK_ONLY=0
+while [ $# -gt 0 ]; do
+    case "$1" in
+        --debug)       CONFIG=Debug ;;
+        --clean)       CLEAN=1 ;;
+        --skip-bridge) BRIDGE=0 ;;
+        --skip-spa)    SPA=0 ;;
+        --app-only)    BRIDGE=0; SPA=0 ;;
+        --test)        TEST=1 ;;
+        --check)       CHECK_ONLY=1 ;;
+        -h|--help)     sed -n '2,17p' "$0"; exit 0 ;;
+        *)             die "unknown option: $1 (see --help)" ;;
+    esac
+    shift
+done
+
+[ "$(uname -s)" = Darwin ] || die "macOS only (Windows: see .github/workflows/desktop-windows.yml)"
+
+if [ "$CONFIG" = Debug ]; then BUILD="$ROOT/build-debug"; else BUILD="$ROOT/build"; fi
+LOGS="$BUILD/logs"
+BRIDGE_BIN="$REPO/webapp/backend/target/release/nexus-bridge"
+SPA_DIST="$REPO/webapp/frontend/dist"
+APP="$BUILD/out/OpenPreamp.app"
+
+# Runs a command with its output in a log; on failure shows the tail and stops.
+run_logged() {
+    local name="$1"; shift
+    mkdir -p "$LOGS"
+    local log="$LOGS/$name.log"
+    local t0=$SECONDS
+    if ! "$@" > "$log" 2>&1; then
+        tail -30 "$log" >&2
+        die "$name failed (full log: $log)"
+    fi
+    echo "   ok ($((SECONDS - t0)) s, log: $log)"
+}
+
+# --- 1. prerequisites ----------------------------------------------------------
+step "Prerequisites"
+# rustup's default install dir, in case the shell was opened before rustup edited the profile.
+case ":$PATH:" in *":$HOME/.cargo/bin:"*) ;; *) [ -d "$HOME/.cargo/bin" ] && PATH="$HOME/.cargo/bin:$PATH" ;; esac
+MISSING=0
+need() {   # need <command> <how to get it>
+    if command -v "$1" > /dev/null 2>&1; then
+        echo "   $1: $(command -v "$1")"
+    else
+        echo "   $1: MISSING -> $2" >&2; MISSING=1
+    fi
+}
+need cmake "brew install cmake"
+need ninja "brew install ninja"
+[ "$BRIDGE" = 1 ] && need cargo "curl https://sh.rustup.rs -sSf | sh   (then open a new shell)"
+[ "$SPA" = 1 ]    && need npm   "brew install node"
+# The main-menu .xib needs ibtool, i.e. FULL Xcode: the Command Line Tools are not enough, and
+# without the nib the app starts with no window (CMakeLists.txt refuses to configure).
+if xcrun --find ibtool > /dev/null 2>&1; then
+    echo "   ibtool: $(xcrun --find ibtool)"
+else
+    echo "   ibtool: MISSING -> install Xcode (App Store), then: sudo xcode-select -s /Applications/Xcode.app" >&2
+    echo "           (active developer dir: $(xcode-select -p 2>/dev/null || echo none))" >&2
+    MISSING=1
+fi
+[ "$MISSING" = 0 ] || die "missing prerequisites (above)"
+[ "$CHECK_ONLY" = 1 ] && { echo; echo "All prerequisites present."; exit 0; }
+
+# --- 2. submodules -------------------------------------------------------------
+# Only the ones the desktop build reads; never touches one that is already checked out.
+step "Submodules"
+cd "$REPO" || die "cannot cd to $REPO"
+for sm in desktop/iplug2 third_party/dubplex-siren-core; do
+    if git submodule status "$sm" 2>/dev/null | grep -q '^-'; then
+        echo "   init $sm"
+        git submodule update --init --recursive "$sm" || die "could not init $sm"
+    else
+        echo "   $sm: present"
+    fi
+done
+
+# --- 3. bridge -----------------------------------------------------------------
+# Host architecture only (a local run does not need the universal lipo of macos-pkg). It lands in
+# target/release/, which is also the path the app's dev-tree fallback looks for.
+if [ "$BRIDGE" = 1 ]; then
+    step "nexus-bridge (cargo build --release)"
+    (cd "$REPO/webapp/backend" && run_logged bridge cargo build --release --locked) || exit 1
+fi
+[ -x "$BRIDGE_BIN" ] || die "no bridge at $BRIDGE_BIN (run without --skip-bridge)"
+
+# --- 4. SPA --------------------------------------------------------------------
+if [ "$SPA" = 1 ]; then
+    step "SPA (npm ci + npm run build)"
+    cd "$REPO/webapp/frontend" || die "cannot cd to webapp/frontend"
+    # npm ci only when the lockfile changed since the last install (it wipes node_modules: slow).
+    if [ ! -d node_modules ] || [ package-lock.json -nt node_modules/.package-lock.json ]; then
+        run_logged spa-install npm ci
+    else
+        echo "   node_modules up to date (npm ci skipped)"
+    fi
+    run_logged spa-build npm run build
+fi
+[ -f "$SPA_DIST/index.html" ] || die "no SPA at $SPA_DIST (run without --skip-spa)"
+
+# --- 5. app --------------------------------------------------------------------
+step "OpenPreamp.app ($CONFIG, $BUILD)"
+[ "$CLEAN" = 1 ] && { echo "   clean"; rm -rf "$BUILD"; }
+# CMake writes Contents/Info.plist at generate time and the build never re-creates it: a stale
+# bundle must go before the configure (same trap macos-pkg documents).
+rm -rf "$APP"
+run_logged configure cmake -S "$ROOT" -B "$BUILD" -G Ninja \
+    -DCMAKE_BUILD_TYPE="$CONFIG" -DIPLUG_DEPLOY_PLUGINS=OFF -DOPENPREAMP_BUILD_TESTS=ON \
+    -DNEXUS_BRIDGE_BINARY="$BRIDGE_BIN" -DNEXUS_SPA_DIST="$SPA_DIST"
+run_logged build cmake --build "$BUILD" -j "$(sysctl -n hw.ncpu)"
+
+[ -d "$APP" ] || die "build finished but $APP is missing"
+[ -f "$APP/Contents/Info.plist" ] || die "$APP has no Info.plist (stale bundle?): rerun with --clean"
+[ -x "$APP/Contents/Resources/nexus-bridge" ] || die "the bridge was not staged into the bundle"
+[ -f "$APP/Contents/Resources/dist/index.html" ] || die "the SPA was not staged into the bundle"
+
+# --- 6. signature (dev) --------------------------------------------------------
+# Done by the CMake build itself (CMakeLists.txt, "macOS dev signature"; identity override:
+# -DOPENPREAMP_SIGN_IDENTITY=...). Reported here.
+step "Signature"
+echo "   $(codesign -dvv "$APP" 2>&1 | sed -n 's/^Authority=//p;s/^Signature=//p' | head -1)"
+
+# --- 7. tests ------------------------------------------------------------------
+if [ "$TEST" = 1 ]; then
+    step "ctest"
+    run_logged ctest ctest --test-dir "$BUILD" --output-on-failure
+fi
+
+VERSION=$(sed -n 's/^#define PLUG_VERSION_STR *"\(.*\)".*/\1/p' "$ROOT/config.h")
+echo
+echo "Built OpenPreamp $VERSION ($CONFIG): $APP"
+[ "$CONFIG" = Debug ] && RUN_ARGS=" --debug" || RUN_ARGS=""
+echo "Launch: ./desktop/scripts/run-app$RUN_ARGS"

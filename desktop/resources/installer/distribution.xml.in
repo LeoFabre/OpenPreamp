@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Template read by desktop/scripts/macos-pkg, which fills the @...@ placeholders. One component:
+     OpenPreamp.app into /Applications. Titles are keys translated in <lang>.lproj/Localizable.strings. -->
+<installer-gui-script minSpecVersion="2">
+    <title>OPENPREAMP_TITLE</title>
+    <license    file="license.txt"/>
+    <options customize="never" require-scripts="false" hostArchitectures="arm64,x86_64"/>
+    <domains enable_localSystem="true" enable_anywhere="false" enable_currentUserHome="false"/>
+    <volume-check>
+        <allowed-os-versions>
+            <os-version min="11.0"/>
+        </allowed-os-versions>
+    </volume-check>
+    <choices-outline>
+@OUTLINE@    </choices-outline>
+@CHOICES@@PKGREFS@</installer-gui-script>

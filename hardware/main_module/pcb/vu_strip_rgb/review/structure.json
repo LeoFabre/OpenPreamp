@@ -1,0 +1,9 @@
+{
+  "components": 50,
+  "connected_pins": 186,
+  "nets": 43,
+  "chain_length": 37,
+  "faceplate_led_centres_checked": 72,
+  "result": "PASS",
+  "limitation": "Structural checks only; routing and optical qualification remain."
+}

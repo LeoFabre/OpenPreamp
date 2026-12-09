@@ -1,0 +1,13 @@
+# Deps of the standalone exporters + the test suite. NOT needed inside Fusion 360 (which runs
+# main_module_faceplate.py against its own bundled Python and only needs the stdlib).
+#
+#     python -m pip install -r requirements.txt
+#     python test_layout.py
+
+ezdxf        # the PCB-zone DXFs and the plate-cut DXF
+Pillow       # the silkscreen decal PNG + the layout render
+
+# NOT here: anything for the plate STL. Fusion writes it as part of the build (it already has
+# the exact solid), which is one line and no second copy of the geometry. The cut DXF stays
+# scripted for the opposite reason: it is the file a shop CUTS, so it must be producible and
+# checkable without a Fusion licence -- by a maker, and by CI.

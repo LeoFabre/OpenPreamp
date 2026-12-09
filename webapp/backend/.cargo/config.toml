@@ -1,0 +1,9 @@
+# Cross-build for the Bela (aarch64). Without this, `cargo build --target
+# aarch64-unknown-linux-gnu` compiles fine but links with the host's x86_64 `cc`
+# and dies with "incompatible with elf64-x86-64". build-bridge-aarch64.sh apt-gets
+# gcc-aarch64-linux-gnu inside the container; this points cargo at it.
+#
+# Host (x86_64) builds and `cargo test` are unaffected — this only applies to the
+# aarch64 target.
+[target.aarch64-unknown-linux-gnu]
+linker = "aarch64-linux-gnu-gcc"

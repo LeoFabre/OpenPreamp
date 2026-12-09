@@ -1,0 +1,10 @@
+{
+    "autodeskProduct": "Fusion360",
+    "type": "script",
+    "author": "nexus-preamp",
+    "description": {
+        "": "Build all mockup components (caps, toggles, LEDs, baffles) into a standalone NexusMockups document."
+    },
+    "supportedOS": "windows|mac",
+    "editEnabled": true
+}

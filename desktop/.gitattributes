@@ -1,0 +1,9 @@
+# The iPlug2 patches are a BYTE contract: `git apply` matches context lines exactly. On the
+# GitHub Windows runners core.autocrlf=true turns a checked-out .patch into CRLF, while iPlug2's
+# own .gitattributes (`* -text`) keeps Scripts/cmake/APP.cmake in LF -> "patch does not apply"
+# at configure (desktop-windows run 40622441011, 2026-10-28). `-text` forbids any translation.
+patches/iplug2/*.patch -text
+
+# Shell scripts stay LF on a Windows copy (a \r after the shebang makes them unrunnable).
+scripts/macos-pkg text eol=lf
+*.sh text eol=lf

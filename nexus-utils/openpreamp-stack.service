@@ -1,0 +1,27 @@
+# SPDX-License-Identifier: PolyForm-Shield-1.0.0
+# Starts the whole OpenPreamp stack at boot: bridge + web UI first, then the audio engine (-p16), through
+# start-engine.sh so the measured bridge-first order is kept (see its header). Device layout (since the
+# 2026-07-30 rebrand): /root/openpreamp-utils, /opt/openpreamp, logs on tmpfs (/dev/shm), never the SD.
+#
+# Install on the device:
+#   cp openpreamp-stack.service /etc/systemd/system/ && systemctl daemon-reload
+#   systemctl enable --now openpreamp-stack
+# Manual control keeps working: start-engine.sh / stop-engine.sh restart the processes in place; then
+# `systemctl restart openpreamp-stack` puts systemd back in charge.
+[Unit]
+Description=OpenPreamp stack (bridge + web UI + audio engine)
+After=local-fs.target network.target bela-usb-gadgets.service
+
+[Service]
+Type=oneshot
+# systemd gives a root unit no HOME: without it the engine resolved $HOME/SampleTower/samples_config.json
+# against its cwd and loaded no sample at boot (2026-11-19). Sessions over ssh have HOME, so it only showed at boot.
+Environment=HOME=/root
+RemainAfterExit=yes
+ExecStart=/root/openpreamp-utils/start-engine.sh 16
+ExecStop=/root/openpreamp-utils/stop-engine.sh
+ExecStop=/root/openpreamp-utils/stop-bridge.sh
+TimeoutStartSec=120
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,14 @@
+# tools/crossbuild/sysroot.lock — everything that enters the cross-build image, pinned, so a clean
+# rebuild reproduces the image with NO device attached. Bump this only when the device's Bela image
+# changes (re-run extract-sysroot.sh + re-capture bela-flags.mk, then update the values here).
+# Values are quoted so this file is `source`-able by build-image.sh.
+BASE_IMAGE="debian:bookworm-slim@sha256:7b140f374b289a7c2befc338f42ebe6441b7ea838a042bbd5acbfca6ec875818"
+TOOLCHAIN="clang-15 + lld-15 + arm64-cross (apt, debian bookworm)"
+BELA_VERSION="fb362a5"
+DEVICE_KERNEL="6.12.49-ti-arm64-r55-evl-2"
+DEVICE_CLANG="15.0.6"
+# Private repo: build-image.sh downloads the asset with `gh` (authenticated) and sha256-verifies it,
+# then the Dockerfile COPYs it — no token inside the image.
+SYSROOT_TAG="crossbuild-sysroot-fb362a5"
+SYSROOT_ASSET="bela-sysroot-fb362a5-20260718.tar.zst"
+SYSROOT_SHA256="158a70e2d2414863420c81f6555dc02944719bc9c3ebc155a17452360a96932d"

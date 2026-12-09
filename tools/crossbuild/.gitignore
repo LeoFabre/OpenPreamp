@@ -1,0 +1,5 @@
+# Local cross-build outputs (never committed).
+out/
+sysroot/
+*.o
+*.tar.zst

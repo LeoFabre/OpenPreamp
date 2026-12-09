@@ -1,0 +1,111 @@
+OpenPreamp patch 0008 — "app-confirm-on-close": the plug-in decides what closing and quitting do.
+
+Altered files (zlib licence, clause 2 — marked as changed from the iPlug2 d54f690 originals):
+  IPlug/APP/IPlugAPP_dialog.cpp WM_CLOSE asks the plug-in first (OpenPreamp_OnMainWindowClose) and
+                                the window survives when it says so; ID_QUIT (File > Quit on
+                                Windows) asks OpenPreamp_OnQuitRequest the same way; WM_ENDSESSION
+                                (Windows logoff / shutdown) calls OpenPreamp_OnEndSession, which
+                                stops the engine and the bridge before the process is killed.
+  IPlug/APP/IPlugAPP_main.cpp   Windows single-instance path: a second launch RESTORES the first
+                                instance's window (minimised, or hidden in the IGraphics launcher's
+                                tray) before bringing it to the front. macOS: SWELLAPP_SHOULDDESTROY
+                                (Cmd+Q, the app menu's Quit, a logout) asks
+                                OpenPreamp_OnAppShouldTerminate, which may hold the quit.
+All under OPENPREAMP_EXTERNAL_AUDIO; the hooks are defined in desktop/src/AppHooks.cpp. Story 7-11
+(the WebView window) uses them for "close = quit, with confirmation"; the IGraphics launcher still
+uses WM_CLOSE to hide in its tray. Applied at configure time by desktop/CMakeLists.txt; never
+commit inside desktop/iplug2.
+
+diff --git a/IPlug/APP/IPlugAPP_dialog.cpp b/IPlug/APP/IPlugAPP_dialog.cpp
+index 7b9b508..e4465bd 100644
+--- a/IPlug/APP/IPlugAPP_dialog.cpp
++++ b/IPlug/APP/IPlugAPP_dialog.cpp
+@@ -27,6 +27,15 @@ extern "C" bool SaveWindowScreenshot(void* hwnd, const char* path);
+ 
+ using namespace iplug;
+ 
++#ifdef OPENPREAMP_EXTERNAL_AUDIO
++// OpenPreamp (patch 0008): the plug-in decides what closing and quitting do. All return true when
++// the main window must STAY (the IGraphics launcher hid it in its tray, or the user cancelled the
++// quit confirmation of the WebView window); false lets the stock path destroy it and quit.
++extern "C" bool OpenPreamp_OnMainWindowClose(void);   // WM_CLOSE: close button, Alt+F4, Cmd+W
++extern "C" bool OpenPreamp_OnQuitRequest(void);       // ID_QUIT: File > Quit (Windows)
++extern "C" void OpenPreamp_OnEndSession(void);        // Windows is logging off / shutting down
++#endif
++
+ #if !defined NO_IGRAPHICS
+ #include "IGraphics.h"
+ using namespace igraphics;
+@@ -604,13 +613,31 @@ WDL_DLGRET IPlugAPPHost::MainDlgProc(HWND hwndDlg, UINT uMsg, WPARAM wParam, LPA
+ 
+       return 0;
+     case WM_CLOSE:
++#ifdef OPENPREAMP_EXTERNAL_AUDIO
++      // OpenPreamp (patch 0008): the plug-in may keep the window (hidden in a tray, or quit cancelled).
++      if (OpenPreamp_OnMainWindowClose())
++        return 1;
++#endif
+       DestroyWindow(hwndDlg);
+       return 0;
++#if defined(OPENPREAMP_EXTERNAL_AUDIO) && defined(OS_WIN)
++    case WM_ENDSESSION:
++      // OpenPreamp (patch 0008): the session ends without WM_CLOSE and the process is killed once
++      // this returns: no question asked, the plug-in stops the engine and the bridge right here.
++      if (wParam)
++        OpenPreamp_OnEndSession();
++      return 0;
++#endif
+     case WM_COMMAND:
+       switch (LOWORD(wParam))
+       {
+         case ID_QUIT:
+         {
++#ifdef OPENPREAMP_EXTERNAL_AUDIO
++          // OpenPreamp (patch 0008): File > Quit asks the same confirmation as closing the window.
++          if (OpenPreamp_OnQuitRequest())
++            return 0;
++#endif
+           DestroyWindow(hwndDlg);
+           return 0;
+         }
+diff --git a/IPlug/APP/IPlugAPP_main.cpp b/IPlug/APP/IPlugAPP_main.cpp
+index 4e7fc1e..ddb2b6a 100644
+--- a/IPlug/APP/IPlugAPP_main.cpp
++++ b/IPlug/APP/IPlugAPP_main.cpp
+@@ -142,6 +142,12 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpszCmdPa
+     else
+     {
+       HWND hWnd = FindWindow(0, BUNDLE_NAME);
++#ifdef OPENPREAMP_EXTERNAL_AUDIO
++      // OpenPreamp (patch 0008): the running instance may be minimised (or hidden in the IGraphics
++      // launcher's tray): a second launch restores it before bringing it to the front.
++      if (hWnd)
++        ShowWindow(hWnd, IsIconic(hWnd) ? SW_RESTORE : SW_SHOW);
++#endif
+       SetForegroundWindow(hWnd);
+       return 0;
+     }
+@@ -378,6 +384,12 @@ int main(int argc, char *argv[])
+   return NSApplicationMain(argc, (const char**) argv);
+ }
+ 
++#ifdef OPENPREAMP_EXTERNAL_AUDIO
++// OpenPreamp (patch 0008): Cmd+Q / the app menu's Quit / a logout. Returns > 0 to hold the quit
++// (NSTerminateLater): the plug-in then answers replyToApplicationShouldTerminate itself.
++extern "C" int OpenPreamp_OnAppShouldTerminate(void);
++#endif
++
+ INT_PTR SWELLAppMain(int msg, INT_PTR parm1, INT_PTR parm2)
+ {
+   IPlugAPPHost* pAppHost = nullptr;
+@@ -503,6 +515,10 @@ INT_PTR SWELLAppMain(int msg, INT_PTR parm1, INT_PTR parm2)
+       if (gHWND)
+         DestroyWindow(gHWND);
+       break;
++#ifdef OPENPREAMP_EXTERNAL_AUDIO
++    case SWELLAPP_SHOULDDESTROY:
++      return OpenPreamp_OnAppShouldTerminate();
++#endif
+     case SWELLAPP_PROCESSMESSAGE:
+       MSG* pMSG = (MSG*) parm1;
+       NSView* pContentView = (NSView*) pMSG->hwnd;

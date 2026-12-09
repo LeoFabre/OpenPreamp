@@ -1,0 +1,76 @@
+{
+    "$schema": "https://schemas.kicad.org/erc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-10-01T10:53:45",
+    "ignored_checks": [
+        {
+            "description": "Global label only appears once in the schematic",
+            "key": "single_global_label"
+        },
+        {
+            "description": "Four connection points are joined together",
+            "key": "four_way_junction"
+        },
+        {
+            "description": "SPICE model issue",
+            "key": "simulation_model_issue"
+        },
+        {
+            "description": "Assigned footprint doesn't match footprint filters",
+            "key": "footprint_filter"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning"
+    ],
+    "kicad_version": "10.0.6",
+    "sheets": [
+        {
+            "path": "/",
+            "uuid_path": "/6110e3b3-8492-5e78-b657-4243518c2fdc",
+            "violations": []
+        },
+        {
+            "path": "/controller/",
+            "uuid_path": "/6110e3b3-8492-5e78-b657-4243518c2fdc/f22b9313-1296-596a-b742-7c9f76c3fee7",
+            "violations": []
+        },
+        {
+            "path": "/can_bela/",
+            "uuid_path": "/6110e3b3-8492-5e78-b657-4243518c2fdc/7a226146-5032-5195-bb93-6f8e89d3103c",
+            "violations": []
+        },
+        {
+            "path": "/power_sequence/",
+            "uuid_path": "/6110e3b3-8492-5e78-b657-4243518c2fdc/df48526c-c7f9-506c-aca5-1d022f71e38a",
+            "violations": []
+        },
+        {
+            "path": "/vu_connectors/",
+            "uuid_path": "/6110e3b3-8492-5e78-b657-4243518c2fdc/d155101f-7470-5ab2-b130-7cb475a3c75c",
+            "violations": []
+        },
+        {
+            "path": "/analog_mux/",
+            "uuid_path": "/6110e3b3-8492-5e78-b657-4243518c2fdc/dfa1032f-f554-54b9-85c1-45d6a72fcb1b",
+            "violations": []
+        },
+        {
+            "path": "/can_port/",
+            "uuid_path": "/6110e3b3-8492-5e78-b657-4243518c2fdc/c0976232-48fc-5d2b-8b3a-523eee7fd572",
+            "violations": []
+        },
+        {
+            "path": "/led_lines/",
+            "uuid_path": "/6110e3b3-8492-5e78-b657-4243518c2fdc/5d0e4585-6079-51fb-9e04-3dad675ac079",
+            "violations": []
+        },
+        {
+            "path": "/other_connectors/",
+            "uuid_path": "/6110e3b3-8492-5e78-b657-4243518c2fdc/e7fc6e07-35fa-5f77-a43c-31d926ef868f",
+            "violations": []
+        }
+    ],
+    "source": "ctrl_motherboard_smd_reordered.kicad_sch"
+}

@@ -1,0 +1,966 @@
+[
+  {
+    "ref": "D1",
+    "lib": "LED:WS2812B-2020",
+    "value": "RGB VU segment",
+    "footprint": "LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm",
+    "x": 76.2,
+    "y": 55.88,
+    "nets": {
+      "2": "GND",
+      "3": "DIN",
+      "4": "+5V",
+      "1": "D1_DOUT"
+    },
+    "uuid": "b408d959-384d-5b43-9659-b525f8d4bd0e",
+    "datasheet": "https://www.lcsc.com/product-detail/C52917434.html",
+    "lcsc": "C52917434",
+    "bar": "level",
+    "segment": 0,
+    "index": 0
+  },
+  {
+    "ref": "D2",
+    "lib": "LED:WS2812B-2020",
+    "value": "RGB VU segment",
+    "footprint": "LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm",
+    "x": 127.0,
+    "y": 55.88,
+    "nets": {
+      "2": "GND",
+      "3": "D1_DOUT",
+      "4": "+5V",
+      "1": "D2_DOUT"
+    },
+    "uuid": "125f7b25-a977-57b5-ae6d-5a92b69441e9",
+    "datasheet": "https://www.lcsc.com/product-detail/C52917434.html",
+    "lcsc": "C52917434",
+    "bar": "level",
+    "segment": 1,
+    "index": 1
+  },
+  {
+    "ref": "D3",
+    "lib": "LED:WS2812B-2020",
+    "value": "RGB VU segment",
+    "footprint": "LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm",
+    "x": 177.8,
+    "y": 55.88,
+    "nets": {
+      "2": "GND",
+      "3": "D2_DOUT",
+      "4": "+5V",
+      "1": "D3_DOUT"
+    },
+    "uuid": "37770408-2af9-5eed-8fe3-edbd7804c4ee",
+    "datasheet": "https://www.lcsc.com/product-detail/C52917434.html",
+    "lcsc": "C52917434",
+    "bar": "level",
+    "segment": 2,
+    "index": 2
+  },
+  {
+    "ref": "D4",
+    "lib": "LED:WS2812B-2020",
+    "value": "RGB VU segment",
+    "footprint": "LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm",
+    "x": 228.59999999999997,
+    "y": 55.88,
+    "nets": {
+      "2": "GND",
+      "3": "D3_DOUT",
+      "4": "+5V",
+      "1": "D4_DOUT"
+    },
+    "uuid": "b52e4e98-148d-5eef-bf80-c39822395ea8",
+    "datasheet": "https://www.lcsc.com/product-detail/C52917434.html",
+    "lcsc": "C52917434",
+    "bar": "level",
+    "segment": 3,
+    "index": 3
+  },
+  {
+    "ref": "D5",
+    "lib": "LED:WS2812B-2020",
+    "value": "RGB VU segment",
+    "footprint": "LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm",
+    "x": 279.4,
+    "y": 55.88,
+    "nets": {
+      "2": "GND",
+      "3": "D4_DOUT",
+      "4": "+5V",
+      "1": "D5_DOUT"
+    },
+    "uuid": "3827e6bc-ab42-5f03-88ff-4a14a218cf41",
+    "datasheet": "https://www.lcsc.com/product-detail/C52917434.html",
+    "lcsc": "C52917434",
+    "bar": "level",
+    "segment": 4,
+    "index": 4
+  },
+  {
+    "ref": "D6",
+    "lib": "LED:WS2812B-2020",
+    "value": "RGB VU segment",
+    "footprint": "LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm",
+    "x": 330.2,
+    "y": 55.88,
+    "nets": {
+      "2": "GND",
+      "3": "D5_DOUT",
+      "4": "+5V",
+      "1": "D6_DOUT"
+    },
+    "uuid": "7e931ad8-d116-587f-bc28-af33289280f2",
+    "datasheet": "https://www.lcsc.com/product-detail/C52917434.html",
+    "lcsc": "C52917434",
+    "bar": "level",
+    "segment": 5,
+    "index": 5
+  },
+  {
+    "ref": "D7",
+    "lib": "LED:WS2812B-2020",
+    "value": "RGB VU segment",
+    "footprint": "LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm",
+    "x": 76.2,
+    "y": 93.98,
+    "nets": {
+      "2": "GND",
+      "3": "D6_DOUT",
+      "4": "+5V",
+      "1": "D7_DOUT"
+    },
+    "uuid": "087ac8f7-70db-55c6-bc05-e1b913668425",
+    "datasheet": "https://www.lcsc.com/product-detail/C52917434.html",
+    "lcsc": "C52917434",
+    "bar": "level",
+    "segment": 6,
+    "index": 6
+  },
+  {
+    "ref": "D8",
+    "lib": "LED:WS2812B-2020",
+    "value": "RGB VU segment",
+    "footprint": "LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm",
+    "x": 127.0,
+    "y": 93.98,
+    "nets": {
+      "2": "GND",
+      "3": "D7_DOUT",
+      "4": "+5V",
+      "1": "D8_DOUT"
+    },
+    "uuid": "ebda86a6-43d3-5022-8f51-e31f1200ab11",
+    "datasheet": "https://www.lcsc.com/product-detail/C52917434.html",
+    "lcsc": "C52917434",
+    "bar": "level",
+    "segment": 7,
+    "index": 7
+  },
+  {
+    "ref": "D9",
+    "lib": "LED:WS2812B-2020",
+    "value": "RGB VU segment",
+    "footprint": "LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm",
+    "x": 177.8,
+    "y": 93.98,
+    "nets": {
+      "2": "GND",
+      "3": "D8_DOUT",
+      "4": "+5V",
+      "1": "D9_DOUT"
+    },
+    "uuid": "104f4779-3e87-5fa2-b098-ca6533755cd6",
+    "datasheet": "https://www.lcsc.com/product-detail/C52917434.html",
+    "lcsc": "C52917434",
+    "bar": "level",
+    "segment": 8,
+    "index": 8
+  },
+  {
+    "ref": "D10",
+    "lib": "LED:WS2812B-2020",
+    "value": "RGB VU segment",
+    "footprint": "LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm",
+    "x": 228.59999999999997,
+    "y": 93.98,
+    "nets": {
+      "2": "GND",
+      "3": "D9_DOUT",
+      "4": "+5V",
+      "1": "D10_DOUT"
+    },
+    "uuid": "cd3aa799-2f65-504a-82a3-ed2617eba313",
+    "datasheet": "https://www.lcsc.com/product-detail/C52917434.html",
+    "lcsc": "C52917434",
+    "bar": "level",
+    "segment": 9,
+    "index": 9
+  },
+  {
+    "ref": "D11",
+    "lib": "LED:WS2812B-2020",
+    "value": "RGB VU segment",
+    "footprint": "LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm",
+    "x": 279.4,
+    "y": 93.98,
+    "nets": {
+      "2": "GND",
+      "3": "D10_DOUT",
+      "4": "+5V",
+      "1": "D11_DOUT"
+    },
+    "uuid": "68bbd0ab-f617-5156-ac26-d71bfdf5df9d",
+    "datasheet": "https://www.lcsc.com/product-detail/C52917434.html",
+    "lcsc": "C52917434",
+    "bar": "level",
+    "segment": 10,
+    "index": 10
+  },
+  {
+    "ref": "D12",
+    "lib": "LED:WS2812B-2020",
+    "value": "RGB VU segment",
+    "footprint": "LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm",
+    "x": 330.2,
+    "y": 93.98,
+    "nets": {
+      "2": "GND",
+      "3": "D11_DOUT",
+      "4": "+5V",
+      "1": "D12_DOUT"
+    },
+    "uuid": "09d21c04-8db1-5ef9-84fe-96cc737a3ffd",
+    "datasheet": "https://www.lcsc.com/product-detail/C52917434.html",
+    "lcsc": "C52917434",
+    "bar": "level",
+    "segment": 11,
+    "index": 11
+  },
+  {
+    "ref": "D13",
+    "lib": "LED:WS2812B-2020",
+    "value": "RGB VU segment",
+    "footprint": "LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm",
+    "x": 76.2,
+    "y": 132.08,
+    "nets": {
+      "2": "GND",
+      "3": "D12_DOUT",
+      "4": "+5V",
+      "1": "D13_DOUT"
+    },
+    "uuid": "c6e32d80-c3e5-5543-9d35-8551bafe5e00",
+    "datasheet": "https://www.lcsc.com/product-detail/C52917434.html",
+    "lcsc": "C52917434",
+    "bar": "level",
+    "segment": 12,
+    "index": 12
+  },
+  {
+    "ref": "D14",
+    "lib": "LED:WS2812B-2020",
+    "value": "RGB VU segment",
+    "footprint": "LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm",
+    "x": 127.0,
+    "y": 132.08,
+    "nets": {
+      "2": "GND",
+      "3": "D13_DOUT",
+      "4": "+5V",
+      "1": "D14_DOUT"
+    },
+    "uuid": "b1fce89a-8f64-5744-97c2-28d9835b28a6",
+    "datasheet": "https://www.lcsc.com/product-detail/C52917434.html",
+    "lcsc": "C52917434",
+    "bar": "level",
+    "segment": 13,
+    "index": 13
+  },
+  {
+    "ref": "D15",
+    "lib": "LED:WS2812B-2020",
+    "value": "RGB VU segment",
+    "footprint": "LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm",
+    "x": 177.8,
+    "y": 132.08,
+    "nets": {
+      "2": "GND",
+      "3": "D14_DOUT",
+      "4": "+5V",
+      "1": "D15_DOUT"
+    },
+    "uuid": "0d8b68f2-197a-5212-9335-5393595a24f7",
+    "datasheet": "https://www.lcsc.com/product-detail/C52917434.html",
+    "lcsc": "C52917434",
+    "bar": "level",
+    "segment": 14,
+    "index": 14
+  },
+  {
+    "ref": "D16",
+    "lib": "LED:WS2812B-2020",
+    "value": "RGB VU segment",
+    "footprint": "LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm",
+    "x": 228.59999999999997,
+    "y": 132.08,
+    "nets": {
+      "2": "GND",
+      "3": "D15_DOUT",
+      "4": "+5V",
+      "1": "D16_DOUT"
+    },
+    "uuid": "f42bfb23-1dfc-5e05-aedc-5f29e09bc6b0",
+    "datasheet": "https://www.lcsc.com/product-detail/C52917434.html",
+    "lcsc": "C52917434",
+    "bar": "level",
+    "segment": 15,
+    "index": 15
+  },
+  {
+    "ref": "D17",
+    "lib": "LED:WS2812B-2020",
+    "value": "RGB VU segment",
+    "footprint": "LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm",
+    "x": 279.4,
+    "y": 132.08,
+    "nets": {
+      "2": "GND",
+      "3": "D16_DOUT",
+      "4": "+5V",
+      "1": "D17_DOUT"
+    },
+    "uuid": "acaf9b7a-ce03-56ab-96bb-ec45210e6fb3",
+    "datasheet": "https://www.lcsc.com/product-detail/C52917434.html",
+    "lcsc": "C52917434",
+    "bar": "level",
+    "segment": 16,
+    "index": 16
+  },
+  {
+    "ref": "D18",
+    "lib": "LED:WS2812B-2020",
+    "value": "RGB VU segment",
+    "footprint": "LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm",
+    "x": 330.2,
+    "y": 132.08,
+    "nets": {
+      "2": "GND",
+      "3": "D17_DOUT",
+      "4": "+5V",
+      "1": "D18_DOUT"
+    },
+    "uuid": "d1299aec-443e-5ea6-bdbf-7193b891a313",
+    "datasheet": "https://www.lcsc.com/product-detail/C52917434.html",
+    "lcsc": "C52917434",
+    "bar": "level",
+    "segment": 17,
+    "index": 17
+  },
+  {
+    "ref": "D19",
+    "lib": "LED:WS2812B-2020",
+    "value": "RGB VU segment",
+    "footprint": "LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm",
+    "x": 76.2,
+    "y": 170.18,
+    "nets": {
+      "2": "GND",
+      "3": "D18_DOUT",
+      "4": "+5V",
+      "1": "D19_DOUT"
+    },
+    "uuid": "0fcaa731-f273-563a-9a24-6908d63fff6a",
+    "datasheet": "https://www.lcsc.com/product-detail/C52917434.html",
+    "lcsc": "C52917434",
+    "bar": "gr",
+    "segment": 17,
+    "index": 18
+  },
+  {
+    "ref": "D20",
+    "lib": "LED:WS2812B-2020",
+    "value": "RGB VU segment",
+    "footprint": "LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm",
+    "x": 127.0,
+    "y": 170.18,
+    "nets": {
+      "2": "GND",
+      "3": "D19_DOUT",
+      "4": "+5V",
+      "1": "D20_DOUT"
+    },
+    "uuid": "a8517bfa-c230-5a98-b2a7-f090df01abca",
+    "datasheet": "https://www.lcsc.com/product-detail/C52917434.html",
+    "lcsc": "C52917434",
+    "bar": "gr",
+    "segment": 16,
+    "index": 19
+  },
+  {
+    "ref": "D21",
+    "lib": "LED:WS2812B-2020",
+    "value": "RGB VU segment",
+    "footprint": "LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm",
+    "x": 177.8,
+    "y": 170.18,
+    "nets": {
+      "2": "GND",
+      "3": "D20_DOUT",
+      "4": "+5V",
+      "1": "D21_DOUT"
+    },
+    "uuid": "e5a66718-642a-59bc-aad8-d5eb0aa0c867",
+    "datasheet": "https://www.lcsc.com/product-detail/C52917434.html",
+    "lcsc": "C52917434",
+    "bar": "gr",
+    "segment": 15,
+    "index": 20
+  },
+  {
+    "ref": "D22",
+    "lib": "LED:WS2812B-2020",
+    "value": "RGB VU segment",
+    "footprint": "LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm",
+    "x": 228.59999999999997,
+    "y": 170.18,
+    "nets": {
+      "2": "GND",
+      "3": "D21_DOUT",
+      "4": "+5V",
+      "1": "D22_DOUT"
+    },
+    "uuid": "f41b4288-4c72-503f-a20a-517778341ffb",
+    "datasheet": "https://www.lcsc.com/product-detail/C52917434.html",
+    "lcsc": "C52917434",
+    "bar": "gr",
+    "segment": 14,
+    "index": 21
+  },
+  {
+    "ref": "D23",
+    "lib": "LED:WS2812B-2020",
+    "value": "RGB VU segment",
+    "footprint": "LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm",
+    "x": 279.4,
+    "y": 170.18,
+    "nets": {
+      "2": "GND",
+      "3": "D22_DOUT",
+      "4": "+5V",
+      "1": "D23_DOUT"
+    },
+    "uuid": "c6412155-ab83-561e-bb90-d102538b9ea4",
+    "datasheet": "https://www.lcsc.com/product-detail/C52917434.html",
+    "lcsc": "C52917434",
+    "bar": "gr",
+    "segment": 13,
+    "index": 22
+  },
+  {
+    "ref": "D24",
+    "lib": "LED:WS2812B-2020",
+    "value": "RGB VU segment",
+    "footprint": "LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm",
+    "x": 330.2,
+    "y": 170.18,
+    "nets": {
+      "2": "GND",
+      "3": "D23_DOUT",
+      "4": "+5V",
+      "1": "D24_DOUT"
+    },
+    "uuid": "6dee635d-c102-5d2e-b861-004afb85a793",
+    "datasheet": "https://www.lcsc.com/product-detail/C52917434.html",
+    "lcsc": "C52917434",
+    "bar": "gr",
+    "segment": 12,
+    "index": 23
+  },
+  {
+    "ref": "D25",
+    "lib": "LED:WS2812B-2020",
+    "value": "RGB VU segment",
+    "footprint": "LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm",
+    "x": 76.2,
+    "y": 208.28,
+    "nets": {
+      "2": "GND",
+      "3": "D24_DOUT",
+      "4": "+5V",
+      "1": "D25_DOUT"
+    },
+    "uuid": "c76a4d3c-cc90-5b1a-b2d6-f5f21432dd0d",
+    "datasheet": "https://www.lcsc.com/product-detail/C52917434.html",
+    "lcsc": "C52917434",
+    "bar": "gr",
+    "segment": 11,
+    "index": 24
+  },
+  {
+    "ref": "D26",
+    "lib": "LED:WS2812B-2020",
+    "value": "RGB VU segment",
+    "footprint": "LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm",
+    "x": 127.0,
+    "y": 208.28,
+    "nets": {
+      "2": "GND",
+      "3": "D25_DOUT",
+      "4": "+5V",
+      "1": "D26_DOUT"
+    },
+    "uuid": "5f514ebb-3ea7-5843-bd9f-f9b197ffb71e",
+    "datasheet": "https://www.lcsc.com/product-detail/C52917434.html",
+    "lcsc": "C52917434",
+    "bar": "gr",
+    "segment": 10,
+    "index": 25
+  },
+  {
+    "ref": "D27",
+    "lib": "LED:WS2812B-2020",
+    "value": "RGB VU segment",
+    "footprint": "LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm",
+    "x": 177.8,
+    "y": 208.28,
+    "nets": {
+      "2": "GND",
+      "3": "D26_DOUT",
+      "4": "+5V",
+      "1": "D27_DOUT"
+    },
+    "uuid": "7292a1c6-f899-502a-bfce-20ef5b3257e5",
+    "datasheet": "https://www.lcsc.com/product-detail/C52917434.html",
+    "lcsc": "C52917434",
+    "bar": "gr",
+    "segment": 9,
+    "index": 26
+  },
+  {
+    "ref": "D28",
+    "lib": "LED:WS2812B-2020",
+    "value": "RGB VU segment",
+    "footprint": "LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm",
+    "x": 228.59999999999997,
+    "y": 208.28,
+    "nets": {
+      "2": "GND",
+      "3": "D27_DOUT",
+      "4": "+5V",
+      "1": "D28_DOUT"
+    },
+    "uuid": "fdeabe6c-cb56-5d8d-b218-289d237f972b",
+    "datasheet": "https://www.lcsc.com/product-detail/C52917434.html",
+    "lcsc": "C52917434",
+    "bar": "gr",
+    "segment": 8,
+    "index": 27
+  },
+  {
+    "ref": "D29",
+    "lib": "LED:WS2812B-2020",
+    "value": "RGB VU segment",
+    "footprint": "LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm",
+    "x": 279.4,
+    "y": 208.28,
+    "nets": {
+      "2": "GND",
+      "3": "D28_DOUT",
+      "4": "+5V",
+      "1": "D29_DOUT"
+    },
+    "uuid": "aba4655f-6fa0-509d-a132-a1d50562c7d5",
+    "datasheet": "https://www.lcsc.com/product-detail/C52917434.html",
+    "lcsc": "C52917434",
+    "bar": "gr",
+    "segment": 7,
+    "index": 28
+  },
+  {
+    "ref": "D30",
+    "lib": "LED:WS2812B-2020",
+    "value": "RGB VU segment",
+    "footprint": "LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm",
+    "x": 330.2,
+    "y": 208.28,
+    "nets": {
+      "2": "GND",
+      "3": "D29_DOUT",
+      "4": "+5V",
+      "1": "D30_DOUT"
+    },
+    "uuid": "624ea9b3-6db6-5da8-9162-85ec9b323f31",
+    "datasheet": "https://www.lcsc.com/product-detail/C52917434.html",
+    "lcsc": "C52917434",
+    "bar": "gr",
+    "segment": 6,
+    "index": 29
+  },
+  {
+    "ref": "D31",
+    "lib": "LED:WS2812B-2020",
+    "value": "RGB VU segment",
+    "footprint": "LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm",
+    "x": 76.2,
+    "y": 246.38,
+    "nets": {
+      "2": "GND",
+      "3": "D30_DOUT",
+      "4": "+5V",
+      "1": "D31_DOUT"
+    },
+    "uuid": "e1c0cbf2-7b60-5de1-8dfd-f287de32d3a7",
+    "datasheet": "https://www.lcsc.com/product-detail/C52917434.html",
+    "lcsc": "C52917434",
+    "bar": "gr",
+    "segment": 5,
+    "index": 30
+  },
+  {
+    "ref": "D32",
+    "lib": "LED:WS2812B-2020",
+    "value": "RGB VU segment",
+    "footprint": "LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm",
+    "x": 127.0,
+    "y": 246.38,
+    "nets": {
+      "2": "GND",
+      "3": "D31_DOUT",
+      "4": "+5V",
+      "1": "D32_DOUT"
+    },
+    "uuid": "59ddabc2-df08-5c03-b093-2c54dbb699b0",
+    "datasheet": "https://www.lcsc.com/product-detail/C52917434.html",
+    "lcsc": "C52917434",
+    "bar": "gr",
+    "segment": 4,
+    "index": 31
+  },
+  {
+    "ref": "D33",
+    "lib": "LED:WS2812B-2020",
+    "value": "RGB VU segment",
+    "footprint": "LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm",
+    "x": 177.8,
+    "y": 246.38,
+    "nets": {
+      "2": "GND",
+      "3": "D32_DOUT",
+      "4": "+5V",
+      "1": "D33_DOUT"
+    },
+    "uuid": "0eaf4bf0-e939-5045-aa7b-e4c5736d1533",
+    "datasheet": "https://www.lcsc.com/product-detail/C52917434.html",
+    "lcsc": "C52917434",
+    "bar": "gr",
+    "segment": 3,
+    "index": 32
+  },
+  {
+    "ref": "D34",
+    "lib": "LED:WS2812B-2020",
+    "value": "RGB VU segment",
+    "footprint": "LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm",
+    "x": 228.59999999999997,
+    "y": 246.38,
+    "nets": {
+      "2": "GND",
+      "3": "D33_DOUT",
+      "4": "+5V",
+      "1": "D34_DOUT"
+    },
+    "uuid": "04f755e2-471d-5ed0-ba42-f98b548befa5",
+    "datasheet": "https://www.lcsc.com/product-detail/C52917434.html",
+    "lcsc": "C52917434",
+    "bar": "gr",
+    "segment": 2,
+    "index": 33
+  },
+  {
+    "ref": "D35",
+    "lib": "LED:WS2812B-2020",
+    "value": "RGB VU segment",
+    "footprint": "LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm",
+    "x": 279.4,
+    "y": 246.38,
+    "nets": {
+      "2": "GND",
+      "3": "D34_DOUT",
+      "4": "+5V",
+      "1": "D35_DOUT"
+    },
+    "uuid": "3c413667-28ed-5236-972d-f584b5c94c7f",
+    "datasheet": "https://www.lcsc.com/product-detail/C52917434.html",
+    "lcsc": "C52917434",
+    "bar": "gr",
+    "segment": 1,
+    "index": 34
+  },
+  {
+    "ref": "D36",
+    "lib": "LED:WS2812B-2020",
+    "value": "RGB VU segment",
+    "footprint": "LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm",
+    "x": 330.2,
+    "y": 246.38,
+    "nets": {
+      "2": "GND",
+      "3": "D35_DOUT",
+      "4": "+5V",
+      "1": "D36_DOUT"
+    },
+    "uuid": "3d17fd63-b9c2-559e-a2cb-b3cd65381fed",
+    "datasheet": "https://www.lcsc.com/product-detail/C52917434.html",
+    "lcsc": "C52917434",
+    "bar": "gr",
+    "segment": 0,
+    "index": 35
+  },
+  {
+    "ref": "D37",
+    "lib": "LED:WS2812B-2020",
+    "value": "RGB status / Booth",
+    "footprint": "LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm",
+    "x": 76.2,
+    "y": 284.48,
+    "nets": {
+      "2": "GND",
+      "3": "D36_DOUT",
+      "4": "+5V",
+      "1": "DOUT_LED"
+    },
+    "uuid": "d5e7a03c-b821-5aa2-b79f-ed078900b183",
+    "datasheet": "https://www.lcsc.com/product-detail/C52917434.html",
+    "lcsc": "C52917434",
+    "bar": "status",
+    "segment": 0,
+    "index": 36
+  },
+  {
+    "ref": "C1",
+    "lib": "Device:C",
+    "value": "100n / 16V X7R",
+    "footprint": "Capacitor_SMD:C_0805_2012Metric",
+    "x": 76.2,
+    "y": 342.9,
+    "nets": {
+      "1": "+5V",
+      "2": "GND"
+    },
+    "uuid": "8e950ffb-6a38-5c93-b1bd-7458010f22aa",
+    "lcsc": "C49678"
+  },
+  {
+    "ref": "C2",
+    "lib": "Device:C",
+    "value": "100n / 16V X7R",
+    "footprint": "Capacitor_SMD:C_0805_2012Metric",
+    "x": 114.30000000000001,
+    "y": 342.9,
+    "nets": {
+      "1": "+5V",
+      "2": "GND"
+    },
+    "uuid": "c3e0de18-0967-5d1e-9ef8-a578e92f227f",
+    "lcsc": "C49678"
+  },
+  {
+    "ref": "C3",
+    "lib": "Device:C",
+    "value": "100n / 16V X7R",
+    "footprint": "Capacitor_SMD:C_0805_2012Metric",
+    "x": 152.4,
+    "y": 342.9,
+    "nets": {
+      "1": "+5V",
+      "2": "GND"
+    },
+    "uuid": "df812df3-6bea-5ce4-9345-2743426054c3",
+    "lcsc": "C49678"
+  },
+  {
+    "ref": "C4",
+    "lib": "Device:C",
+    "value": "100n / 16V X7R",
+    "footprint": "Capacitor_SMD:C_0805_2012Metric",
+    "x": 190.5,
+    "y": 342.9,
+    "nets": {
+      "1": "+5V",
+      "2": "GND"
+    },
+    "uuid": "fcd2bf10-648d-552a-919b-79a6f88a93b7",
+    "lcsc": "C49678"
+  },
+  {
+    "ref": "C5",
+    "lib": "Device:C",
+    "value": "100n / 16V X7R",
+    "footprint": "Capacitor_SMD:C_0805_2012Metric",
+    "x": 228.60000000000002,
+    "y": 342.9,
+    "nets": {
+      "1": "+5V",
+      "2": "GND"
+    },
+    "uuid": "cfdc9031-de81-5cc1-997b-a154e91fd843",
+    "lcsc": "C49678"
+  },
+  {
+    "ref": "C6",
+    "lib": "Device:C",
+    "value": "100n / 16V X7R",
+    "footprint": "Capacitor_SMD:C_0805_2012Metric",
+    "x": 266.7,
+    "y": 342.9,
+    "nets": {
+      "1": "+5V",
+      "2": "GND"
+    },
+    "uuid": "fdf5529e-b20f-5fd9-b9dd-78d402673d8f",
+    "lcsc": "C49678"
+  },
+  {
+    "ref": "C7",
+    "lib": "Device:C",
+    "value": "22u / 16V X5R",
+    "footprint": "Capacitor_SMD:C_1206_3216Metric",
+    "x": 330.2,
+    "y": 342.9,
+    "nets": {
+      "1": "+5V",
+      "2": "GND"
+    },
+    "uuid": "de7d6dc7-ca9a-5ac8-9e2f-39e1a3b6da3c",
+    "lcsc": "C12891"
+  },
+  {
+    "ref": "RV1",
+    "lib": "nexus:R_Potentiometer_MP",
+    "value": "10k / Master or Booth",
+    "footprint": "Potentiometer_THT:Potentiometer_Alps_RK09L_Single_Vertical",
+    "x": 30.48,
+    "y": 38.1,
+    "nets": {
+      "1": "+3V3",
+      "2": "POT_VU_1",
+      "3": "GND",
+      "MP": "GND"
+    },
+    "uuid": "88cb6c10-c3c0-5dca-aa29-1b39a8dd47bd"
+  },
+  {
+    "ref": "C8",
+    "lib": "Device:C",
+    "value": "100n / 16V X7R",
+    "footprint": "Capacitor_SMD:C_0805_2012Metric",
+    "x": 50.8,
+    "y": 38.1,
+    "nets": {
+      "1": "POT_VU_1",
+      "2": "GND"
+    },
+    "uuid": "582f63d8-4e36-5631-9714-7ae1a10c84e2",
+    "lcsc": "C49678"
+  },
+  {
+    "ref": "R1",
+    "lib": "Device:R",
+    "value": "33R / serie DOUT",
+    "footprint": "Resistor_SMD:R_0805_2012Metric",
+    "x": 330.2,
+    "y": 292.1,
+    "nets": {
+      "1": "DOUT_LED",
+      "2": "DOUT"
+    },
+    "uuid": "190ca229-21dc-5a8b-be3b-32e9ba12eef3",
+    "lcsc": "C17634"
+  },
+  {
+    "ref": "J1",
+    "lib": "Connector_Generic:Conn_02x08_Odd_Even",
+    "value": "RGB REV3 - WS2812B CHAIN",
+    "footprint": "Connector_IDC:IDC-Header_2x08_P2.54mm_Vertical",
+    "x": 38.1,
+    "y": 241.3,
+    "nets": {
+      "1": "+5V",
+      "2": "GND",
+      "3": "+5V",
+      "4": "GND",
+      "5": "+3V3",
+      "6": "GND",
+      "7": "DIN",
+      "8": "DOUT",
+      "9": "GND",
+      "10": "GND",
+      "11": "POT_VU_1",
+      "12": "GND",
+      "13": "GND",
+      "14": "GND",
+      "15": "GND",
+      "16": "GND"
+    },
+    "uuid": "6c5223d3-68c9-5b0c-bb4e-5eeb043d95d6"
+  },
+  {
+    "ref": "MH1",
+    "lib": "Mechanical:MountingHole",
+    "value": "M2 baffle",
+    "footprint": "MountingHole:MountingHole_2.2mm_M2",
+    "x": 30.48,
+    "y": 292.1,
+    "nets": {},
+    "uuid": "8be2d279-70fc-5b26-9f8c-a081cb6baf20"
+  },
+  {
+    "ref": "MH2",
+    "lib": "Mechanical:MountingHole",
+    "value": "M2 baffle",
+    "footprint": "MountingHole:MountingHole_2.2mm_M2",
+    "x": 30.48,
+    "y": 312.42,
+    "nets": {},
+    "uuid": "32e3cda0-09cb-52de-8473-50aced8f3189"
+  },
+  {
+    "ref": "#FLG01",
+    "lib": "power:PWR_FLAG",
+    "value": "PWR_FLAG",
+    "footprint": "",
+    "x": 381.0,
+    "y": 254.0,
+    "nets": {
+      "1": "+5V"
+    },
+    "uuid": "a7dc6adb-6559-5f45-a91f-691f58f6f2fc"
+  },
+  {
+    "ref": "#FLG02",
+    "lib": "power:PWR_FLAG",
+    "value": "PWR_FLAG",
+    "footprint": "",
+    "x": 406.4,
+    "y": 254.0,
+    "nets": {
+      "1": "GND"
+    },
+    "uuid": "82161820-6096-582a-9962-cea9e390c905"
+  },
+  {
+    "ref": "#FLG03",
+    "lib": "power:PWR_FLAG",
+    "value": "PWR_FLAG",
+    "footprint": "",
+    "x": 431.8,
+    "y": 254.0,
+    "nets": {
+      "1": "+3V3"
+    },
+    "uuid": "94d86e12-f744-52e8-b15c-38fd85012725"
+  }
+]

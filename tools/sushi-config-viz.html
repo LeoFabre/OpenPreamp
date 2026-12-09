@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sushi Config Visualizer</title>
+<style>
+  :root{
+    --bg:#0e1116; --panel:#161b22; --panel2:#1c232d; --line:#2a3340;
+    --txt:#d7dee7; --dim:#8b97a6; --accent:#58a6ff; --accent2:#7ee787;
+    --send:#f0a868; --return:#a371f7; --eng:#3fb950; --warn:#f85149;
+    --off:#4a5563; --midi:#db61a2;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);
+    font:13px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  #top{display:flex;align-items:center;gap:14px;padding:8px 14px;background:var(--panel);
+    border-bottom:1px solid var(--line);flex-wrap:wrap}
+  #top h1{font-size:14px;margin:0;font-weight:600;color:#fff}
+  #top .stat{color:var(--dim);font-size:12px}
+  #top .stat b{color:var(--txt);font-weight:600}
+  #top .spacer{flex:1}
+  button,label.btn{background:var(--panel2);color:var(--txt);border:1px solid var(--line);
+    border-radius:6px;padding:5px 10px;font-size:12px;cursor:pointer}
+  button:hover,label.btn:hover{border-color:var(--accent)}
+  input[type=search]{background:var(--panel2);color:var(--txt);border:1px solid var(--line);
+    border-radius:6px;padding:5px 8px;font-size:12px;width:160px}
+  .toggle{display:flex;align-items:center;gap:6px;color:var(--dim);font-size:12px;cursor:pointer;user-select:none}
+  #main{display:flex;height:calc(100% - 45px)}
+  #graphwrap{position:relative;flex:1;overflow:hidden;cursor:grab;background:
+    radial-gradient(circle at 1px 1px, #1b2230 1px, transparent 0) 0 0/26px 26px}
+  #graphwrap.drag{cursor:grabbing}
+  #viewport{position:absolute;top:0;left:0;transform-origin:0 0}
+  #edges{position:absolute;top:0;left:0;overflow:visible;pointer-events:none}
+  #nodes{position:absolute;top:0;left:0}
+  #side{width:360px;min-width:360px;background:var(--panel);border-left:1px solid var(--line);
+    overflow:auto;padding:14px}
+  #side h2{font-size:13px;margin:0 0 4px;color:#fff}
+  #side .muted{color:var(--dim)}
+  #drop{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    flex-direction:column;gap:14px;background:rgba(14,17,22,.92);z-index:10;text-align:center}
+  #drop.hide{display:none}
+  #drop .big{font-size:18px;color:#fff}
+  #drop.over{background:rgba(31,42,57,.96);outline:2px dashed var(--accent);outline-offset:-12px}
+
+  /* nodes */
+  .node{position:absolute;width:280px;background:var(--panel);border:1px solid var(--line);
+    border-radius:9px;box-shadow:0 4px 18px rgba(0,0,0,.35);overflow:hidden}
+  .node .hdr{padding:8px 10px;border-bottom:1px solid var(--line);background:var(--panel2);
+    cursor:grab;height:48px;display:flex;flex-direction:column;justify-content:center}
+  .node.dragging{cursor:grabbing;box-shadow:0 8px 30px rgba(0,0,0,.6);z-index:50}
+  .node.dragging .hdr{cursor:grabbing}
+  .node.moved .hdr::after{content:"⠿";position:absolute;right:8px;top:8px;color:var(--dim);font-size:11px}
+  .node .hdr{position:relative}
+  .node .hdr:hover{background:#222c38}
+  .node .hdr .nm{font-weight:600;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .node .hdr .meta{color:var(--dim);font-size:11px;margin-top:1px}
+  .node .body{padding:8px}
+  .node .empty{padding:10px;color:var(--dim);text-align:center;font-style:italic}
+  .plug{height:46px;border:1px solid var(--line);border-radius:6px;margin:4px 0;padding:5px 8px;
+    background:var(--panel2);cursor:pointer;display:flex;flex-direction:column;justify-content:center;
+    border-left:3px solid var(--line)}
+  .plug:first-child{margin-top:0}
+  .plug:hover{background:#222c38}
+  .plug.send{border-left-color:var(--send)}
+  .plug.return{border-left-color:var(--return)}
+  .plug.vst{border-left-color:var(--accent)}
+  .plug .pn{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .plug .pt{color:var(--dim);font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .plug .tag{font-size:9px;padding:1px 4px;border-radius:4px;margin-left:5px;vertical-align:middle}
+  .tag.t-internal{background:#30363d;color:#c9d1d9}
+  .tag.t-vst3x{background:#1f6feb33;color:#79c0ff}
+  .tag.t-midi{background:#db61a233;color:#f5a8d0}
+  .node.engine{width:160px;border-color:var(--eng);background:#11261a}
+  .node.engine .hdr{background:#13301f;border:0;height:auto;padding:10px}
+  .node.engine .nm{color:#7ee787;font-size:12px}
+  .node.master{border-color:var(--return)}
+  .node.master .hdr{background:#241a33}
+  .node.dim{opacity:.45}
+  .node.hl{outline:2px solid var(--accent);outline-offset:1px}
+
+  /* edges */
+  path.edge{fill:none;stroke:var(--send);stroke-width:2;opacity:.85}
+  path.edge.off{stroke:var(--off);stroke-dasharray:4 4;stroke-width:1.5;opacity:.5}
+  path.edge.eng{stroke:var(--eng)}
+  path.edge.master{stroke:var(--return);stroke-dasharray:6 4;opacity:.6}
+  path.edge.sel{stroke:var(--accent);stroke-width:3;opacity:1}
+  .elabel{fill:var(--dim);font-size:10px}
+
+  /* side panel */
+  .kv{display:grid;grid-template-columns:120px 1fr;gap:2px 8px;margin:8px 0;font-size:12px}
+  .kv .k{color:var(--dim)}
+  .kv .v{color:var(--txt);word-break:break-all}
+  .sec{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+  .sec h3{font-size:12px;margin:0 0 6px;color:var(--accent2);text-transform:uppercase;letter-spacing:.04em}
+  table.params{width:100%;border-collapse:collapse;font-size:12px}
+  table.params td{padding:3px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+  table.params td.pk{color:var(--dim);width:48%}
+  table.params td.pv{text-align:right;font-variant-numeric:tabular-nums}
+  .nx{color:var(--accent2);font-size:11px}
+  .pill{display:inline-block;background:var(--panel2);border:1px solid var(--line);
+    border-radius:10px;padding:1px 8px;font-size:11px;margin:2px 2px 0 0}
+  .legend{display:flex;gap:12px;flex-wrap:wrap;font-size:11px;color:var(--dim);padding:6px 14px;
+    background:var(--panel);border-bottom:1px solid var(--line)}
+  .legend i{display:inline-block;width:18px;height:0;border-top:3px solid;margin-right:4px;vertical-align:middle}
+  .err{color:var(--warn);padding:10px;background:#3d1418;border:1px solid var(--warn);border-radius:6px}
+  a.gh{color:var(--dim);text-decoration:none}
+</style>
+</head>
+<body>
+<div id="top">
+  <h1>🍣 Sushi Config Viz</h1>
+  <span class="stat" id="finfo">aucun fichier</span>
+  <span class="stat" id="counts"></span>
+  <span class="spacer"></span>
+  <input type="search" id="search" placeholder="filtrer processor…" autocomplete="off">
+  <label class="toggle"><input type="checkbox" id="nxToggle" checked> annotations Nexus</label>
+  <button id="reset">⤢ layout auto</button>
+  <button id="fit">↻ ajuster</button>
+  <label class="btn">📂 ouvrir<input type="file" id="file" accept=".json,application/json" hidden></label>
+</div>
+<div class="legend">
+  <span><i style="border-color:var(--send)"></i>send (gain)</span>
+  <span><i style="border-color:var(--off);border-top-style:dashed"></i>route coupée (gain 0)</span>
+  <span><i style="border-color:var(--eng)"></i>engine bus I/O</span>
+  <span><i style="border-color:var(--return);border-top-style:dashed"></i>master sum</span>
+  <span>molette = zoom · glisser le fond = pan · <b style="color:var(--txt)">glisser un node = repositionner</b> · clic = détails</span>
+</div>
+<div id="main">
+  <div id="graphwrap">
+    <div id="viewport">
+      <svg id="edges"></svg>
+      <div id="nodes"></div>
+    </div>
+    <div id="drop" class="hide">
+      <div class="big">Dépose un <b>.json</b> de config Sushi ici</div>
+      <div class="muted">ou utilise « 📂 ouvrir » — tout reste local, aucun upload réseau</div>
+    </div>
+  </div>
+  <div id="side">
+    <h2>Détails</h2>
+    <p class="muted">Charge une config, puis clique un plugin, un track ou une arête.</p>
+  </div>
+</div>
+
+<script>
+"use strict";
+
+/* ---------- Nexus semantic hints (générique sushi d'abord, Nexus entre parenthèses) ---------- */
+const NEXUS = {
+  // multi_send slot map (cf CLAUDE.md). destination_N -> rôle Nexus
+  slot:{1:"echo",2:"grain",3:"roar",4:"verb",5:"moses (dry path)",6:"fxA bus",7:"fxB bus",8:"filter (BigKnob)"},
+  core:(t)=> (t>=1&&t<=3)?`cœur RT ${t}`:(t===0?"cœur 0 (non isolé)":null),
+};
+let NX_ON = true;
+
+/* sushi gain param: normalisé 0..1, plage -120..+24 dB → 0 dB ≈ 0.8333 (cf CLAUDE.md) */
+function gainDb(n){ if(n==null) return null; if(n<=0) return -Infinity; return n*144-120; }
+function fmtDb(n){ let d=gainDb(n); if(d===null) return ""; if(d===-Infinity) return "off";
+  if(Math.abs(d)<0.05) d=0;
+  return (d>0?"+":"")+d.toFixed(1)+" dB"; }
+
+/* ---------- state ---------- */
+let CFG=null, NODES=[], EDGES=[], procIndex={}, initState={}, midiMap={};
+let selKey=null, suppressClick=false, curFname=null;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+const HDR_H=48, ROW_H=46, BODY_PAD=8, COL_W=360, V_GAP=34, ENG_H=46;
+
+/* ---------- parsing / model ---------- */
+function isSend(p){ return p.uid==="sushi.testing.send"; }
+function isMultiSend(p){ return p.uid==="sushi.testing.multi_send"; }
+function isReturn(p){ return p.uid==="sushi.testing.return"; }
+function plugClass(p){ if(isReturn(p)) return "return"; if(isSend(p)||isMultiSend(p)) return "send";
+  if((p.type||"").startsWith("vst")) return "vst"; return ""; }
+
+function build(cfg){
+  NODES=[]; EDGES=[]; procIndex={}; initState={}; midiMap={};
+  const byId={};
+  const addNode=n=>{ NODES.push(n); byId[n.id]=n; return n; };
+
+  // initial_state index
+  (cfg.initial_state||[]).forEach(s=>{ initState[s.processor]={params:s.parameters||{},props:s.properties||{}}; });
+
+  // midi index: processor_name -> [mappings]
+  const mc=(cfg.midi&&(cfg.midi.cc_mappings||cfg.midi.track_connections||[]))||[];
+  ((cfg.midi&&cfg.midi.cc_mappings)||[]).forEach(m=>{
+    (midiMap[m.processor_name]=midiMap[m.processor_name]||[]).push(m); });
+
+  // track nodes (+ pre/post)
+  const trackDefs=[];
+  (cfg.tracks||[]).forEach(t=>trackDefs.push({def:t,kind:"track"}));
+  if(cfg.pre_track) trackDefs.push({def:cfg.pre_track,kind:"pre"});
+  if(cfg.post_track) trackDefs.push({def:cfg.post_track,kind:"post"});
+
+  trackDefs.forEach(({def,kind})=>{
+    const id="t:"+def.name;
+    const node=addNode({id,kind:"track",sub:kind,name:def.name,def,
+      plugins:(def.plugins||[]),thread:def.thread,channels:def.channels});
+    node.plugins.forEach((p,i)=>{ procIndex[p.name]={node,plugin:p,row:i}; });
+  });
+
+  // engine bus nodes (in/out) — lazily
+  const engNode=(dir,desc)=>{
+    let key,label;
+    if("engine_bus" in desc){ key=`${dir}:bus:${desc.engine_bus}`; label=`Engine ${dir==="in"?"In":"Out"} bus ${desc.engine_bus}`; }
+    else if("engine_channel" in desc){ key=`${dir}:ch:${desc.engine_channel}`; label=`Engine ${dir==="in"?"In":"Out"} ch ${desc.engine_channel}`; }
+    else { key=`${dir}:?`; label=`Engine ${dir}`; }
+    const id="e:"+key;
+    if(!byId[id]) addNode({id,kind:"engine",dir,name:label});
+    return byId[id];
+  };
+
+  // edges: engine I/O
+  (cfg.tracks||[]).forEach(t=>{
+    const tn=byId["t:"+t.name];
+    (t.inputs||[]).forEach(d=>{ const e=engNode("in",d); EDGES.push({from:e.id,to:tn.id,kind:"eng",inAnchor:"track"}); });
+    (t.outputs||[]).forEach(d=>{ const e=engNode("out",d); EDGES.push({from:tn.id,to:e.id,kind:"eng",fromAnchor:"track"}); });
+  });
+
+  // edges: sends
+  function destNode(name){
+    const p=procIndex[name]; if(p) return p.node;
+    // fallback unknown destination
+    const id="u:"+name;
+    if(!byId[id]) addNode({id,kind:"engine",dir:"out",name:"? "+name});
+    return byId[id];
+  }
+  Object.values(procIndex).forEach(({node,plugin,row})=>{
+    const st=initState[plugin.name]||{params:{},props:{}};
+    if(isMultiSend(plugin)){
+      Object.keys(st.props).forEach(k=>{
+        const m=k.match(/^destination_(\d+)$/); if(!m) return;
+        const slot=+m[1], dest=st.props[k];
+        const g=st.params["gain_"+slot];
+        if(!dest) return;
+        EDGES.push({from:node.id,to:destNode(dest).id,fromRow:row,gain:g,slot,
+          label:dest,kind:"send"});
+      });
+    } else if(isSend(plugin)){
+      const dest=st.props.destination_name;
+      if(dest) EDGES.push({from:node.id,to:destNode(dest).id,fromRow:row,
+        gain:st.params.gain,label:dest,kind:"send"});
+    }
+  });
+
+  // edges: master sum (post_track receives engine output)
+  if(cfg.post_track){
+    NODES.filter(n=>n.kind==="engine"&&n.dir==="out").forEach(e=>{
+      EDGES.push({from:e.id,to:"t:"+cfg.post_track.name,kind:"master"}); });
+  }
+
+  layout(byId);
+  return byId;
+}
+
+/* ---------- layout: longest-path layering ---------- */
+function nodeHeight(n){
+  if(n.kind==="engine") return ENG_H;
+  const rows=n.plugins?n.plugins.length:0;
+  return HDR_H + (rows? BODY_PAD*2 + rows*ROW_H : 28);
+}
+function layout(byId){
+  // adjacency (node-level)
+  const succ={}, hasIn={};
+  NODES.forEach(n=>{succ[n.id]=new Set();});
+  EDGES.forEach(e=>{ if(byId[e.from]&&byId[e.to]){ succ[e.from].add(e.to); hasIn[e.to]=true; } });
+
+  // layer via relaxation (cycle-safe: cap iterations)
+  const layer={}; NODES.forEach(n=>layer[n.id]= (n.kind==="engine"&&n.dir==="in")?0:0);
+  // sources (no incoming) start 0; others relaxed
+  for(let it=0; it<NODES.length+2; it++){
+    let changed=false;
+    EDGES.forEach(e=>{ if(!byId[e.from]||!byId[e.to]) return;
+      if(layer[e.to] < layer[e.from]+1){ layer[e.to]=layer[e.from]+1; changed=true; } });
+    if(!changed) break;
+  }
+  // pin engine-out and post to the far right column
+  let maxL=0; NODES.forEach(n=>maxL=Math.max(maxL,layer[n.id]));
+  NODES.forEach(n=>{ if(n.kind==="engine"&&n.dir==="out") layer[n.id]=maxL; });
+
+  // group by column, stack
+  const cols={};
+  NODES.forEach(n=>{ (cols[layer[n.id]]=cols[layer[n.id]]||[]).push(n); });
+  Object.keys(cols).map(Number).sort((a,b)=>a-b).forEach(L=>{
+    let y=20;
+    cols[L].sort((a,b)=>(a.kind==="engine")-(b.kind==="engine")||a.name.localeCompare(b.name));
+    cols[L].forEach(n=>{
+      n.x = 30 + L*COL_W;
+      n.y = y;
+      n.w = n.kind==="engine"?160:280;
+      n.h = nodeHeight(n);
+      y += n.h + V_GAP;
+    });
+  });
+}
+
+/* anchor helpers (analytic, fixed row heights) */
+function rowCenterY(n,row){ return n.y + HDR_H + BODY_PAD + row*ROW_H + ROW_H/2; }
+function srcAnchor(e,byId){ const n=byId[e.from];
+  if(e.kind==="send"&&e.fromRow!=null) return {x:n.x+n.w, y:rowCenterY(n,e.fromRow)};
+  return {x:n.x+n.w, y:n.y+(n.kind==="engine"?n.h/2:HDR_H/2)}; }
+function dstAnchor(e,byId){ const n=byId[e.to];
+  return {x:n.x, y:n.y+(n.kind==="engine"?n.h/2:HDR_H/2)}; }
+
+/* ---------- render ---------- */
+let byIdGlobal={};
+function drawEdges(){
+  const svg=$("edges");
+  svg.innerHTML="";
+  let maxX=0,maxY=0;
+  NODES.forEach(n=>{ maxX=Math.max(maxX,n.x+n.w); maxY=Math.max(maxY,n.y+n.h); });
+  svg.setAttribute("width",maxX+60); svg.setAttribute("height",maxY+60);
+
+  // edges first (under nodes)
+  EDGES.forEach((e,i)=>{
+    if(!byIdGlobal[e.from]||!byIdGlobal[e.to]) return;
+    const a=srcAnchor(e,byIdGlobal), b=dstAnchor(e,byIdGlobal);
+    const dx=Math.max(60,Math.abs(b.x-a.x)*0.5);
+    const path=document.createElementNS("http://www.w3.org/2000/svg","path");
+    path.setAttribute("d",`M${a.x},${a.y} C${a.x+dx},${a.y} ${b.x-dx},${b.y} ${b.x},${b.y}`);
+    let cls="edge "+(e.kind||"");
+    if(e.kind==="send" && (e.gain==null||e.gain<=0)) cls+=" off";
+    if(selKey==="e:"+i) cls+=" sel";
+    path.setAttribute("class",cls);
+    path.style.pointerEvents="stroke";
+    path.style.cursor="pointer";
+    path.addEventListener("click",ev=>{ev.stopPropagation(); select("e:"+i);});
+    svg.appendChild(path);
+    if(e.kind==="send"){
+      const t=document.createElementNS("http://www.w3.org/2000/svg","text");
+      t.setAttribute("x",(a.x+b.x)/2); t.setAttribute("y",(a.y+b.y)/2-3);
+      t.setAttribute("class","elabel"); t.setAttribute("text-anchor","middle");
+      t.textContent = (e.gain!=null? fmtDb(e.gain) : "");
+      svg.appendChild(t);
+    }
+  });
+
+}
+function render(){
+  const nodesEl=$("nodes");
+  nodesEl.innerHTML="";
+  drawEdges();
+  NODES.forEach(n=>nodesEl.appendChild(nodeEl(n)));
+  applyFilter();
+}
+
+function nodeEl(n){
+  const el=document.createElement("div");
+  el.className="node"+(n.kind==="engine"?" engine":"")+(n.sub==="post"||n.sub==="pre"?" master":"")+(n.moved?" moved":"");
+  el.style.left=n.x+"px"; el.style.top=n.y+"px"; el.style.width=n.w+"px";
+  el.dataset.id=n.id;
+  if(n.kind==="engine"){
+    el.innerHTML=`<div class="hdr"><div class="nm">${esc(n.name)}</div></div>`;
+    return el;
+  }
+  const subLabel = n.sub==="pre"?"pre_track":n.sub==="post"?"post_track":"track";
+  let meta=`${subLabel} · ${n.channels!=null?n.channels+" ch":""}`;
+  if(n.thread!=null){ const c=NEXUS.core(n.thread); meta+=` · thread ${n.thread}`; if(NX_ON&&c) meta+=` (${c})`; }
+  let html=`<div class="hdr" data-sel="t:${esc(n.name)}"><div class="nm">${esc(n.name)}</div>
+    <div class="meta">${esc(meta)}</div></div><div class="body">`;
+  if(!n.plugins.length){ html+=`<div class="empty">aucun plugin</div>`; }
+  n.plugins.forEach((p,i)=>{
+    const cls=plugClass(p);
+    const ttype=p.type||"?";
+    const hasMidi=midiMap[p.name];
+    html+=`<div class="plug ${cls}" data-sel="p:${esc(p.name)}">
+      <div class="pn">${esc(p.name)}<span class="tag t-${esc(ttype)}">${esc(ttype)}</span>${hasMidi?'<span class="tag t-midi">MIDI</span>':''}</div>
+      <div class="pt">${esc(p.uid||p.path||"")}</div></div>`;
+  });
+  html+=`</div>`;
+  el.innerHTML=html;
+  return el;
+}
+
+/* ---------- selection / details ---------- */
+function select(key){ selKey=key; render(); showDetails(key); highlight(); }
+
+function highlight(){
+  document.querySelectorAll(".node").forEach(el=>el.classList.remove("hl"));
+  if(!selKey) return;
+  if(selKey.startsWith("t:")){ const el=document.querySelector(`.node[data-id="${cssesc(selKey)}"]`); if(el)el.classList.add("hl"); }
+  if(selKey.startsWith("p:")){ const nm=selKey.slice(2); const p=procIndex[nm]; if(p){
+    const el=document.querySelector(`.node[data-id="${cssesc(p.node.id)}"]`); if(el)el.classList.add("hl"); } }
+}
+const cssesc=s=>s.replace(/["\\]/g,"\\$&");
+
+function paramRows(obj,isGainCtx){
+  if(!obj||!Object.keys(obj).length) return '<tr><td class="pk muted">—</td><td class="pv"></td></tr>';
+  return Object.entries(obj).map(([k,v])=>{
+    let nx="";
+    if(NX_ON){
+      if(/^gain(_\d+)?$/.test(k)&&typeof v==="number"){ nx=`<div class="nx">${fmtDb(v)}</div>`; }
+      const sm=k.match(/^destination_(\d+)$/);
+      if(sm&&NEXUS.slot[+sm[1]]) nx=`<div class="nx">slot ${sm[1]} → ${NEXUS.slot[+sm[1]]}</div>`;
+    }
+    return `<tr><td class="pk">${esc(k)}</td><td class="pv">${esc(typeof v==="number"?(+v.toFixed(6)):v)}${nx}</td></tr>`;
+  }).join("");
+}
+
+function showDetails(key){
+  const s=$("side");
+  if(key&&key.startsWith("e:")){ // edge
+    const e=EDGES[+key.slice(2)];
+    const from=byIdGlobal[e.from], to=byIdGlobal[e.to];
+    let h=`<h2>Arête</h2><div class="kv">
+      <span class="k">type</span><span class="v">${esc(e.kind)}</span>
+      <span class="k">source</span><span class="v">${esc(nodeTitle(from))}</span>
+      <span class="k">destination</span><span class="v">${esc(nodeTitle(to))}</span>`;
+    if(e.kind==="send"){
+      h+=`<span class="k">gain (norm)</span><span class="v">${e.gain!=null?(+e.gain.toFixed(6)):"—"}</span>
+          <span class="k">gain (dB)</span><span class="v">${e.gain!=null?fmtDb(e.gain):"—"}</span>`;
+      if(e.slot) h+=`<span class="k">slot</span><span class="v">${e.slot}${NX_ON&&NEXUS.slot[e.slot]?` <span class="nx">(${NEXUS.slot[e.slot]})</span>`:""}</span>`;
+    }
+    h+=`</div>`;
+    if(e.kind==="send"&&(e.gain==null||e.gain<=0)) h+=`<p class="muted">Route câblée mais coupée (gain 0) — typiquement pilotée à chaud par le webapp.</p>`;
+    s.innerHTML=h; return;
+  }
+  if(key&&key.startsWith("t:")){ // track
+    const n=byIdGlobal[key];
+    let h=`<h2>${esc(n.name)}</h2><div class="kv">
+      <span class="k">type</span><span class="v">${n.sub}</span>
+      <span class="k">channels</span><span class="v">${n.channels!=null?n.channels:"—"}</span>`;
+    if(n.thread!=null){ const c=NEXUS.core(n.thread);
+      h+=`<span class="k">thread</span><span class="v">${n.thread}${NX_ON&&c?` <span class="nx">(${c})</span>`:""}</span>`; }
+    h+=`<span class="k">plugins</span><span class="v">${n.plugins.length}</span></div>`;
+    if(n.def.inputs&&n.def.inputs.length) h+=ioSec("Inputs",n.def.inputs);
+    if(n.def.outputs&&n.def.outputs.length) h+=ioSec("Outputs",n.def.outputs);
+    h+=`<div class="sec"><h3>Chaîne</h3>`+n.plugins.map((p,i)=>
+        `<span class="pill">${i+1}. ${esc(p.name)}</span>`).join("")+`</div>`;
+    s.innerHTML=h; return;
+  }
+  if(key&&key.startsWith("p:")){ // plugin
+    const nm=key.slice(2), info=procIndex[nm];
+    if(!info){ s.innerHTML=`<h2>${esc(nm)}</h2><p class="muted">introuvable</p>`; return; }
+    const p=info.plugin, st=initState[nm]||{params:{},props:{}};
+    let h=`<h2>${esc(nm)}</h2><div class="kv">
+      <span class="k">track</span><span class="v">${esc(info.node.name)}</span>
+      <span class="k">type</span><span class="v">${esc(p.type||"?")}</span>
+      <span class="k">uid</span><span class="v">${esc(p.uid||"—")}</span>
+      ${p.path?`<span class="k">path</span><span class="v">${esc(p.path)}</span>`:""}</div>`;
+    h+=`<div class="sec"><h3>Parameters (initial_state)</h3><table class="params">${paramRows(st.params)}</table></div>`;
+    h+=`<div class="sec"><h3>Properties</h3><table class="params">${paramRows(st.props)}</table></div>`;
+    if(midiMap[nm]){
+      h+=`<div class="sec"><h3>MIDI</h3><table class="params">`+
+        midiMap[nm].map(m=>`<tr><td class="pk">CC ${m.cc_number} → ${esc(m.parameter_name)}</td>
+          <td class="pv">ch ${m.channel} · ${m.min_range}–${m.max_range}</td></tr>`).join("")+`</table></div>`;
+    }
+    s.innerHTML=h; return;
+  }
+  s.innerHTML=`<h2>Détails</h2><p class="muted">Clique un plugin, un track ou une arête.</p>`;
+}
+function nodeTitle(n){ return n? n.name : "?"; }
+function ioSec(title,arr){ return `<div class="sec"><h3>${title}</h3>`+arr.map(d=>{
+  const k=Object.entries(d).map(([k,v])=>`${k}=${v}`).join(", ");
+  return `<span class="pill">${esc(k)}</span>`; }).join("")+`</div>`; }
+
+/* ---------- filter ---------- */
+function applyFilter(){
+  const q=$("search").value.trim().toLowerCase();
+  document.querySelectorAll(".node").forEach(el=>{
+    if(!q){ el.classList.remove("dim"); return; }
+    const id=el.dataset.id; const n=byIdGlobal[id];
+    let match = n.name.toLowerCase().includes(q) ||
+      (n.plugins||[]).some(p=>(p.name||"").toLowerCase().includes(q)||(p.uid||"").toLowerCase().includes(q));
+    el.classList.toggle("dim",!match);
+  });
+}
+
+/* ---------- load ---------- */
+function load(text,fname){
+  let cfg;
+  try{ cfg=JSON.parse(text); }
+  catch(err){ $("side").innerHTML=`<div class="err">JSON invalide : ${esc(err.message)}</div>`; return; }
+  if(!cfg||!Array.isArray(cfg.tracks)){
+    $("side").innerHTML=`<div class="err">Ce n'est pas une config Sushi (clé <b>tracks</b> absente).</div>`; return; }
+  CFG=cfg; curFname=fname||"cfg";
+  byIdGlobal=build(cfg);
+  loadPositions();
+  selKey=null;
+  $("finfo").innerHTML=`<b>${esc(fname||"config")}</b> · ${cfg.host_config&&cfg.host_config.samplerate?cfg.host_config.samplerate+" Hz":"? Hz"}`;
+  const np=NODES.filter(n=>n.kind==="track").reduce((a,n)=>a+(n.plugins?n.plugins.length:0),0);
+  const threads=new Set(NODES.map(n=>n.thread).filter(t=>t!=null));
+  $("counts").innerHTML=`<b>${cfg.tracks.length}</b> tracks · <b>${np}</b> plugins`+
+    (threads.size?` · <b>${threads.size}</b> thread(s)`:"")+
+    ` · <b>${EDGES.filter(e=>e.kind==="send").length}</b> sends`;
+  $("drop").classList.add("hide");
+  render(); fit();
+  showDetails(null);
+}
+
+/* ---------- saved node positions (per config, localStorage) ---------- */
+function posKey(){ return "sushiviz:pos:"+(curFname||"cfg"); }
+function savePositions(){ try{ const o={};
+  NODES.forEach(n=>{ if(n.moved) o[n.id]=[Math.round(n.x),Math.round(n.y)]; });
+  localStorage.setItem(posKey(),JSON.stringify(o)); }catch(e){} }
+function loadPositions(){ try{ const raw=localStorage.getItem(posKey()); if(!raw) return;
+  const o=JSON.parse(raw);
+  NODES.forEach(n=>{ if(o[n.id]){ n.x=o[n.id][0]; n.y=o[n.id][1]; n.moved=true; } }); }catch(e){} }
+function resetLayout(){ try{ localStorage.removeItem(posKey()); }catch(e){}
+  if(!CFG) return; NODES.forEach(n=>n.moved=false); layout(byIdGlobal); render(); fit(); }
+
+/* ---------- node drag (reposition) ---------- */
+(function nodeDrag(){
+  const nodesEl=$("nodes");
+  let cur=null, sx, sy, ox0, oy0, moved, domEl;
+  nodesEl.addEventListener("mousedown",e=>{
+    const el=e.target.closest(".node"); if(!el) return;
+    const n=byIdGlobal[el.dataset.id]; if(!n) return;
+    cur=n; domEl=el; moved=false; sx=e.clientX; sy=e.clientY; ox0=n.x; oy0=n.y;
+    el.classList.add("dragging");
+    e.preventDefault(); e.stopPropagation();
+  });
+  window.addEventListener("mousemove",e=>{
+    if(!cur) return;
+    if(Math.abs(e.clientX-sx)+Math.abs(e.clientY-sy)>3) moved=true;
+    cur.x=ox0+(e.clientX-sx)/scale; cur.y=oy0+(e.clientY-sy)/scale;
+    domEl.style.left=cur.x+"px"; domEl.style.top=cur.y+"px";
+    drawEdges();
+  });
+  window.addEventListener("mouseup",()=>{
+    if(!cur) return;
+    domEl.classList.remove("dragging");
+    if(moved){ cur.moved=true; domEl.classList.add("moved"); suppressClick=true; savePositions(); }
+    cur=null; domEl=null;
+  });
+})();
+
+/* ---------- pan / zoom ---------- */
+let scale=1, ox=0, oy=0;
+function applyT(){ $("viewport").style.transform=`translate(${ox}px,${oy}px) scale(${scale})`; }
+function fit(){
+  let maxX=0,maxY=0;
+  NODES.forEach(n=>{ maxX=Math.max(maxX,n.x+n.w); maxY=Math.max(maxY,n.y+n.h); });
+  const w=$("graphwrap").clientWidth, h=$("graphwrap").clientHeight;
+  if(!maxX||!maxY) return;
+  scale=Math.min(w/(maxX+60), h/(maxY+60), 1.2);
+  ox=20; oy=20; applyT();
+}
+(function pz(){
+  const wrap=$("graphwrap");
+  wrap.addEventListener("wheel",e=>{ e.preventDefault();
+    const f=e.deltaY<0?1.1:1/1.1;
+    const r=wrap.getBoundingClientRect(); const mx=e.clientX-r.left, my=e.clientY-r.top;
+    ox=mx-(mx-ox)*f; oy=my-(my-oy)*f; scale*=f; applyT();
+  },{passive:false});
+  let drag=false,sx,sy;
+  wrap.addEventListener("mousedown",e=>{ if(e.target.closest(".node")) return;
+    drag=true;sx=e.clientX-ox;sy=e.clientY-oy;wrap.classList.add("drag");
+    if(e.target.tagName!=="path"){ selKey=null; render(); showDetails(null);} });
+  window.addEventListener("mousemove",e=>{ if(!drag)return; ox=e.clientX-sx; oy=e.clientY-sy; applyT(); });
+  window.addEventListener("mouseup",()=>{drag=false;wrap.classList.remove("drag");});
+})();
+
+/* ---------- events ---------- */
+$("nodes").addEventListener("click",e=>{
+  if(suppressClick){ suppressClick=false; return; }
+  const el=e.target.closest("[data-sel]"); if(!el) return;
+  e.stopPropagation(); select(el.dataset.sel);
+});
+$("reset").addEventListener("click",resetLayout);
+$("file").addEventListener("change",e=>{ const f=e.target.files[0]; if(!f)return;
+  const r=new FileReader(); r.onload=()=>load(r.result,f.name); r.readAsText(f); });
+$("fit").addEventListener("click",fit);
+$("search").addEventListener("input",applyFilter);
+$("nxToggle").addEventListener("change",e=>{ NX_ON=e.target.checked;
+  if(CFG){ render(); showDetails(selKey); } });
+
+/* drag & drop */
+const wrap=$("graphwrap"), drop=$("drop");
+if(!CFG) drop.classList.remove("hide");
+["dragenter","dragover"].forEach(ev=>wrap.addEventListener(ev,e=>{e.preventDefault();
+  drop.classList.remove("hide");drop.classList.add("over");}));
+["dragleave","drop"].forEach(ev=>wrap.addEventListener(ev,e=>{e.preventDefault();
+  drop.classList.remove("over"); if(ev==="dragleave"&&CFG)drop.classList.add("hide");}));
+wrap.addEventListener("drop",e=>{ e.preventDefault(); drop.classList.remove("over");
+  const f=e.dataTransfer.files[0]; if(!f)return;
+  const r=new FileReader(); r.onload=()=>load(r.result,f.name); r.readAsText(f); });
+</script>
+</body>
+</html>

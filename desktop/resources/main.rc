@@ -1,0 +1,99 @@
+// desktop/resources/main.rc — Windows resources for the OpenPreamp APP target (story 7-10).
+// Derived from iPlug2's IPlugInstrument example via dpx-njd. No preferences dialog (patch 0007 runs
+// the host in no-I/O mode) and no Preferences menu item; the password dialog is ours.
+// Pure ASCII, code page 1252: non-ASCII glyphs are set from code, never typed here.
+#include "resource.h"
+
+#define APSTUDIO_READONLY_SYMBOLS
+#include "winres.h"
+#undef APSTUDIO_READONLY_SYMBOLS
+
+#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_ENG)
+LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_UK
+#pragma code_page(1252)
+
+/////////////////////////////////////////////////////////////////////////////
+// Dialogs
+
+// Caption MUST equal BUNDLE_NAME (config.h): IPlugAPP_main.cpp's single-instance guard finds the
+// running instance with FindWindow(0, BUNDLE_NAME). The window (story 7-11: the web app in a WebView) is
+// resizable and maximizable.
+IDD_DIALOG_MAIN DIALOG 0, 0, 300, 300
+STYLE DS_SETFONT | DS_CENTER | WS_MINIMIZEBOX | WS_MAXIMIZEBOX | WS_THICKFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "OpenPreamp"
+MENU IDR_MENU1
+FONT 8, "MS Sans Serif"
+BEGIN
+END
+
+/////////////////////////////////////////////////////////////////////////////
+// Menu
+
+IDR_MENU1 MENU
+BEGIN
+    POPUP "&File"
+    BEGIN
+        MENUITEM "&Quit",                       ID_QUIT
+    END
+    // iPlug2's Debug popup (Live Edit, Control Bounds, Screenshot) is not shipped: a release launcher,
+    // and the macOS menu never had it (review 2026-10-28). The ID_* handlers in IPlugAPP_dialog.cpp stay unused.
+    POPUP "&Help"
+    BEGIN
+        MENUITEM "&About",                      ID_ABOUT
+        MENUITEM "&Read Manual",                ID_HELP
+    END
+END
+
+/////////////////////////////////////////////////////////////////////////////
+// Icon
+
+IDI_ICON1               ICON                    "OpenPreamp.ico"
+
+/////////////////////////////////////////////////////////////////////////////
+// Accelerator
+
+IDR_ACCELERATOR1 ACCELERATORS
+BEGIN
+    "B",            ID_SHOW_BOUNDS,         VIRTKEY, CONTROL, NOINVERT
+    "D",            ID_SHOW_DRAWN,          VIRTKEY, CONTROL, NOINVERT
+    "F",            ID_SHOW_FPS,            VIRTKEY, CONTROL, NOINVERT
+    "E",            ID_LIVE_EDIT,           VIRTKEY, CONTROL, NOINVERT
+    "S",            ID_SCREENSHOT,          VIRTKEY, CONTROL, SHIFT, NOINVERT
+END
+
+/////////////////////////////////////////////////////////////////////////////
+// Version
+
+VS_VERSION_INFO VERSIONINFO
+FILEVERSION 0,1,0,0
+PRODUCTVERSION 0,1,0,0
+ FILEFLAGSMASK 0x3fL
+#ifdef _DEBUG
+ FILEFLAGS 0x1L
+#else
+ FILEFLAGS 0x0L
+#endif
+ FILEOS 0x40004L
+ FILETYPE 0x1L
+ FILESUBTYPE 0x0L
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040004e4"
+        BEGIN
+            VALUE "FileVersion", "0.1.0"
+            VALUE "ProductVersion", "0.1.0"
+            VALUE "FileDescription", "OpenPreamp"
+            VALUE "InternalName", "OpenPreamp"
+            VALUE "ProductName", "OpenPreamp"
+            VALUE "CompanyName", "OpenPreamp"
+            VALUE "LegalCopyright", "Copyright 2026 Leo Fabre"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x400, 1252
+    END
+END
+
+#endif    // English (United Kingdom) resources

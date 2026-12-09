@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: PolyForm-Shield-1.0.0
+# Re-enumerates the USB Wi-Fi dongle when the link stays down (~1 min), the way unplugging it does.
+# See wifi-usb-reset.py for why (rtw_8822bu wedges after "authentication timed out") and for the rules it
+# keeps around the RT engine: one process, never forks, core 0, logs on events only.
+#
+# Install on the device:
+#   cp wifi-usb-reset.py /root/openpreamp-utils/ && cp wifi-usb-reset.service /etc/systemd/system/
+#   systemctl daemon-reload && systemctl enable --now wifi-usb-reset
+[Unit]
+Description=OpenPreamp Wi-Fi USB reset (NOT INSTALLED: the device already has wifi-watchdog.timer/.service, iwd restart; this one costs ~23 underruns per reset)
+After=network.target
+
+[Service]
+ExecStart=/usr/bin/python3 -u /root/openpreamp-utils/wifi-usb-reset.py
+Restart=always
+RestartSec=10
+CPUAffinity=0
+Nice=10
+
+[Install]
+WantedBy=multi-user.target

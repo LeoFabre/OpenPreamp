@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "nexus")(type "KiCad")(uri "${KIPRJMOD}/../../../common/kicad/footprints/nexus.pretty")(options "")(descr "Empreintes maison nexus"))
+)

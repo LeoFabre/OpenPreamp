@@ -1,0 +1,92 @@
+{
+  "components": 111,
+  "nets": 145,
+  "interfaces": [
+    {
+      "connector": "J10",
+      "daughter": "moses_band_rgb",
+      "pins": 16
+    },
+    {
+      "connector": "J11",
+      "daughter": "moses_band_rgb",
+      "pins": 16
+    },
+    {
+      "connector": "J12",
+      "daughter": "moses_band_rgb",
+      "pins": 16
+    },
+    {
+      "connector": "J13",
+      "daughter": "moses_band_rgb",
+      "pins": 16
+    },
+    {
+      "connector": "J14",
+      "daughter": "vu_strip_rgb",
+      "pins": 16
+    },
+    {
+      "connector": "J15",
+      "daughter": "vu_strip_rgb",
+      "pins": 16
+    },
+    {
+      "connector": "J20",
+      "daughter": "input_strip_rgb",
+      "pins": 12
+    },
+    {
+      "connector": "J21",
+      "daughter": "input_strip_rgb",
+      "pins": 12
+    },
+    {
+      "connector": "J22",
+      "daughter": "input_strip_rgb",
+      "pins": 12
+    },
+    {
+      "connector": "J23",
+      "daughter": "input_strip_rgb",
+      "pins": 12
+    },
+    {
+      "connector": "J24",
+      "daughter": "fx_returns_rgb",
+      "pins": 12
+    },
+    {
+      "connector": "J25",
+      "daughter": "fx_returns_rgb",
+      "pins": 12
+    },
+    {
+      "connector": "J26",
+      "daughter": "eq_block",
+      "pins": 5
+    },
+    {
+      "connector": "J27",
+      "daughter": "eq_block",
+      "pins": 5
+    },
+    {
+      "connector": "J28",
+      "daughter": "eq_block",
+      "pins": 5
+    },
+    {
+      "connector": "J29",
+      "daughter": "eq_block_2band",
+      "pins": 5
+    },
+    {
+      "connector": "J30",
+      "daughter": "eq_block_2band",
+      "pins": 5
+    }
+  ],
+  "result": "PASS"
+}

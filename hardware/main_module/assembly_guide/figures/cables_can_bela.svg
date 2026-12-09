@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 876" class="fig" role="img" aria-label="Câbles CAN (J3, J4 vers les XLR5) et câble I²C (J2 vers le Bela)">
+<style>.fig .t{font:700 15px Archivo,sans-serif;letter-spacing:.04em;fill:#f0ede8}.fig .l{font:12px "IBM Plex Mono",monospace;fill:#e8ece6}.fig .s{font:11px "IBM Plex Mono",monospace;fill:#9aa59e}.fig .k{font:700 12px "IBM Plex Mono",monospace;fill:#121a15;text-anchor:middle;dominant-baseline:central}.fig .kw{font:700 12px "IBM Plex Mono",monospace;fill:#e8ece6;text-anchor:middle;dominant-baseline:central}.fig .w{fill:none;stroke-width:5;stroke-linecap:round}.fig .met{fill:#c9a24a}.fig .g{fill:none;stroke-width:10;stroke-linecap:round}.fig .go{fill:none;stroke-width:12;stroke-linecap:round;stroke:#9aa59e}</style>
+
+<!-- 1. deux câbles CAN -->
+<text class="t" x="20" y="26">1. DEUX CÂBLES CAN SÉPARÉS</text>
+<text class="s" x="20" y="46">pas un câble en Y : chaque embase a son câble et sa XLR · 15 à 20 cm chacun</text>
+<rect x="20" y="66" width="74" height="318" rx="6" fill="#1f5a3a"/>
+<text class="s" x="57" y="402" text-anchor="middle">carte mère</text>
+<rect x="38" y="96" width="44" height="116" rx="4" fill="#e8e4da"/>
+<text class="kw" x="57" y="82">J3</text>
+<circle cx="46" cy="110" r="4" fill="#d23c3c"/>
+<text class="k" x="62" y="110">1</text>
+<text class="k" x="62" y="132">2</text>
+<text class="k" x="62" y="154">3</text>
+<text class="k" x="62" y="176">4</text>
+<text class="k" x="62" y="198">5</text>
+<path class="go" d="M82 110 H 300"/><path class="g" d="M82 110 H 300" stroke="#0b0d0c"/>
+<circle cx="312" cy="110" r="9" fill="#0b0d0c" stroke="#9aa59e"/><text class="kw" x="312" y="110">1</text>
+<path class="w" d="M82 132 H 150 C 158 132 158 154 166 154 C 174 154 174 132 182 132 C 190 132 190 154 198 154 C 206 154 206 132 214 132 C 222 132 222 154 230 154 C 238 154 238 132 246 132 H 300" stroke="#d23c3c"/>
+<circle cx="312" cy="132" r="9" fill="#d23c3c"/><text class="kw" x="312" y="132">2</text>
+<path class="w" d="M82 154 H 150 C 158 154 158 132 166 132 C 174 132 174 154 182 154 C 190 154 190 132 198 132 C 206 132 206 154 214 154 C 222 154 222 132 230 132 C 238 132 238 154 246 154 H 300" stroke="#e8892a"/>
+<circle cx="312" cy="154" r="9" fill="#e8892a"/><text class="kw" x="312" y="154">3</text>
+<path class="g" d="M82 176 H 300" stroke="#d23c3c"/>
+<circle cx="312" cy="176" r="9" fill="#d23c3c"/><text class="kw" x="312" y="176">4</text>
+<path class="w" d="M82 198 H 300" stroke="#3fa65a"/>
+<circle cx="312" cy="198" r="9" fill="#3fa65a"/><text class="kw" x="312" y="198">5</text>
+<text class="s" x="300" y="224">→ coupelle</text>
+<rect x="388" y="82" width="116" height="116" rx="9" fill="#2a332d" stroke="#9aa59e"/>
+<rect x="424" y="198" width="44" height="18" rx="3" fill="#9aa59e"/><text class="k" x="446" y="207" style="font-size:10px">PUSH</text>
+<circle cx="446" cy="140" r="50" fill="#1b211d" stroke="#5b6b62" stroke-width="2"/>
+<rect x="438" y="164" width="16" height="26" rx="2" fill="#2a332d" stroke="#5b6b62"/>
+<circle cx="482" cy="155" r="11" fill="#0b0d0c" stroke="#f0ede8" stroke-width="3.5"/><text class="kw" x="482" y="155">1</text>
+<circle cx="476" cy="122" r="11" fill="#d23c3c" stroke="#c9a24a" stroke-width="2"/><text class="kw" x="476" y="122">2</text>
+<circle cx="446" cy="108" r="11" fill="#e8892a" stroke="#c9a24a" stroke-width="2"/><text class="kw" x="446" y="108">3</text>
+<circle cx="416" cy="122" r="11" fill="#d23c3c" stroke="#f0ede8" stroke-width="3.5"/><text class="kw" x="416" y="122">4</text>
+<circle cx="410" cy="155" r="11" fill="#3fa65a" stroke="#c9a24a" stroke-width="2"/><text class="kw" x="410" y="155">5</text>
+<text class="s" x="424" y="190">G</text>
+<path d="M 416 182 V 224 H 604" fill="none" stroke="#3fa65a" stroke-width="4" stroke-linecap="round"/>
+<path d="M 416 182 V 224 H 604" fill="none" stroke="#e6cf3a" stroke-width="4" stroke-dasharray="6 6" stroke-linecap="butt"/>
+<path d="M 604 224 V 232 M 594 232 H 614 M 597 237 H 611 M 600 242 H 608" stroke="#e8ece6" stroke-width="2" fill="none"/>
+<text class="s" x="548" y="240" text-anchor="middle">G → châssis</text>
+<text class="s" x="446" y="240" text-anchor="middle">vue de derrière</text>
+<text class="s" x="100" y="102">GND · gros noir</text>
+<text class="s" x="100" y="126">CAN_L</text>
+<text class="s" x="100" y="148">CAN_H</text>
+<text class="s" x="100" y="168">+12 V · gros rouge</text>
+<text class="s" x="100" y="192">PRÉS.</text>
+<text class="s" x="100" y="224" style="fill:#e8892a">2-3 collés, torsade bonus</text>
+<text class="l" x="514" y="104">XLR5</text>
+<text class="l" x="514" y="122">FEMELLE</text>
+<text class="s" x="514" y="140">CAN IN</text>
+<text class="s" x="514" y="158">NC5FD-L-1</text>
+<text class="s" x="514" y="176">← module</text>
+<text class="s" x="514" y="194">  précédent</text>
+<rect x="38" y="266" width="44" height="116" rx="4" fill="#e8e4da"/>
+<text class="kw" x="57" y="252">J4</text>
+<circle cx="46" cy="280" r="4" fill="#d23c3c"/>
+<text class="k" x="62" y="280">1</text>
+<text class="k" x="62" y="302">2</text>
+<text class="k" x="62" y="324">3</text>
+<text class="k" x="62" y="346">4</text>
+<text class="k" x="62" y="368">5</text>
+<path class="go" d="M82 280 H 300"/><path class="g" d="M82 280 H 300" stroke="#0b0d0c"/>
+<circle cx="312" cy="280" r="9" fill="#0b0d0c" stroke="#9aa59e"/><text class="kw" x="312" y="280">1</text>
+<path class="w" d="M82 302 H 150 C 158 302 158 324 166 324 C 174 324 174 302 182 302 C 190 302 190 324 198 324 C 206 324 206 302 214 302 C 222 302 222 324 230 324 C 238 324 238 302 246 302 H 300" stroke="#d23c3c"/>
+<circle cx="312" cy="302" r="9" fill="#d23c3c"/><text class="kw" x="312" y="302">2</text>
+<path class="w" d="M82 324 H 150 C 158 324 158 302 166 302 C 174 302 174 324 182 324 C 190 324 190 302 198 302 C 206 302 206 324 214 324 C 222 324 222 302 230 302 C 238 302 238 324 246 324 H 300" stroke="#e8892a"/>
+<circle cx="312" cy="324" r="9" fill="#e8892a"/><text class="kw" x="312" y="324">3</text>
+<path class="g" d="M82 346 H 300" stroke="#d23c3c"/>
+<circle cx="312" cy="346" r="9" fill="#d23c3c"/><text class="kw" x="312" y="346">4</text>
+<path class="w" d="M82 368 H 300" stroke="#3fa65a"/>
+<circle cx="312" cy="368" r="9" fill="#3fa65a"/><text class="kw" x="312" y="368">5</text>
+<text class="s" x="300" y="394">→ coupelle</text>
+<rect x="388" y="252" width="116" height="116" rx="9" fill="#2a332d" stroke="#9aa59e"/>
+<circle cx="446" cy="310" r="50" fill="#1b211d" stroke="#5b6b62" stroke-width="2"/>
+<rect x="438" y="334" width="16" height="26" rx="2" fill="#2a332d" stroke="#5b6b62"/>
+<text class="s" x="424" y="360">G</text>
+<path d="M 416 352 V 376 H 604" fill="none" stroke="#3fa65a" stroke-width="4" stroke-linecap="round"/>
+<path d="M 416 352 V 376 H 604" fill="none" stroke="#e6cf3a" stroke-width="4" stroke-dasharray="6 6" stroke-linecap="butt"/>
+<path d="M 604 376 V 384 M 594 384 H 614 M 597 389 H 611 M 600 394 H 608" stroke="#e8ece6" stroke-width="2" fill="none"/>
+<text class="s" x="548" y="392" text-anchor="middle">G → châssis</text>
+<circle cx="410" cy="325" r="11" fill="#0b0d0c" stroke="#f0ede8" stroke-width="3.5"/><text class="kw" x="410" y="325">1</text>
+<circle cx="416" cy="292" r="11" fill="#d23c3c" stroke="#c9a24a" stroke-width="2"/><text class="kw" x="416" y="292">2</text>
+<circle cx="446" cy="278" r="11" fill="#e8892a" stroke="#c9a24a" stroke-width="2"/><text class="kw" x="446" y="278">3</text>
+<circle cx="476" cy="292" r="11" fill="#d23c3c" stroke="#f0ede8" stroke-width="3.5"/><text class="kw" x="476" y="292">4</text>
+<circle cx="482" cy="325" r="11" fill="#3fa65a" stroke="#c9a24a" stroke-width="2"/><text class="kw" x="482" y="325">5</text>
+<text class="s" x="446" y="394" text-anchor="middle">vue de derrière</text>
+<text class="l" x="514" y="274">XLR5</text>
+<text class="l" x="514" y="292">MÂLE</text>
+<text class="s" x="514" y="310">CAN OUT</text>
+<text class="s" x="514" y="328">NC5MD-L-1</text>
+<text class="s" x="514" y="346">→ module</text>
+<text class="s" x="514" y="364">  suivant</text>
+<text class="l" x="20" y="436">Fil N → coupelle N. Gros noir (1) et gros rouge (4) en 22 AWG : anneau blanc.</text>
+<text class="s" x="20" y="456">Coupelles placées d'après les plans Neutrik, vues de derrière, verrou en bas.</text>
+<text class="s" x="20" y="472">Mâle et femelle sont en miroir : le 1 est à gauche sur l'une, à droite sur l'autre.</text>
+<text class="s" x="20" y="488">Cosses G des deux XLR : fil court vers une vis du châssis, métal nu. Pas vers le 1.</text>
+
+<g transform="translate(0 116)">
+<!-- 2. la XLR de derrière -->
+<text class="t" x="20" y="404">2. SOUDER UNE COUPELLE</text>
+<rect x="40" y="430" width="70" height="40" rx="4" class="met"/>
+<path d="M 110 438 H 150 V 462 H 110" fill="#121a15" stroke="#c9a24a" stroke-width="3"/>
+<rect x="132" y="444" width="70" height="12" fill="#d9824a"/>
+<rect x="196" y="440" width="130" height="20" rx="6" fill="#d23c3c"/>
+<rect x="150" y="434" width="70" height="32" rx="4" fill="#5b6b62" opacity=".55" stroke="#9aa59e" stroke-dasharray="3 3"/>
+<text class="s" x="75" y="490" text-anchor="middle">corps XLR</text>
+<text class="s" x="130" y="424" text-anchor="middle">coupelle</text>
+<text class="s" x="185" y="490" text-anchor="middle">gaine ≈ 1,5 cm</text>
+<g class="l">
+<text x="360" y="436">1. Gaine sur le fil AVANT</text>
+<text x="360" y="454">   de souder.</text>
+<text x="360" y="476">2. Étame fil et coupelle,</text>
+<text x="360" y="494">   cuivre dans la coupelle.</text>
+<text x="360" y="516">3. Gaine poussée sur la</text>
+<text x="360" y="534">   coupelle, puis chauffée.</text>
+</g>
+<text class="s" x="20" y="528">Commence par la coupelle du fond</text>
+<text class="s" x="20" y="544">(la moins accessible).</text>
+
+<!-- 3. câble I²C -->
+<text class="t" x="20" y="592">3. CÂBLE I²C : J2 → BELA (QWIIC)</text>
+<rect x="34" y="612" width="52" height="112" rx="4" fill="#e8e4da"/>
+<g><text class="k" x="60" y="628">1</text><text class="k" x="60" y="654">2</text><text class="k" x="60" y="680">3</text><text class="k" x="60" y="706">4</text></g>
+<circle cx="44" cy="628" r="5" fill="#d23c3c"/>
+<text class="s" x="60" y="742" text-anchor="middle">XH 4 serti, J2</text>
+<path class="w" d="M86 628 H 554" stroke="#1b211d" style="stroke:#3a3f3c"/>
+<path class="w" d="M86 680 H 554" stroke="#3a7bd5"/>
+<path class="w" d="M86 706 H 554" stroke="#e6cf3a"/>
+<text class="s" x="110" y="652">trou 2 vide : pas de 3,3 V (Pico et Bela ont le leur)</text>
+<g class="l"><text x="104" y="622">GND</text><text x="104" y="674">SDA</text><text x="104" y="700">SCL</text></g>
+<rect x="554" y="616" width="40" height="102" rx="4" fill="#e8e4da"/>
+<g><text class="k" x="574" y="628">1</text><text class="k" x="574" y="654">2</text><text class="k" x="574" y="680">3</text><text class="k" x="574" y="706">4</text></g>
+<text class="s" x="574" y="742" text-anchor="middle">Qwiic, Bela</text>
+<text class="s" x="320" y="742" text-anchor="middle">noir · (rouge coupé) · bleu · jaune</text>
+</g>
+</svg>

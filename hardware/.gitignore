@@ -1,0 +1,35 @@
+# KiCad — ne versionner que les sources (.kicad_pro/.kicad_sch/.kicad_pcb),
+# les lib-tables et common/kicad/**. Le reste est régénérable ou local.
+
+# Backups & caches
+*-backups/
+fp-info-cache
+*.kicad_pcb-bak
+*.kicad_sch-bak
+*.000
+_autosave-*
+\#auto_saved_files\#
+~*.lck
+
+# Préférences locales par-projet (perso, non partagé)
+*.kicad_prl
+
+# Netlists exportés (régénérables)
+*.net
+
+# Fab — régénérable depuis le .kicad_pcb, non versionné
+gerbers/
+*.gbr
+*.drl
+*.gbrjob
+*_cpl.csv
+*-pos.csv
+*.pos
+*_jlcpcb.zip
+
+# Rapports générés (kicad-cli drc/erc)
+*-drc.rpt
+*-erc.rpt
+*.rpt
+__pycache__/
+commande_jlcpcb/

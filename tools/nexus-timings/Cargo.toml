@@ -1,0 +1,27 @@
+[package]
+name = "nexus-timings"
+version = "0.1.0"
+edition = "2021"
+description = "One-shot RT headroom probe: queries Sushi's TimingController over native gRPC and reports per-core / per-processor worst-case block time as a fraction of the chunk budget."
+
+[[bin]]
+name = "nexus-timings"
+path = "src/main.rs"
+
+[dependencies]
+tonic = "0.12"
+prost = "0.13"
+tokio = { version = "1", features = ["rt", "macros", "time"] }
+serde_json = "1"
+
+[build-dependencies]
+tonic-build = "0.12"
+protoc-bin-vendored = "3"
+
+# Small static-ish binary, same spirit as nexus-bridge (the Bela's RAM is borderline).
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"

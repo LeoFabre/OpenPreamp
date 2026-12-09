@@ -1,0 +1,42 @@
+# Build artefacts
+build-arm64/
+
+# Bela sysroot (pulled from device, not checked in)
+bela-sysroot/
+
+# IDE files
+.idea/
+.vscode/
+*.swp
+*~
+
+# perf.sh cross-build/worktree scratch (never commit aarch64 ELF binaries)
+tools/bench/_*
+
+# render_wav.sh / listening-test audio (large, regenerable; never commit)
+tools/regression/_wav/
+
+# macOS noise + large source audio
+.DS_Store
+*.wav
+
+# brainstorming visual companion (local, not for commit)
+.superpowers/
+
+# Transient on-device measurement logs dropped at the repo root by
+# nexus-utils/bench-native-hot.sh and the triage script. The numbers that matter
+# are transcribed into the story completion notes; the raw dumps are not history.
+/soak-*.txt
+/triage-*.txt
+
+# Story 7.7 packaging output. `.github/workflows/desktop.yml`'s Package step writes the per-OS
+# archive here (zip / .dmg / tgz) at the workspace root, and the same commands are what you run
+# locally to reproduce a CI artifact — so it lands in a working tree too. Root-anchored: the
+# artifacts are large and are published from CI, never from history.
+/dist-out/
+
+# KiCad auto-backups (regenerables, volumineux)
+*-backups/
+
+# Apercus PDF des PCB et liste des pistes a revoir (regenerables)
+hardware/main_module/pcb/apercus_pdf/

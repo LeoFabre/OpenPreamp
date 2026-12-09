@@ -1,0 +1,29 @@
+OpenPreamp desktop host — third-party components (desktop/ only; the engine, bridge and web UI carry
+their own notices).
+
+iPlug2 (desktop/iplug2, git submodule @ d54f690) — zlib licence, Copyright (C) the iPlug 2 developers.
+  Files altered by OpenPreamp, per clause 2 of the zlib licence (applied at configure time from
+  desktop/patches/iplug2/0007-app-no-io, 0008-app-confirm-on-close, 0009-webview-page-owns-keys):
+  IPlug/APP/IPlugAPP_main.cpp, IPlug/APP/IPlugAPP_host.cpp, IPlug/APP/IPlugAPP_dialog.cpp,
+  IPlug/Extras/WebView/IPlugWebView_mac.mm, IPlug/Extras/WebView/IPlugWebView_win.cpp, Scripts/cmake/APP.cmake.
+WDL (iplug2/WDL, incl. SWELL and WDL_Resampler) — zlib licence, Copyright (C) Cockos Incorporated.
+RtAudio 6.0.1 and RtMidi (iplug2/Dependencies/IPlug/RTAudio, RTMidi) — MIT-style licence,
+  Copyright (c) Gary P. Scavone, McGill University.
+nlohmann/json (native-preamp/dsp/sampletower/json.hpp) — MIT licence.
+Univox Dubplex (desktop/src/DubplexFont.h, the start page's wordmark) — CC0.
+
+Windows only:
+Microsoft.Web.WebView2 SDK (headers + WebView2LoaderStatic.lib, linked statically; fetched by iPlug2's
+  WebView.cmake) — BSD 3-clause licence, Copyright (C) Microsoft Corporation. All rights reserved.
+WIL, Windows Implementation Libraries (headers; fetched by iPlug2's WebView.cmake) — MIT licence.
+  The installer's NOTICE.txt carries both licence texts in full, as their packages ship them.
+Microsoft Edge WebView2 Runtime bootstrapper (MicrosoftEdgeWebview2Setup.exe) — Microsoft software,
+  NOT under OpenPreamp's licence: packaged with the installer and run only when the runtime is missing,
+  as Microsoft's WebView2 distribution documentation permits; the runtime itself comes from Microsoft
+  under its own terms.
+
+ASIO (Windows builds configured with -DOPENPREAMP_ASIO=ON only): the Steinberg ASIO SDK is used
+under the Steinberg ASIO SDK Licensing Agreement signed by Dubplex Audio. The SDK itself is NOT
+redistributed in this repository. "ASIO is a trademark of Steinberg Media Technologies GmbH,
+registered in Europe and other countries." A fork that distributes an ASIO-enabled build under its
+own name needs its own agreement with Steinberg.

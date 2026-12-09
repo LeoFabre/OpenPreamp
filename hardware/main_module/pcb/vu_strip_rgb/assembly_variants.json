@@ -1,0 +1,12 @@
+{
+  "Master": {
+    "dnp": [],
+    "status_led": "dark",
+    "visual_index": "segment"
+  },
+  "Booth": {
+    "dnp": [],
+    "status_led": "used",
+    "visual_index": "17 - segment"
+  }
+}

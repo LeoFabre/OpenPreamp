@@ -1,0 +1,1764 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<export version="E">
+  <design>
+    <source>~/nexus-preamp/hardware/main_module/pcb/vu_strip_rgb/vu_strip_rgb.kicad_sch</source>
+    <date>2026-10-05T19:42:48</date>
+    <tool>Eeschema 10.0.6</tool>
+    <sheet number="1" name="/" tstamps="/">
+      <title_block>
+        <title>Master / Booth RGB - common daughter board</title>
+        <company/>
+        <rev>RGB-3</rev>
+        <date/>
+        <source>vu_strip_rgb.kicad_sch</source>
+        <comment number="1" value="RGB-3: WS2812B chain, single-side SMD - NOT LEGACY COMPATIBLE"/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+  </design>
+  <components>
+    <comp ref="C1">
+      <value>100n / 16V X7R</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value="vu_strip_rgb"/>
+      <property name="Sheetfile" value="vu_strip_rgb.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8e950ffb-6a38-5c93-b1bd-7458010f22aa</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C2">
+      <value>100n / 16V X7R</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value="vu_strip_rgb"/>
+      <property name="Sheetfile" value="vu_strip_rgb.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c3e0de18-0967-5d1e-9ef8-a578e92f227f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C3">
+      <value>100n / 16V X7R</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value="vu_strip_rgb"/>
+      <property name="Sheetfile" value="vu_strip_rgb.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>df812df3-6bea-5ce4-9345-2743426054c3</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C4">
+      <value>100n / 16V X7R</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value="vu_strip_rgb"/>
+      <property name="Sheetfile" value="vu_strip_rgb.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>fcd2bf10-648d-552a-919b-79a6f88a93b7</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C5">
+      <value>100n / 16V X7R</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value="vu_strip_rgb"/>
+      <property name="Sheetfile" value="vu_strip_rgb.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>cfdc9031-de81-5cc1-997b-a154e91fd843</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C6">
+      <value>100n / 16V X7R</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value="vu_strip_rgb"/>
+      <property name="Sheetfile" value="vu_strip_rgb.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>fdf5529e-b20f-5fd9-b9dd-78d402673d8f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C7">
+      <value>22u / 16V X5R</value>
+      <footprint>Capacitor_SMD:C_1206_3216Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value="vu_strip_rgb"/>
+      <property name="Sheetfile" value="vu_strip_rgb.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>de7d6dc7-ca9a-5ac8-9e2f-39e1a3b6da3c</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C8">
+      <value>100n / 16V X7R</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value="vu_strip_rgb"/>
+      <property name="Sheetfile" value="vu_strip_rgb.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>582f63d8-4e36-5631-9714-7ae1a10c84e2</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D1">
+      <value>RGB VU segment</value>
+      <footprint>LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm</footprint>
+      <datasheet>https://www.lcsc.com/product-detail/C52917434.html</datasheet>
+      <fields>
+        <field name="Footprint">LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm</field>
+        <field name="Datasheet">https://www.lcsc.com/product-detail/C52917434.html</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LED" part="WS2812B-2020" description="RGB LED with integrated controller, 2.0 x 2.0 mm, 12 mA"/>
+      <property name="Sheetname" value="vu_strip_rgb"/>
+      <property name="Sheetfile" value="vu_strip_rgb.kicad_sch"/>
+      <property name="ki_keywords" value="RGB LED NeoPixel Nano addressable"/>
+      <property name="ki_fp_filters" value="LED*WS2812*-2020_PLCC4*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b408d959-384d-5b43-9659-b525f8d4bd0e</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D2">
+      <value>RGB VU segment</value>
+      <footprint>LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm</footprint>
+      <datasheet>https://www.lcsc.com/product-detail/C52917434.html</datasheet>
+      <fields>
+        <field name="Footprint">LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm</field>
+        <field name="Datasheet">https://www.lcsc.com/product-detail/C52917434.html</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LED" part="WS2812B-2020" description="RGB LED with integrated controller, 2.0 x 2.0 mm, 12 mA"/>
+      <property name="Sheetname" value="vu_strip_rgb"/>
+      <property name="Sheetfile" value="vu_strip_rgb.kicad_sch"/>
+      <property name="ki_keywords" value="RGB LED NeoPixel Nano addressable"/>
+      <property name="ki_fp_filters" value="LED*WS2812*-2020_PLCC4*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>125f7b25-a977-57b5-ae6d-5a92b69441e9</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D3">
+      <value>RGB VU segment</value>
+      <footprint>LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm</footprint>
+      <datasheet>https://www.lcsc.com/product-detail/C52917434.html</datasheet>
+      <fields>
+        <field name="Footprint">LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm</field>
+        <field name="Datasheet">https://www.lcsc.com/product-detail/C52917434.html</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LED" part="WS2812B-2020" description="RGB LED with integrated controller, 2.0 x 2.0 mm, 12 mA"/>
+      <property name="Sheetname" value="vu_strip_rgb"/>
+      <property name="Sheetfile" value="vu_strip_rgb.kicad_sch"/>
+      <property name="ki_keywords" value="RGB LED NeoPixel Nano addressable"/>
+      <property name="ki_fp_filters" value="LED*WS2812*-2020_PLCC4*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>37770408-2af9-5eed-8fe3-edbd7804c4ee</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D4">
+      <value>RGB VU segment</value>
+      <footprint>LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm</footprint>
+      <datasheet>https://www.lcsc.com/product-detail/C52917434.html</datasheet>
+      <fields>
+        <field name="Footprint">LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm</field>
+        <field name="Datasheet">https://www.lcsc.com/product-detail/C52917434.html</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LED" part="WS2812B-2020" description="RGB LED with integrated controller, 2.0 x 2.0 mm, 12 mA"/>
+      <property name="Sheetname" value="vu_strip_rgb"/>
+      <property name="Sheetfile" value="vu_strip_rgb.kicad_sch"/>
+      <property name="ki_keywords" value="RGB LED NeoPixel Nano addressable"/>
+      <property name="ki_fp_filters" value="LED*WS2812*-2020_PLCC4*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b52e4e98-148d-5eef-bf80-c39822395ea8</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D5">
+      <value>RGB VU segment</value>
+      <footprint>LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm</footprint>
+      <datasheet>https://www.lcsc.com/product-detail/C52917434.html</datasheet>
+      <fields>
+        <field name="Footprint">LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm</field>
+        <field name="Datasheet">https://www.lcsc.com/product-detail/C52917434.html</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LED" part="WS2812B-2020" description="RGB LED with integrated controller, 2.0 x 2.0 mm, 12 mA"/>
+      <property name="Sheetname" value="vu_strip_rgb"/>
+      <property name="Sheetfile" value="vu_strip_rgb.kicad_sch"/>
+      <property name="ki_keywords" value="RGB LED NeoPixel Nano addressable"/>
+      <property name="ki_fp_filters" value="LED*WS2812*-2020_PLCC4*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>3827e6bc-ab42-5f03-88ff-4a14a218cf41</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D6">
+      <value>RGB VU segment</value>
+      <footprint>LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm</footprint>
+      <datasheet>https://www.lcsc.com/product-detail/C52917434.html</datasheet>
+      <fields>
+        <field name="Footprint">LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm</field>
+        <field name="Datasheet">https://www.lcsc.com/product-detail/C52917434.html</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LED" part="WS2812B-2020" description="RGB LED with integrated controller, 2.0 x 2.0 mm, 12 mA"/>
+      <property name="Sheetname" value="vu_strip_rgb"/>
+      <property name="Sheetfile" value="vu_strip_rgb.kicad_sch"/>
+      <property name="ki_keywords" value="RGB LED NeoPixel Nano addressable"/>
+      <property name="ki_fp_filters" value="LED*WS2812*-2020_PLCC4*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>7e931ad8-d116-587f-bc28-af33289280f2</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D7">
+      <value>RGB VU segment</value>
+      <footprint>LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm</footprint>
+      <datasheet>https://www.lcsc.com/product-detail/C52917434.html</datasheet>
+      <fields>
+        <field name="Footprint">LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm</field>
+        <field name="Datasheet">https://www.lcsc.com/product-detail/C52917434.html</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LED" part="WS2812B-2020" description="RGB LED with integrated controller, 2.0 x 2.0 mm, 12 mA"/>
+      <property name="Sheetname" value="vu_strip_rgb"/>
+      <property name="Sheetfile" value="vu_strip_rgb.kicad_sch"/>
+      <property name="ki_keywords" value="RGB LED NeoPixel Nano addressable"/>
+      <property name="ki_fp_filters" value="LED*WS2812*-2020_PLCC4*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>087ac8f7-70db-55c6-bc05-e1b913668425</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D8">
+      <value>RGB VU segment</value>
+      <footprint>LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm</footprint>
+      <datasheet>https://www.lcsc.com/product-detail/C52917434.html</datasheet>
+      <fields>
+        <field name="Footprint">LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm</field>
+        <field name="Datasheet">https://www.lcsc.com/product-detail/C52917434.html</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LED" part="WS2812B-2020" description="RGB LED with integrated controller, 2.0 x 2.0 mm, 12 mA"/>
+      <property name="Sheetname" value="vu_strip_rgb"/>
+      <property name="Sheetfile" value="vu_strip_rgb.kicad_sch"/>
+      <property name="ki_keywords" value="RGB LED NeoPixel Nano addressable"/>
+      <property name="ki_fp_filters" value="LED*WS2812*-2020_PLCC4*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ebda86a6-43d3-5022-8f51-e31f1200ab11</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D9">
+      <value>RGB VU segment</value>
+      <footprint>LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm</footprint>
+      <datasheet>https://www.lcsc.com/product-detail/C52917434.html</datasheet>
+      <fields>
+        <field name="Footprint">LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm</field>
+        <field name="Datasheet">https://www.lcsc.com/product-detail/C52917434.html</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LED" part="WS2812B-2020" description="RGB LED with integrated controller, 2.0 x 2.0 mm, 12 mA"/>
+      <property name="Sheetname" value="vu_strip_rgb"/>
+      <property name="Sheetfile" value="vu_strip_rgb.kicad_sch"/>
+      <property name="ki_keywords" value="RGB LED NeoPixel Nano addressable"/>
+      <property name="ki_fp_filters" value="LED*WS2812*-2020_PLCC4*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>104f4779-3e87-5fa2-b098-ca6533755cd6</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D10">
+      <value>RGB VU segment</value>
+      <footprint>LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm</footprint>
+      <datasheet>https://www.lcsc.com/product-detail/C52917434.html</datasheet>
+      <fields>
+        <field name="Footprint">LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm</field>
+        <field name="Datasheet">https://www.lcsc.com/product-detail/C52917434.html</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LED" part="WS2812B-2020" description="RGB LED with integrated controller, 2.0 x 2.0 mm, 12 mA"/>
+      <property name="Sheetname" value="vu_strip_rgb"/>
+      <property name="Sheetfile" value="vu_strip_rgb.kicad_sch"/>
+      <property name="ki_keywords" value="RGB LED NeoPixel Nano addressable"/>
+      <property name="ki_fp_filters" value="LED*WS2812*-2020_PLCC4*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>cd3aa799-2f65-504a-82a3-ed2617eba313</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D11">
+      <value>RGB VU segment</value>
+      <footprint>LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm</footprint>
+      <datasheet>https://www.lcsc.com/product-detail/C52917434.html</datasheet>
+      <fields>
+        <field name="Footprint">LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm</field>
+        <field name="Datasheet">https://www.lcsc.com/product-detail/C52917434.html</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LED" part="WS2812B-2020" description="RGB LED with integrated controller, 2.0 x 2.0 mm, 12 mA"/>
+      <property name="Sheetname" value="vu_strip_rgb"/>
+      <property name="Sheetfile" value="vu_strip_rgb.kicad_sch"/>
+      <property name="ki_keywords" value="RGB LED NeoPixel Nano addressable"/>
+      <property name="ki_fp_filters" value="LED*WS2812*-2020_PLCC4*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>68bbd0ab-f617-5156-ac26-d71bfdf5df9d</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D12">
+      <value>RGB VU segment</value>
+      <footprint>LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm</footprint>
+      <datasheet>https://www.lcsc.com/product-detail/C52917434.html</datasheet>
+      <fields>
+        <field name="Footprint">LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm</field>
+        <field name="Datasheet">https://www.lcsc.com/product-detail/C52917434.html</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LED" part="WS2812B-2020" description="RGB LED with integrated controller, 2.0 x 2.0 mm, 12 mA"/>
+      <property name="Sheetname" value="vu_strip_rgb"/>
+      <property name="Sheetfile" value="vu_strip_rgb.kicad_sch"/>
+      <property name="ki_keywords" value="RGB LED NeoPixel Nano addressable"/>
+      <property name="ki_fp_filters" value="LED*WS2812*-2020_PLCC4*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>09d21c04-8db1-5ef9-84fe-96cc737a3ffd</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D13">
+      <value>RGB VU segment</value>
+      <footprint>LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm</footprint>
+      <datasheet>https://www.lcsc.com/product-detail/C52917434.html</datasheet>
+      <fields>
+        <field name="Footprint">LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm</field>
+        <field name="Datasheet">https://www.lcsc.com/product-detail/C52917434.html</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LED" part="WS2812B-2020" description="RGB LED with integrated controller, 2.0 x 2.0 mm, 12 mA"/>
+      <property name="Sheetname" value="vu_strip_rgb"/>
+      <property name="Sheetfile" value="vu_strip_rgb.kicad_sch"/>
+      <property name="ki_keywords" value="RGB LED NeoPixel Nano addressable"/>
+      <property name="ki_fp_filters" value="LED*WS2812*-2020_PLCC4*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c6e32d80-c3e5-5543-9d35-8551bafe5e00</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D14">
+      <value>RGB VU segment</value>
+      <footprint>LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm</footprint>
+      <datasheet>https://www.lcsc.com/product-detail/C52917434.html</datasheet>
+      <fields>
+        <field name="Footprint">LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm</field>
+        <field name="Datasheet">https://www.lcsc.com/product-detail/C52917434.html</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LED" part="WS2812B-2020" description="RGB LED with integrated controller, 2.0 x 2.0 mm, 12 mA"/>
+      <property name="Sheetname" value="vu_strip_rgb"/>
+      <property name="Sheetfile" value="vu_strip_rgb.kicad_sch"/>
+      <property name="ki_keywords" value="RGB LED NeoPixel Nano addressable"/>
+      <property name="ki_fp_filters" value="LED*WS2812*-2020_PLCC4*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b1fce89a-8f64-5744-97c2-28d9835b28a6</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D15">
+      <value>RGB VU segment</value>
+      <footprint>LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm</footprint>
+      <datasheet>https://www.lcsc.com/product-detail/C52917434.html</datasheet>
+      <fields>
+        <field name="Footprint">LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm</field>
+        <field name="Datasheet">https://www.lcsc.com/product-detail/C52917434.html</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LED" part="WS2812B-2020" description="RGB LED with integrated controller, 2.0 x 2.0 mm, 12 mA"/>
+      <property name="Sheetname" value="vu_strip_rgb"/>
+      <property name="Sheetfile" value="vu_strip_rgb.kicad_sch"/>
+      <property name="ki_keywords" value="RGB LED NeoPixel Nano addressable"/>
+      <property name="ki_fp_filters" value="LED*WS2812*-2020_PLCC4*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>0d8b68f2-197a-5212-9335-5393595a24f7</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D16">
+      <value>RGB VU segment</value>
+      <footprint>LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm</footprint>
+      <datasheet>https://www.lcsc.com/product-detail/C52917434.html</datasheet>
+      <fields>
+        <field name="Footprint">LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm</field>
+        <field name="Datasheet">https://www.lcsc.com/product-detail/C52917434.html</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LED" part="WS2812B-2020" description="RGB LED with integrated controller, 2.0 x 2.0 mm, 12 mA"/>
+      <property name="Sheetname" value="vu_strip_rgb"/>
+      <property name="Sheetfile" value="vu_strip_rgb.kicad_sch"/>
+      <property name="ki_keywords" value="RGB LED NeoPixel Nano addressable"/>
+      <property name="ki_fp_filters" value="LED*WS2812*-2020_PLCC4*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f42bfb23-1dfc-5e05-aedc-5f29e09bc6b0</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D17">
+      <value>RGB VU segment</value>
+      <footprint>LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm</footprint>
+      <datasheet>https://www.lcsc.com/product-detail/C52917434.html</datasheet>
+      <fields>
+        <field name="Footprint">LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm</field>
+        <field name="Datasheet">https://www.lcsc.com/product-detail/C52917434.html</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LED" part="WS2812B-2020" description="RGB LED with integrated controller, 2.0 x 2.0 mm, 12 mA"/>
+      <property name="Sheetname" value="vu_strip_rgb"/>
+      <property name="Sheetfile" value="vu_strip_rgb.kicad_sch"/>
+      <property name="ki_keywords" value="RGB LED NeoPixel Nano addressable"/>
+      <property name="ki_fp_filters" value="LED*WS2812*-2020_PLCC4*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>acaf9b7a-ce03-56ab-96bb-ec45210e6fb3</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D18">
+      <value>RGB VU segment</value>
+      <footprint>LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm</footprint>
+      <datasheet>https://www.lcsc.com/product-detail/C52917434.html</datasheet>
+      <fields>
+        <field name="Footprint">LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm</field>
+        <field name="Datasheet">https://www.lcsc.com/product-detail/C52917434.html</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LED" part="WS2812B-2020" description="RGB LED with integrated controller, 2.0 x 2.0 mm, 12 mA"/>
+      <property name="Sheetname" value="vu_strip_rgb"/>
+      <property name="Sheetfile" value="vu_strip_rgb.kicad_sch"/>
+      <property name="ki_keywords" value="RGB LED NeoPixel Nano addressable"/>
+      <property name="ki_fp_filters" value="LED*WS2812*-2020_PLCC4*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d1299aec-443e-5ea6-bdbf-7193b891a313</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D19">
+      <value>RGB VU segment</value>
+      <footprint>LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm</footprint>
+      <datasheet>https://www.lcsc.com/product-detail/C52917434.html</datasheet>
+      <fields>
+        <field name="Footprint">LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm</field>
+        <field name="Datasheet">https://www.lcsc.com/product-detail/C52917434.html</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LED" part="WS2812B-2020" description="RGB LED with integrated controller, 2.0 x 2.0 mm, 12 mA"/>
+      <property name="Sheetname" value="vu_strip_rgb"/>
+      <property name="Sheetfile" value="vu_strip_rgb.kicad_sch"/>
+      <property name="ki_keywords" value="RGB LED NeoPixel Nano addressable"/>
+      <property name="ki_fp_filters" value="LED*WS2812*-2020_PLCC4*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>0fcaa731-f273-563a-9a24-6908d63fff6a</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D20">
+      <value>RGB VU segment</value>
+      <footprint>LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm</footprint>
+      <datasheet>https://www.lcsc.com/product-detail/C52917434.html</datasheet>
+      <fields>
+        <field name="Footprint">LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm</field>
+        <field name="Datasheet">https://www.lcsc.com/product-detail/C52917434.html</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LED" part="WS2812B-2020" description="RGB LED with integrated controller, 2.0 x 2.0 mm, 12 mA"/>
+      <property name="Sheetname" value="vu_strip_rgb"/>
+      <property name="Sheetfile" value="vu_strip_rgb.kicad_sch"/>
+      <property name="ki_keywords" value="RGB LED NeoPixel Nano addressable"/>
+      <property name="ki_fp_filters" value="LED*WS2812*-2020_PLCC4*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a8517bfa-c230-5a98-b2a7-f090df01abca</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D21">
+      <value>RGB VU segment</value>
+      <footprint>LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm</footprint>
+      <datasheet>https://www.lcsc.com/product-detail/C52917434.html</datasheet>
+      <fields>
+        <field name="Footprint">LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm</field>
+        <field name="Datasheet">https://www.lcsc.com/product-detail/C52917434.html</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LED" part="WS2812B-2020" description="RGB LED with integrated controller, 2.0 x 2.0 mm, 12 mA"/>
+      <property name="Sheetname" value="vu_strip_rgb"/>
+      <property name="Sheetfile" value="vu_strip_rgb.kicad_sch"/>
+      <property name="ki_keywords" value="RGB LED NeoPixel Nano addressable"/>
+      <property name="ki_fp_filters" value="LED*WS2812*-2020_PLCC4*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e5a66718-642a-59bc-aad8-d5eb0aa0c867</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D22">
+      <value>RGB VU segment</value>
+      <footprint>LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm</footprint>
+      <datasheet>https://www.lcsc.com/product-detail/C52917434.html</datasheet>
+      <fields>
+        <field name="Footprint">LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm</field>
+        <field name="Datasheet">https://www.lcsc.com/product-detail/C52917434.html</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LED" part="WS2812B-2020" description="RGB LED with integrated controller, 2.0 x 2.0 mm, 12 mA"/>
+      <property name="Sheetname" value="vu_strip_rgb"/>
+      <property name="Sheetfile" value="vu_strip_rgb.kicad_sch"/>
+      <property name="ki_keywords" value="RGB LED NeoPixel Nano addressable"/>
+      <property name="ki_fp_filters" value="LED*WS2812*-2020_PLCC4*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f41b4288-4c72-503f-a20a-517778341ffb</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D23">
+      <value>RGB VU segment</value>
+      <footprint>LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm</footprint>
+      <datasheet>https://www.lcsc.com/product-detail/C52917434.html</datasheet>
+      <fields>
+        <field name="Footprint">LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm</field>
+        <field name="Datasheet">https://www.lcsc.com/product-detail/C52917434.html</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LED" part="WS2812B-2020" description="RGB LED with integrated controller, 2.0 x 2.0 mm, 12 mA"/>
+      <property name="Sheetname" value="vu_strip_rgb"/>
+      <property name="Sheetfile" value="vu_strip_rgb.kicad_sch"/>
+      <property name="ki_keywords" value="RGB LED NeoPixel Nano addressable"/>
+      <property name="ki_fp_filters" value="LED*WS2812*-2020_PLCC4*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c6412155-ab83-561e-bb90-d102538b9ea4</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D24">
+      <value>RGB VU segment</value>
+      <footprint>LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm</footprint>
+      <datasheet>https://www.lcsc.com/product-detail/C52917434.html</datasheet>
+      <fields>
+        <field name="Footprint">LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm</field>
+        <field name="Datasheet">https://www.lcsc.com/product-detail/C52917434.html</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LED" part="WS2812B-2020" description="RGB LED with integrated controller, 2.0 x 2.0 mm, 12 mA"/>
+      <property name="Sheetname" value="vu_strip_rgb"/>
+      <property name="Sheetfile" value="vu_strip_rgb.kicad_sch"/>
+      <property name="ki_keywords" value="RGB LED NeoPixel Nano addressable"/>
+      <property name="ki_fp_filters" value="LED*WS2812*-2020_PLCC4*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>6dee635d-c102-5d2e-b861-004afb85a793</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D25">
+      <value>RGB VU segment</value>
+      <footprint>LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm</footprint>
+      <datasheet>https://www.lcsc.com/product-detail/C52917434.html</datasheet>
+      <fields>
+        <field name="Footprint">LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm</field>
+        <field name="Datasheet">https://www.lcsc.com/product-detail/C52917434.html</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LED" part="WS2812B-2020" description="RGB LED with integrated controller, 2.0 x 2.0 mm, 12 mA"/>
+      <property name="Sheetname" value="vu_strip_rgb"/>
+      <property name="Sheetfile" value="vu_strip_rgb.kicad_sch"/>
+      <property name="ki_keywords" value="RGB LED NeoPixel Nano addressable"/>
+      <property name="ki_fp_filters" value="LED*WS2812*-2020_PLCC4*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c76a4d3c-cc90-5b1a-b2d6-f5f21432dd0d</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D26">
+      <value>RGB VU segment</value>
+      <footprint>LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm</footprint>
+      <datasheet>https://www.lcsc.com/product-detail/C52917434.html</datasheet>
+      <fields>
+        <field name="Footprint">LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm</field>
+        <field name="Datasheet">https://www.lcsc.com/product-detail/C52917434.html</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LED" part="WS2812B-2020" description="RGB LED with integrated controller, 2.0 x 2.0 mm, 12 mA"/>
+      <property name="Sheetname" value="vu_strip_rgb"/>
+      <property name="Sheetfile" value="vu_strip_rgb.kicad_sch"/>
+      <property name="ki_keywords" value="RGB LED NeoPixel Nano addressable"/>
+      <property name="ki_fp_filters" value="LED*WS2812*-2020_PLCC4*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>5f514ebb-3ea7-5843-bd9f-f9b197ffb71e</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D27">
+      <value>RGB VU segment</value>
+      <footprint>LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm</footprint>
+      <datasheet>https://www.lcsc.com/product-detail/C52917434.html</datasheet>
+      <fields>
+        <field name="Footprint">LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm</field>
+        <field name="Datasheet">https://www.lcsc.com/product-detail/C52917434.html</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LED" part="WS2812B-2020" description="RGB LED with integrated controller, 2.0 x 2.0 mm, 12 mA"/>
+      <property name="Sheetname" value="vu_strip_rgb"/>
+      <property name="Sheetfile" value="vu_strip_rgb.kicad_sch"/>
+      <property name="ki_keywords" value="RGB LED NeoPixel Nano addressable"/>
+      <property name="ki_fp_filters" value="LED*WS2812*-2020_PLCC4*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>7292a1c6-f899-502a-bfce-20ef5b3257e5</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D28">
+      <value>RGB VU segment</value>
+      <footprint>LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm</footprint>
+      <datasheet>https://www.lcsc.com/product-detail/C52917434.html</datasheet>
+      <fields>
+        <field name="Footprint">LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm</field>
+        <field name="Datasheet">https://www.lcsc.com/product-detail/C52917434.html</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LED" part="WS2812B-2020" description="RGB LED with integrated controller, 2.0 x 2.0 mm, 12 mA"/>
+      <property name="Sheetname" value="vu_strip_rgb"/>
+      <property name="Sheetfile" value="vu_strip_rgb.kicad_sch"/>
+      <property name="ki_keywords" value="RGB LED NeoPixel Nano addressable"/>
+      <property name="ki_fp_filters" value="LED*WS2812*-2020_PLCC4*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>fdeabe6c-cb56-5d8d-b218-289d237f972b</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D29">
+      <value>RGB VU segment</value>
+      <footprint>LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm</footprint>
+      <datasheet>https://www.lcsc.com/product-detail/C52917434.html</datasheet>
+      <fields>
+        <field name="Footprint">LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm</field>
+        <field name="Datasheet">https://www.lcsc.com/product-detail/C52917434.html</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LED" part="WS2812B-2020" description="RGB LED with integrated controller, 2.0 x 2.0 mm, 12 mA"/>
+      <property name="Sheetname" value="vu_strip_rgb"/>
+      <property name="Sheetfile" value="vu_strip_rgb.kicad_sch"/>
+      <property name="ki_keywords" value="RGB LED NeoPixel Nano addressable"/>
+      <property name="ki_fp_filters" value="LED*WS2812*-2020_PLCC4*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>aba4655f-6fa0-509d-a132-a1d50562c7d5</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D30">
+      <value>RGB VU segment</value>
+      <footprint>LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm</footprint>
+      <datasheet>https://www.lcsc.com/product-detail/C52917434.html</datasheet>
+      <fields>
+        <field name="Footprint">LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm</field>
+        <field name="Datasheet">https://www.lcsc.com/product-detail/C52917434.html</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LED" part="WS2812B-2020" description="RGB LED with integrated controller, 2.0 x 2.0 mm, 12 mA"/>
+      <property name="Sheetname" value="vu_strip_rgb"/>
+      <property name="Sheetfile" value="vu_strip_rgb.kicad_sch"/>
+      <property name="ki_keywords" value="RGB LED NeoPixel Nano addressable"/>
+      <property name="ki_fp_filters" value="LED*WS2812*-2020_PLCC4*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>624ea9b3-6db6-5da8-9162-85ec9b323f31</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D31">
+      <value>RGB VU segment</value>
+      <footprint>LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm</footprint>
+      <datasheet>https://www.lcsc.com/product-detail/C52917434.html</datasheet>
+      <fields>
+        <field name="Footprint">LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm</field>
+        <field name="Datasheet">https://www.lcsc.com/product-detail/C52917434.html</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LED" part="WS2812B-2020" description="RGB LED with integrated controller, 2.0 x 2.0 mm, 12 mA"/>
+      <property name="Sheetname" value="vu_strip_rgb"/>
+      <property name="Sheetfile" value="vu_strip_rgb.kicad_sch"/>
+      <property name="ki_keywords" value="RGB LED NeoPixel Nano addressable"/>
+      <property name="ki_fp_filters" value="LED*WS2812*-2020_PLCC4*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e1c0cbf2-7b60-5de1-8dfd-f287de32d3a7</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D32">
+      <value>RGB VU segment</value>
+      <footprint>LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm</footprint>
+      <datasheet>https://www.lcsc.com/product-detail/C52917434.html</datasheet>
+      <fields>
+        <field name="Footprint">LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm</field>
+        <field name="Datasheet">https://www.lcsc.com/product-detail/C52917434.html</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LED" part="WS2812B-2020" description="RGB LED with integrated controller, 2.0 x 2.0 mm, 12 mA"/>
+      <property name="Sheetname" value="vu_strip_rgb"/>
+      <property name="Sheetfile" value="vu_strip_rgb.kicad_sch"/>
+      <property name="ki_keywords" value="RGB LED NeoPixel Nano addressable"/>
+      <property name="ki_fp_filters" value="LED*WS2812*-2020_PLCC4*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>59ddabc2-df08-5c03-b093-2c54dbb699b0</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D33">
+      <value>RGB VU segment</value>
+      <footprint>LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm</footprint>
+      <datasheet>https://www.lcsc.com/product-detail/C52917434.html</datasheet>
+      <fields>
+        <field name="Footprint">LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm</field>
+        <field name="Datasheet">https://www.lcsc.com/product-detail/C52917434.html</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LED" part="WS2812B-2020" description="RGB LED with integrated controller, 2.0 x 2.0 mm, 12 mA"/>
+      <property name="Sheetname" value="vu_strip_rgb"/>
+      <property name="Sheetfile" value="vu_strip_rgb.kicad_sch"/>
+      <property name="ki_keywords" value="RGB LED NeoPixel Nano addressable"/>
+      <property name="ki_fp_filters" value="LED*WS2812*-2020_PLCC4*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>0eaf4bf0-e939-5045-aa7b-e4c5736d1533</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D34">
+      <value>RGB VU segment</value>
+      <footprint>LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm</footprint>
+      <datasheet>https://www.lcsc.com/product-detail/C52917434.html</datasheet>
+      <fields>
+        <field name="Footprint">LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm</field>
+        <field name="Datasheet">https://www.lcsc.com/product-detail/C52917434.html</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LED" part="WS2812B-2020" description="RGB LED with integrated controller, 2.0 x 2.0 mm, 12 mA"/>
+      <property name="Sheetname" value="vu_strip_rgb"/>
+      <property name="Sheetfile" value="vu_strip_rgb.kicad_sch"/>
+      <property name="ki_keywords" value="RGB LED NeoPixel Nano addressable"/>
+      <property name="ki_fp_filters" value="LED*WS2812*-2020_PLCC4*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>04f755e2-471d-5ed0-ba42-f98b548befa5</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D35">
+      <value>RGB VU segment</value>
+      <footprint>LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm</footprint>
+      <datasheet>https://www.lcsc.com/product-detail/C52917434.html</datasheet>
+      <fields>
+        <field name="Footprint">LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm</field>
+        <field name="Datasheet">https://www.lcsc.com/product-detail/C52917434.html</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LED" part="WS2812B-2020" description="RGB LED with integrated controller, 2.0 x 2.0 mm, 12 mA"/>
+      <property name="Sheetname" value="vu_strip_rgb"/>
+      <property name="Sheetfile" value="vu_strip_rgb.kicad_sch"/>
+      <property name="ki_keywords" value="RGB LED NeoPixel Nano addressable"/>
+      <property name="ki_fp_filters" value="LED*WS2812*-2020_PLCC4*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>3c413667-28ed-5236-972d-f584b5c94c7f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D36">
+      <value>RGB VU segment</value>
+      <footprint>LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm</footprint>
+      <datasheet>https://www.lcsc.com/product-detail/C52917434.html</datasheet>
+      <fields>
+        <field name="Footprint">LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm</field>
+        <field name="Datasheet">https://www.lcsc.com/product-detail/C52917434.html</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LED" part="WS2812B-2020" description="RGB LED with integrated controller, 2.0 x 2.0 mm, 12 mA"/>
+      <property name="Sheetname" value="vu_strip_rgb"/>
+      <property name="Sheetfile" value="vu_strip_rgb.kicad_sch"/>
+      <property name="ki_keywords" value="RGB LED NeoPixel Nano addressable"/>
+      <property name="ki_fp_filters" value="LED*WS2812*-2020_PLCC4*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>3d17fd63-b9c2-559e-a2cb-b3cd65381fed</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D37">
+      <value>RGB status / Booth</value>
+      <footprint>LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm</footprint>
+      <datasheet>https://www.lcsc.com/product-detail/C52917434.html</datasheet>
+      <fields>
+        <field name="Footprint">LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm</field>
+        <field name="Datasheet">https://www.lcsc.com/product-detail/C52917434.html</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LED" part="WS2812B-2020" description="RGB LED with integrated controller, 2.0 x 2.0 mm, 12 mA"/>
+      <property name="Sheetname" value="vu_strip_rgb"/>
+      <property name="Sheetfile" value="vu_strip_rgb.kicad_sch"/>
+      <property name="ki_keywords" value="RGB LED NeoPixel Nano addressable"/>
+      <property name="ki_fp_filters" value="LED*WS2812*-2020_PLCC4*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d5e7a03c-b821-5aa2-b79f-ed078900b183</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J1">
+      <value>RGB REV3 - WS2812B CHAIN</value>
+      <footprint>Connector_IDC:IDC-Header_2x08_P2.54mm_Vertical</footprint>
+      <fields>
+        <field name="Footprint">Connector_IDC:IDC-Header_2x08_P2.54mm_Vertical</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Connector_Generic" part="Conn_02x08_Odd_Even" description="Generic connector, double row, 02x08, odd/even pin numbering scheme (row 1 odd numbers, row 2 even numbers), script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="Sheetname" value="vu_strip_rgb"/>
+      <property name="Sheetfile" value="vu_strip_rgb.kicad_sch"/>
+      <property name="ki_keywords" value="connector"/>
+      <property name="ki_fp_filters" value="Connector*:*_2x??_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>6c5223d3-68c9-5b0c-bb4e-5eeb043d95d6</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="3"/>
+            <pin num="5"/>
+            <pin num="7"/>
+            <pin num="9"/>
+            <pin num="11"/>
+            <pin num="13"/>
+            <pin num="15"/>
+            <pin num="2"/>
+            <pin num="4"/>
+            <pin num="6"/>
+            <pin num="8"/>
+            <pin num="10"/>
+            <pin num="12"/>
+            <pin num="14"/>
+            <pin num="16"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="MH1">
+      <value>M2 baffle</value>
+      <footprint>MountingHole:MountingHole_2.2mm_M2</footprint>
+      <fields>
+        <field name="Footprint">MountingHole:MountingHole_2.2mm_M2</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Mechanical" part="MountingHole" description="Mounting Hole without connection"/>
+      <property name="Sheetname" value="vu_strip_rgb"/>
+      <property name="Sheetfile" value="vu_strip_rgb.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="ki_keywords" value="mounting hole"/>
+      <property name="ki_fp_filters" value="MountingHole*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8be2d279-70fc-5b26-9f8c-a081cb6baf20</tstamps>
+      <units>
+        <unit name="A">
+          <pins/>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="MH2">
+      <value>M2 baffle</value>
+      <footprint>MountingHole:MountingHole_2.2mm_M2</footprint>
+      <fields>
+        <field name="Footprint">MountingHole:MountingHole_2.2mm_M2</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Mechanical" part="MountingHole" description="Mounting Hole without connection"/>
+      <property name="Sheetname" value="vu_strip_rgb"/>
+      <property name="Sheetfile" value="vu_strip_rgb.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="ki_keywords" value="mounting hole"/>
+      <property name="ki_fp_filters" value="MountingHole*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>32e3cda0-09cb-52de-8473-50aced8f3189</tstamps>
+      <units>
+        <unit name="A">
+          <pins/>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R1">
+      <value>33R / serie DOUT</value>
+      <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value="vu_strip_rgb"/>
+      <property name="Sheetfile" value="vu_strip_rgb.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>190ca229-21dc-5a8b-be3b-32e9ba12eef3</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="RV1">
+      <value>10k / Master or Booth</value>
+      <footprint>Potentiometer_THT:Potentiometer_Alps_RK09L_Single_Vertical</footprint>
+      <fields>
+        <field name="Footprint">Potentiometer_THT:Potentiometer_Alps_RK09L_Single_Vertical</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="nexus" part="R_Potentiometer_MP" description="Potentiometer, 3 broches + MP : pattes de fixation du RK09L a la masse (chemin ESD des boutons)"/>
+      <property name="Sheetname" value="vu_strip_rgb"/>
+      <property name="Sheetfile" value="vu_strip_rgb.kicad_sch"/>
+      <property name="ki_keywords" value="resistor variable"/>
+      <property name="ki_fp_filters" value="Potentiometer*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>88cb6c10-c3c0-5dca-aa29-1b39a8dd47bd</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="MP"/>
+            <pin num="1"/>
+            <pin num="3"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+  </components>
+  <libparts>
+    <libpart lib="Connector_Generic" part="Conn_02x08_Odd_Even">
+      <description>Generic connector, double row, 02x08, odd/even pin numbering scheme (row 1 odd numbers, row 2 even numbers), script generated (kicad-library-utils/schlib/autogen/connector/)</description>
+      <footprints>
+        <fp>Connector*:*_2x??_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Conn_02x08_Odd_Even</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Generic connector, double row, 02x08, odd/even pin numbering scheme (row 1 odd numbers, row 2 even numbers), script generated (kicad-library-utils/schlib/autogen/connector/)</field>
+      </fields>
+      <pins>
+        <pin num="1" name="Pin_1" type="passive"/>
+        <pin num="2" name="Pin_2" type="passive"/>
+        <pin num="3" name="Pin_3" type="passive"/>
+        <pin num="4" name="Pin_4" type="passive"/>
+        <pin num="5" name="Pin_5" type="passive"/>
+        <pin num="6" name="Pin_6" type="passive"/>
+        <pin num="7" name="Pin_7" type="passive"/>
+        <pin num="8" name="Pin_8" type="passive"/>
+        <pin num="9" name="Pin_9" type="passive"/>
+        <pin num="10" name="Pin_10" type="passive"/>
+        <pin num="11" name="Pin_11" type="passive"/>
+        <pin num="12" name="Pin_12" type="passive"/>
+        <pin num="13" name="Pin_13" type="passive"/>
+        <pin num="14" name="Pin_14" type="passive"/>
+        <pin num="15" name="Pin_15" type="passive"/>
+        <pin num="16" name="Pin_16" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Device" part="C">
+      <description>Unpolarized capacitor</description>
+      <footprints>
+        <fp>C_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">C</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Unpolarized capacitor</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Device" part="R">
+      <description>Resistor</description>
+      <footprints>
+        <fp>R_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">R</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Resistor</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="LED" part="WS2812B-2020">
+      <description>RGB LED with integrated controller, 2.0 x 2.0 mm, 12 mA</description>
+      <docs>https://cdn-shop.adafruit.com/product-files/4684/4684_WS2812B-2020_V1.3_EN.pdf</docs>
+      <footprints>
+        <fp>LED*WS2812*-2020_PLCC4*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">D</field>
+        <field name="Value">WS2812B-2020</field>
+        <field name="Footprint">LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm</field>
+        <field name="Datasheet">https://cdn-shop.adafruit.com/product-files/4684/4684_WS2812B-2020_V1.3_EN.pdf</field>
+        <field name="Description">RGB LED with integrated controller, 2.0 x 2.0 mm, 12 mA</field>
+      </fields>
+      <pins>
+        <pin num="1" name="DOUT" type="output"/>
+        <pin num="2" name="VSS" type="power_in"/>
+        <pin num="3" name="DIN" type="input"/>
+        <pin num="4" name="VDD" type="power_in"/>
+      </pins>
+    </libpart>
+    <libpart lib="Mechanical" part="MountingHole">
+      <description>Mounting Hole without connection</description>
+      <footprints>
+        <fp>MountingHole*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">H</field>
+        <field name="Value">MountingHole</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Mounting Hole without connection</field>
+      </fields>
+    </libpart>
+    <libpart lib="nexus" part="R_Potentiometer_MP">
+      <description>Potentiometer, 3 broches + MP : pattes de fixation du RK09L a la masse (chemin ESD des boutons)</description>
+      <footprints>
+        <fp>Potentiometer*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">RV</field>
+        <field name="Value">R_Potentiometer_MP</field>
+        <field name="Footprint">Potentiometer_THT:Potentiometer_Alps_RK09L_Single_Vertical</field>
+        <field name="Datasheet"/>
+        <field name="Description">Potentiometer, 3 broches + MP : pattes de fixation du RK09L a la masse (chemin ESD des boutons)</field>
+        <field name="Sim.Device">R</field>
+        <field name="Sim.Type">POT</field>
+        <field name="Sim.Pins">1=r0 2=wiper 3=r1</field>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+        <pin num="3" name="3" type="passive"/>
+        <pin num="MP" name="MP" type="passive"/>
+      </pins>
+    </libpart>
+  </libparts>
+  <libraries>
+    <library logical="Connector_Generic">
+      <uri>${KICAD9_SYMBOL_DIR}/Connector_Generic.kicad_sym</uri>
+    </library>
+    <library logical="Device">
+      <uri>${KICAD9_SYMBOL_DIR}/Device.kicad_sym</uri>
+    </library>
+    <library logical="LED">
+      <uri>${KICAD9_SYMBOL_DIR}/LED.kicad_sym</uri>
+    </library>
+    <library logical="Mechanical">
+      <uri>${KICAD9_SYMBOL_DIR}/Mechanical.kicad_sym</uri>
+    </library>
+    <library logical="nexus">
+      <uri>${KIPRJMOD}/../../../common/kicad/symbols/nexus.kicad_sym</uri>
+    </library>
+  </libraries>
+  <nets>
+    <net code="1" name="/+3V3" class="Default">
+      <node ref="J1" pin="5" pinfunction="Pin_5_5" pintype="passive"/>
+      <node ref="RV1" pin="1" pinfunction="1_1" pintype="passive"/>
+    </net>
+    <net code="2" name="/+5V" class="Default">
+      <node ref="C1" pin="1" pintype="passive"/>
+      <node ref="C2" pin="1" pintype="passive"/>
+      <node ref="C3" pin="1" pintype="passive"/>
+      <node ref="C4" pin="1" pintype="passive"/>
+      <node ref="C5" pin="1" pintype="passive"/>
+      <node ref="C6" pin="1" pintype="passive"/>
+      <node ref="C7" pin="1" pintype="passive"/>
+      <node ref="D1" pin="4" pinfunction="VDD_4" pintype="power_in"/>
+      <node ref="D10" pin="4" pinfunction="VDD_4" pintype="power_in"/>
+      <node ref="D11" pin="4" pinfunction="VDD_4" pintype="power_in"/>
+      <node ref="D12" pin="4" pinfunction="VDD_4" pintype="power_in"/>
+      <node ref="D13" pin="4" pinfunction="VDD_4" pintype="power_in"/>
+      <node ref="D14" pin="4" pinfunction="VDD_4" pintype="power_in"/>
+      <node ref="D15" pin="4" pinfunction="VDD_4" pintype="power_in"/>
+      <node ref="D16" pin="4" pinfunction="VDD_4" pintype="power_in"/>
+      <node ref="D17" pin="4" pinfunction="VDD_4" pintype="power_in"/>
+      <node ref="D18" pin="4" pinfunction="VDD_4" pintype="power_in"/>
+      <node ref="D19" pin="4" pinfunction="VDD_4" pintype="power_in"/>
+      <node ref="D2" pin="4" pinfunction="VDD_4" pintype="power_in"/>
+      <node ref="D20" pin="4" pinfunction="VDD_4" pintype="power_in"/>
+      <node ref="D21" pin="4" pinfunction="VDD_4" pintype="power_in"/>
+      <node ref="D22" pin="4" pinfunction="VDD_4" pintype="power_in"/>
+      <node ref="D23" pin="4" pinfunction="VDD_4" pintype="power_in"/>
+      <node ref="D24" pin="4" pinfunction="VDD_4" pintype="power_in"/>
+      <node ref="D25" pin="4" pinfunction="VDD_4" pintype="power_in"/>
+      <node ref="D26" pin="4" pinfunction="VDD_4" pintype="power_in"/>
+      <node ref="D27" pin="4" pinfunction="VDD_4" pintype="power_in"/>
+      <node ref="D28" pin="4" pinfunction="VDD_4" pintype="power_in"/>
+      <node ref="D29" pin="4" pinfunction="VDD_4" pintype="power_in"/>
+      <node ref="D3" pin="4" pinfunction="VDD_4" pintype="power_in"/>
+      <node ref="D30" pin="4" pinfunction="VDD_4" pintype="power_in"/>
+      <node ref="D31" pin="4" pinfunction="VDD_4" pintype="power_in"/>
+      <node ref="D32" pin="4" pinfunction="VDD_4" pintype="power_in"/>
+      <node ref="D33" pin="4" pinfunction="VDD_4" pintype="power_in"/>
+      <node ref="D34" pin="4" pinfunction="VDD_4" pintype="power_in"/>
+      <node ref="D35" pin="4" pinfunction="VDD_4" pintype="power_in"/>
+      <node ref="D36" pin="4" pinfunction="VDD_4" pintype="power_in"/>
+      <node ref="D37" pin="4" pinfunction="VDD_4" pintype="power_in"/>
+      <node ref="D4" pin="4" pinfunction="VDD_4" pintype="power_in"/>
+      <node ref="D5" pin="4" pinfunction="VDD_4" pintype="power_in"/>
+      <node ref="D6" pin="4" pinfunction="VDD_4" pintype="power_in"/>
+      <node ref="D7" pin="4" pinfunction="VDD_4" pintype="power_in"/>
+      <node ref="D8" pin="4" pinfunction="VDD_4" pintype="power_in"/>
+      <node ref="D9" pin="4" pinfunction="VDD_4" pintype="power_in"/>
+      <node ref="J1" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
+      <node ref="J1" pin="3" pinfunction="Pin_3_3" pintype="passive"/>
+    </net>
+    <net code="3" name="/D1_DOUT" class="Default">
+      <node ref="D1" pin="1" pinfunction="DOUT_1" pintype="output"/>
+      <node ref="D2" pin="3" pinfunction="DIN_3" pintype="input"/>
+    </net>
+    <net code="4" name="/D2_DOUT" class="Default">
+      <node ref="D2" pin="1" pinfunction="DOUT_1" pintype="output"/>
+      <node ref="D3" pin="3" pinfunction="DIN_3" pintype="input"/>
+    </net>
+    <net code="5" name="/D3_DOUT" class="Default">
+      <node ref="D3" pin="1" pinfunction="DOUT_1" pintype="output"/>
+      <node ref="D4" pin="3" pinfunction="DIN_3" pintype="input"/>
+    </net>
+    <net code="6" name="/D4_DOUT" class="Default">
+      <node ref="D4" pin="1" pinfunction="DOUT_1" pintype="output"/>
+      <node ref="D5" pin="3" pinfunction="DIN_3" pintype="input"/>
+    </net>
+    <net code="7" name="/D5_DOUT" class="Default">
+      <node ref="D5" pin="1" pinfunction="DOUT_1" pintype="output"/>
+      <node ref="D6" pin="3" pinfunction="DIN_3" pintype="input"/>
+    </net>
+    <net code="8" name="/D6_DOUT" class="Default">
+      <node ref="D6" pin="1" pinfunction="DOUT_1" pintype="output"/>
+      <node ref="D7" pin="3" pinfunction="DIN_3" pintype="input"/>
+    </net>
+    <net code="9" name="/D7_DOUT" class="Default">
+      <node ref="D7" pin="1" pinfunction="DOUT_1" pintype="output"/>
+      <node ref="D8" pin="3" pinfunction="DIN_3" pintype="input"/>
+    </net>
+    <net code="10" name="/D8_DOUT" class="Default">
+      <node ref="D8" pin="1" pinfunction="DOUT_1" pintype="output"/>
+      <node ref="D9" pin="3" pinfunction="DIN_3" pintype="input"/>
+    </net>
+    <net code="11" name="/D9_DOUT" class="Default">
+      <node ref="D10" pin="3" pinfunction="DIN_3" pintype="input"/>
+      <node ref="D9" pin="1" pinfunction="DOUT_1" pintype="output"/>
+    </net>
+    <net code="12" name="/D10_DOUT" class="Default">
+      <node ref="D10" pin="1" pinfunction="DOUT_1" pintype="output"/>
+      <node ref="D11" pin="3" pinfunction="DIN_3" pintype="input"/>
+    </net>
+    <net code="13" name="/D11_DOUT" class="Default">
+      <node ref="D11" pin="1" pinfunction="DOUT_1" pintype="output"/>
+      <node ref="D12" pin="3" pinfunction="DIN_3" pintype="input"/>
+    </net>
+    <net code="14" name="/D12_DOUT" class="Default">
+      <node ref="D12" pin="1" pinfunction="DOUT_1" pintype="output"/>
+      <node ref="D13" pin="3" pinfunction="DIN_3" pintype="input"/>
+    </net>
+    <net code="15" name="/D13_DOUT" class="Default">
+      <node ref="D13" pin="1" pinfunction="DOUT_1" pintype="output"/>
+      <node ref="D14" pin="3" pinfunction="DIN_3" pintype="input"/>
+    </net>
+    <net code="16" name="/D14_DOUT" class="Default">
+      <node ref="D14" pin="1" pinfunction="DOUT_1" pintype="output"/>
+      <node ref="D15" pin="3" pinfunction="DIN_3" pintype="input"/>
+    </net>
+    <net code="17" name="/D15_DOUT" class="Default">
+      <node ref="D15" pin="1" pinfunction="DOUT_1" pintype="output"/>
+      <node ref="D16" pin="3" pinfunction="DIN_3" pintype="input"/>
+    </net>
+    <net code="18" name="/D16_DOUT" class="Default">
+      <node ref="D16" pin="1" pinfunction="DOUT_1" pintype="output"/>
+      <node ref="D17" pin="3" pinfunction="DIN_3" pintype="input"/>
+    </net>
+    <net code="19" name="/D17_DOUT" class="Default">
+      <node ref="D17" pin="1" pinfunction="DOUT_1" pintype="output"/>
+      <node ref="D18" pin="3" pinfunction="DIN_3" pintype="input"/>
+    </net>
+    <net code="20" name="/D18_DOUT" class="Default">
+      <node ref="D18" pin="1" pinfunction="DOUT_1" pintype="output"/>
+      <node ref="D19" pin="3" pinfunction="DIN_3" pintype="input"/>
+    </net>
+    <net code="21" name="/D19_DOUT" class="Default">
+      <node ref="D19" pin="1" pinfunction="DOUT_1" pintype="output"/>
+      <node ref="D20" pin="3" pinfunction="DIN_3" pintype="input"/>
+    </net>
+    <net code="22" name="/D20_DOUT" class="Default">
+      <node ref="D20" pin="1" pinfunction="DOUT_1" pintype="output"/>
+      <node ref="D21" pin="3" pinfunction="DIN_3" pintype="input"/>
+    </net>
+    <net code="23" name="/D21_DOUT" class="Default">
+      <node ref="D21" pin="1" pinfunction="DOUT_1" pintype="output"/>
+      <node ref="D22" pin="3" pinfunction="DIN_3" pintype="input"/>
+    </net>
+    <net code="24" name="/D22_DOUT" class="Default">
+      <node ref="D22" pin="1" pinfunction="DOUT_1" pintype="output"/>
+      <node ref="D23" pin="3" pinfunction="DIN_3" pintype="input"/>
+    </net>
+    <net code="25" name="/D23_DOUT" class="Default">
+      <node ref="D23" pin="1" pinfunction="DOUT_1" pintype="output"/>
+      <node ref="D24" pin="3" pinfunction="DIN_3" pintype="input"/>
+    </net>
+    <net code="26" name="/D24_DOUT" class="Default">
+      <node ref="D24" pin="1" pinfunction="DOUT_1" pintype="output"/>
+      <node ref="D25" pin="3" pinfunction="DIN_3" pintype="input"/>
+    </net>
+    <net code="27" name="/D25_DOUT" class="Default">
+      <node ref="D25" pin="1" pinfunction="DOUT_1" pintype="output"/>
+      <node ref="D26" pin="3" pinfunction="DIN_3" pintype="input"/>
+    </net>
+    <net code="28" name="/D26_DOUT" class="Default">
+      <node ref="D26" pin="1" pinfunction="DOUT_1" pintype="output"/>
+      <node ref="D27" pin="3" pinfunction="DIN_3" pintype="input"/>
+    </net>
+    <net code="29" name="/D27_DOUT" class="Default">
+      <node ref="D27" pin="1" pinfunction="DOUT_1" pintype="output"/>
+      <node ref="D28" pin="3" pinfunction="DIN_3" pintype="input"/>
+    </net>
+    <net code="30" name="/D28_DOUT" class="Default">
+      <node ref="D28" pin="1" pinfunction="DOUT_1" pintype="output"/>
+      <node ref="D29" pin="3" pinfunction="DIN_3" pintype="input"/>
+    </net>
+    <net code="31" name="/D29_DOUT" class="Default">
+      <node ref="D29" pin="1" pinfunction="DOUT_1" pintype="output"/>
+      <node ref="D30" pin="3" pinfunction="DIN_3" pintype="input"/>
+    </net>
+    <net code="32" name="/D30_DOUT" class="Default">
+      <node ref="D30" pin="1" pinfunction="DOUT_1" pintype="output"/>
+      <node ref="D31" pin="3" pinfunction="DIN_3" pintype="input"/>
+    </net>
+    <net code="33" name="/D31_DOUT" class="Default">
+      <node ref="D31" pin="1" pinfunction="DOUT_1" pintype="output"/>
+      <node ref="D32" pin="3" pinfunction="DIN_3" pintype="input"/>
+    </net>
+    <net code="34" name="/D32_DOUT" class="Default">
+      <node ref="D32" pin="1" pinfunction="DOUT_1" pintype="output"/>
+      <node ref="D33" pin="3" pinfunction="DIN_3" pintype="input"/>
+    </net>
+    <net code="35" name="/D33_DOUT" class="Default">
+      <node ref="D33" pin="1" pinfunction="DOUT_1" pintype="output"/>
+      <node ref="D34" pin="3" pinfunction="DIN_3" pintype="input"/>
+    </net>
+    <net code="36" name="/D34_DOUT" class="Default">
+      <node ref="D34" pin="1" pinfunction="DOUT_1" pintype="output"/>
+      <node ref="D35" pin="3" pinfunction="DIN_3" pintype="input"/>
+    </net>
+    <net code="37" name="/D35_DOUT" class="Default">
+      <node ref="D35" pin="1" pinfunction="DOUT_1" pintype="output"/>
+      <node ref="D36" pin="3" pinfunction="DIN_3" pintype="input"/>
+    </net>
+    <net code="38" name="/D36_DOUT" class="Default">
+      <node ref="D36" pin="1" pinfunction="DOUT_1" pintype="output"/>
+      <node ref="D37" pin="3" pinfunction="DIN_3" pintype="input"/>
+    </net>
+    <net code="39" name="/DIN" class="Default">
+      <node ref="D1" pin="3" pinfunction="DIN_3" pintype="input"/>
+      <node ref="J1" pin="7" pinfunction="Pin_7_7" pintype="passive"/>
+    </net>
+    <net code="40" name="/DOUT" class="Default">
+      <node ref="J1" pin="8" pinfunction="Pin_8_8" pintype="passive"/>
+      <node ref="R1" pin="2" pintype="passive"/>
+    </net>
+    <net code="41" name="/DOUT_LED" class="Default">
+      <node ref="D37" pin="1" pinfunction="DOUT_1" pintype="output"/>
+      <node ref="R1" pin="1" pintype="passive"/>
+    </net>
+    <net code="42" name="/GND" class="Default">
+      <node ref="C1" pin="2" pintype="passive"/>
+      <node ref="C2" pin="2" pintype="passive"/>
+      <node ref="C3" pin="2" pintype="passive"/>
+      <node ref="C4" pin="2" pintype="passive"/>
+      <node ref="C5" pin="2" pintype="passive"/>
+      <node ref="C6" pin="2" pintype="passive"/>
+      <node ref="C7" pin="2" pintype="passive"/>
+      <node ref="C8" pin="2" pintype="passive"/>
+      <node ref="D1" pin="2" pinfunction="VSS_2" pintype="power_in"/>
+      <node ref="D10" pin="2" pinfunction="VSS_2" pintype="power_in"/>
+      <node ref="D11" pin="2" pinfunction="VSS_2" pintype="power_in"/>
+      <node ref="D12" pin="2" pinfunction="VSS_2" pintype="power_in"/>
+      <node ref="D13" pin="2" pinfunction="VSS_2" pintype="power_in"/>
+      <node ref="D14" pin="2" pinfunction="VSS_2" pintype="power_in"/>
+      <node ref="D15" pin="2" pinfunction="VSS_2" pintype="power_in"/>
+      <node ref="D16" pin="2" pinfunction="VSS_2" pintype="power_in"/>
+      <node ref="D17" pin="2" pinfunction="VSS_2" pintype="power_in"/>
+      <node ref="D18" pin="2" pinfunction="VSS_2" pintype="power_in"/>
+      <node ref="D19" pin="2" pinfunction="VSS_2" pintype="power_in"/>
+      <node ref="D2" pin="2" pinfunction="VSS_2" pintype="power_in"/>
+      <node ref="D20" pin="2" pinfunction="VSS_2" pintype="power_in"/>
+      <node ref="D21" pin="2" pinfunction="VSS_2" pintype="power_in"/>
+      <node ref="D22" pin="2" pinfunction="VSS_2" pintype="power_in"/>
+      <node ref="D23" pin="2" pinfunction="VSS_2" pintype="power_in"/>
+      <node ref="D24" pin="2" pinfunction="VSS_2" pintype="power_in"/>
+      <node ref="D25" pin="2" pinfunction="VSS_2" pintype="power_in"/>
+      <node ref="D26" pin="2" pinfunction="VSS_2" pintype="power_in"/>
+      <node ref="D27" pin="2" pinfunction="VSS_2" pintype="power_in"/>
+      <node ref="D28" pin="2" pinfunction="VSS_2" pintype="power_in"/>
+      <node ref="D29" pin="2" pinfunction="VSS_2" pintype="power_in"/>
+      <node ref="D3" pin="2" pinfunction="VSS_2" pintype="power_in"/>
+      <node ref="D30" pin="2" pinfunction="VSS_2" pintype="power_in"/>
+      <node ref="D31" pin="2" pinfunction="VSS_2" pintype="power_in"/>
+      <node ref="D32" pin="2" pinfunction="VSS_2" pintype="power_in"/>
+      <node ref="D33" pin="2" pinfunction="VSS_2" pintype="power_in"/>
+      <node ref="D34" pin="2" pinfunction="VSS_2" pintype="power_in"/>
+      <node ref="D35" pin="2" pinfunction="VSS_2" pintype="power_in"/>
+      <node ref="D36" pin="2" pinfunction="VSS_2" pintype="power_in"/>
+      <node ref="D37" pin="2" pinfunction="VSS_2" pintype="power_in"/>
+      <node ref="D4" pin="2" pinfunction="VSS_2" pintype="power_in"/>
+      <node ref="D5" pin="2" pinfunction="VSS_2" pintype="power_in"/>
+      <node ref="D6" pin="2" pinfunction="VSS_2" pintype="power_in"/>
+      <node ref="D7" pin="2" pinfunction="VSS_2" pintype="power_in"/>
+      <node ref="D8" pin="2" pinfunction="VSS_2" pintype="power_in"/>
+      <node ref="D9" pin="2" pinfunction="VSS_2" pintype="power_in"/>
+      <node ref="J1" pin="10" pinfunction="Pin_10_10" pintype="passive"/>
+      <node ref="J1" pin="12" pinfunction="Pin_12_12" pintype="passive"/>
+      <node ref="J1" pin="13" pinfunction="Pin_13_13" pintype="passive"/>
+      <node ref="J1" pin="14" pinfunction="Pin_14_14" pintype="passive"/>
+      <node ref="J1" pin="15" pinfunction="Pin_15_15" pintype="passive"/>
+      <node ref="J1" pin="16" pinfunction="Pin_16_16" pintype="passive"/>
+      <node ref="J1" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
+      <node ref="J1" pin="4" pinfunction="Pin_4_4" pintype="passive"/>
+      <node ref="J1" pin="6" pinfunction="Pin_6_6" pintype="passive"/>
+      <node ref="J1" pin="9" pinfunction="Pin_9_9" pintype="passive"/>
+      <node ref="RV1" pin="3" pinfunction="3_3" pintype="passive"/>
+      <node ref="RV1" pin="MP" pinfunction="MP_MP" pintype="passive"/>
+    </net>
+    <net code="43" name="/POT_VU_1" class="Default">
+      <node ref="C8" pin="1" pintype="passive"/>
+      <node ref="J1" pin="11" pinfunction="Pin_11_11" pintype="passive"/>
+      <node ref="RV1" pin="2" pinfunction="2_2" pintype="passive"/>
+    </net>
+  </nets>
+</export>

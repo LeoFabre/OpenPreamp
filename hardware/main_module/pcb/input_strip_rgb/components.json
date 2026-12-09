@@ -1,0 +1,294 @@
+[
+  {
+    "ref": "RV1",
+    "lib": "nexus:R_Potentiometer_MP",
+    "value": "10k / Gain",
+    "footprint": "Potentiometer_THT:Potentiometer_Alps_RK09L_Single_Vertical",
+    "x": 30.48,
+    "y": 38.1,
+    "nets": {
+      "1": "+3V3",
+      "2": "POT_1",
+      "3": "GND",
+      "MP": "GND"
+    },
+    "uuid": "0b0fe620-ecff-5177-bd0a-a26d8b65f2f6"
+  },
+  {
+    "ref": "C3",
+    "lib": "Device:C",
+    "value": "100n / 50V X7R radial",
+    "footprint": "Capacitor_THT:C_Disc_D3.0mm_W1.6mm_P2.50mm",
+    "x": 50.8,
+    "y": 38.1,
+    "nets": {
+      "1": "POT_1",
+      "2": "GND"
+    },
+    "uuid": "f2d6b5ab-ed03-5183-add9-880ddcbfd0e6",
+    "mpn": "Vishay K104K15X7RF5TL2"
+  },
+  {
+    "ref": "RV2",
+    "lib": "nexus:R_Potentiometer_MP",
+    "value": "10k / HP",
+    "footprint": "Potentiometer_THT:Potentiometer_Alps_RK09L_Single_Vertical",
+    "x": 30.48,
+    "y": 63.5,
+    "nets": {
+      "1": "+3V3",
+      "2": "POT_2",
+      "3": "GND",
+      "MP": "GND"
+    },
+    "uuid": "dde204bf-4f40-5513-88ad-4ad5ccd0f0f8"
+  },
+  {
+    "ref": "C4",
+    "lib": "Device:C",
+    "value": "100n / 50V X7R radial",
+    "footprint": "Capacitor_THT:C_Disc_D3.0mm_W1.6mm_P2.50mm",
+    "x": 50.8,
+    "y": 63.5,
+    "nets": {
+      "1": "POT_2",
+      "2": "GND"
+    },
+    "uuid": "a964328f-9e6c-5348-9898-6c5676721d14",
+    "mpn": "Vishay K104K15X7RF5TL2"
+  },
+  {
+    "ref": "RV3",
+    "lib": "nexus:R_Potentiometer_MP",
+    "value": "10k / Low",
+    "footprint": "Potentiometer_THT:Potentiometer_Alps_RK09L_Single_Vertical",
+    "x": 30.48,
+    "y": 88.9,
+    "nets": {
+      "1": "+3V3",
+      "2": "POT_3",
+      "3": "GND",
+      "MP": "GND"
+    },
+    "uuid": "a2ff0488-6058-525e-9c64-bfa7c0044f12"
+  },
+  {
+    "ref": "C5",
+    "lib": "Device:C",
+    "value": "100n / 50V X7R radial",
+    "footprint": "Capacitor_THT:C_Disc_D3.0mm_W1.6mm_P2.50mm",
+    "x": 50.8,
+    "y": 88.9,
+    "nets": {
+      "1": "POT_3",
+      "2": "GND"
+    },
+    "uuid": "fbc38d37-13f1-5613-a29a-074ed45ed399",
+    "mpn": "Vishay K104K15X7RF5TL2"
+  },
+  {
+    "ref": "RV4",
+    "lib": "nexus:R_Potentiometer_MP",
+    "value": "10k / Mid",
+    "footprint": "Potentiometer_THT:Potentiometer_Alps_RK09L_Single_Vertical",
+    "x": 30.48,
+    "y": 114.29999999999998,
+    "nets": {
+      "1": "+3V3",
+      "2": "POT_4",
+      "3": "GND",
+      "MP": "GND"
+    },
+    "uuid": "c7d8500c-71c5-5986-b248-8ad0a584381f"
+  },
+  {
+    "ref": "C6",
+    "lib": "Device:C",
+    "value": "100n / 50V X7R radial",
+    "footprint": "Capacitor_THT:C_Disc_D3.0mm_W1.6mm_P2.50mm",
+    "x": 50.8,
+    "y": 114.29999999999998,
+    "nets": {
+      "1": "POT_4",
+      "2": "GND"
+    },
+    "uuid": "6433db30-b3d5-5ece-99b0-655077875558",
+    "mpn": "Vishay K104K15X7RF5TL2"
+  },
+  {
+    "ref": "RV5",
+    "lib": "nexus:R_Potentiometer_MP",
+    "value": "10k / High",
+    "footprint": "Potentiometer_THT:Potentiometer_Alps_RK09L_Single_Vertical",
+    "x": 30.48,
+    "y": 139.7,
+    "nets": {
+      "1": "+3V3",
+      "2": "POT_5",
+      "3": "GND",
+      "MP": "GND"
+    },
+    "uuid": "ffd54aab-d7c0-5861-85c3-d3804c67cd67"
+  },
+  {
+    "ref": "C7",
+    "lib": "Device:C",
+    "value": "100n / 50V X7R radial",
+    "footprint": "Capacitor_THT:C_Disc_D3.0mm_W1.6mm_P2.50mm",
+    "x": 50.8,
+    "y": 139.7,
+    "nets": {
+      "1": "POT_5",
+      "2": "GND"
+    },
+    "uuid": "ee73729a-aa62-59f8-9b6c-f86cd1741d44",
+    "mpn": "Vishay K104K15X7RF5TL2"
+  },
+  {
+    "ref": "RV6",
+    "lib": "nexus:R_Potentiometer_MP",
+    "value": "10k / Level",
+    "footprint": "Potentiometer_THT:Potentiometer_Alps_RK09L_Single_Vertical",
+    "x": 30.48,
+    "y": 165.1,
+    "nets": {
+      "1": "+3V3",
+      "2": "POT_6",
+      "3": "GND",
+      "MP": "GND"
+    },
+    "uuid": "00a3ca63-25af-57a7-88c7-71539a6d97f3"
+  },
+  {
+    "ref": "C8",
+    "lib": "Device:C",
+    "value": "100n / 50V X7R radial",
+    "footprint": "Capacitor_THT:C_Disc_D3.0mm_W1.6mm_P2.50mm",
+    "x": 50.8,
+    "y": 165.1,
+    "nets": {
+      "1": "POT_6",
+      "2": "GND"
+    },
+    "uuid": "dd51f3dc-a49d-5199-830d-e1663f760d9d",
+    "mpn": "Vishay K104K15X7RF5TL2"
+  },
+  {
+    "ref": "R1",
+    "lib": "Device:R",
+    "value": "33R / serie DOUT",
+    "footprint": "Resistor_THT:R_Axial_DIN0204_L3.6mm_D1.6mm_P2.54mm_Vertical",
+    "x": 228.6,
+    "y": 76.2,
+    "nets": {
+      "1": "DOUT_LED",
+      "2": "DOUT"
+    },
+    "uuid": "61a2c2ea-57e2-54bb-90d2-56556a3ba7a3",
+    "mpn": "33 R 0204 1/4 W, 1 %"
+  },
+  {
+    "ref": "D1",
+    "lib": "LED:WS2812B-2020",
+    "value": "RGB status",
+    "footprint": "nexus:LED_WS2812B-2020_HandSolder",
+    "x": 152.4,
+    "y": 38.1,
+    "nets": {
+      "2": "GND",
+      "3": "DIN",
+      "4": "+5V",
+      "1": "DOUT_LED"
+    },
+    "uuid": "5e03a921-1f63-5c43-b474-ab860135154c",
+    "datasheet": "https://www.lcsc.com/product-detail/C52917434.html",
+    "lcsc": "C52917434"
+  },
+  {
+    "ref": "C1",
+    "lib": "Device:C",
+    "value": "100n / 50V X7R radial",
+    "footprint": "Capacitor_THT:C_Disc_D3.0mm_W1.6mm_P2.50mm",
+    "x": 152.4,
+    "y": 76.2,
+    "nets": {
+      "1": "+5V",
+      "2": "GND"
+    },
+    "uuid": "cc9a0ed0-c814-5ce4-9769-ed3140abc49c",
+    "mpn": "Vishay K104K15X7RF5TL2"
+  },
+  {
+    "ref": "C2",
+    "lib": "Device:C",
+    "value": "100n / 50V X7R radial",
+    "footprint": "Capacitor_THT:C_Disc_D3.0mm_W1.6mm_P2.50mm",
+    "x": 190.5,
+    "y": 76.2,
+    "nets": {
+      "1": "+3V3",
+      "2": "GND"
+    },
+    "uuid": "05f2cf95-2278-5435-8dd8-2fe1643b83dd",
+    "mpn": "Vishay K104K15X7RF5TL2"
+  },
+  {
+    "ref": "J1",
+    "lib": "Connector_Generic:Conn_02x06_Odd_Even",
+    "value": "INPUT_STRIP RGB-3 - WS2812B STATUS",
+    "footprint": "Connector_IDC:IDC-Header_2x06_P2.54mm_Vertical",
+    "x": 152.4,
+    "y": 152.4,
+    "nets": {
+      "1": "POT_1",
+      "2": "POT_2",
+      "3": "POT_3",
+      "4": "POT_4",
+      "5": "POT_5",
+      "6": "POT_6",
+      "7": "GND",
+      "8": "+3V3",
+      "9": "+5V",
+      "10": "DIN",
+      "11": "DOUT",
+      "12": "GND"
+    },
+    "uuid": "95826d71-f48e-538f-a86c-54bf40ecf9e1"
+  },
+  {
+    "ref": "#FLG01",
+    "lib": "power:PWR_FLAG",
+    "value": "PWR_FLAG",
+    "footprint": "",
+    "x": 228.6,
+    "y": 38.1,
+    "nets": {
+      "1": "+5V"
+    },
+    "uuid": "1b4582f8-a42c-5513-b52b-dc2803d97fa4"
+  },
+  {
+    "ref": "#FLG02",
+    "lib": "power:PWR_FLAG",
+    "value": "PWR_FLAG",
+    "footprint": "",
+    "x": 254.0,
+    "y": 38.1,
+    "nets": {
+      "1": "+3V3"
+    },
+    "uuid": "7709da01-be37-5d13-b4e9-85ae3582622c"
+  },
+  {
+    "ref": "#FLG03",
+    "lib": "power:PWR_FLAG",
+    "value": "PWR_FLAG",
+    "footprint": "",
+    "x": 279.4,
+    "y": 38.1,
+    "nets": {
+      "1": "GND"
+    },
+    "uuid": "49337b49-44b0-580d-a451-cd44a9ab27fa"
+  }
+]

@@ -1,0 +1,70 @@
+[package]
+name = "nexus-bridge"
+version = "0.1.0"
+edition = "2021"
+description = "Minimal gRPC-Web <-> gRPC proxy + static file server for the Nexus webapp -> Sushi."
+
+[build-dependencies]
+# Proto codegen: compiles sushi_rpc.proto into Rust server+client stubs.
+# protoc-bin-vendored provides a pre-compiled protoc binary so there is no
+# system dependency on protobuf-compiler.
+tonic-build = "0.12"
+protoc-bin-vendored = "3"
+
+[dependencies]
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "signal", "fs", "io-util", "time"] }
+tokio-stream = { version = "0.1", features = ["sync"] }
+hyper = { version = "1", features = ["full"] }
+hyper-util = { version = "0.1", features = ["client", "client-legacy", "server", "server-auto", "http1", "http2", "tokio"] }
+http = "1"
+http-body-util = "0.1"
+bytes = "1"
+tower = { version = "0.5", features = ["util", "steer"] }
+tower-http = { version = "0.6", features = ["fs", "cors", "trace"] }
+tonic = { version = "0.12", features = ["codegen"] }
+tonic-web = "0.12"
+prost = "0.13"  # required by generated sushi_rpc stubs (::prost::Message derivations)
+axum = { version = "0.7", features = ["ws"] } # ws: GET /ws/meters
+multer = "3"
+libc = "0.2" # mmap of the /dev/shm/nexus-meters segment (unix meter reader)
+futures-util = "0.3"
+serde = { version = "1", features = ["derive"] } # typed midi-map.json (AD-10 schema)
+serde_json = "1"
+# Optional bridge password (story 7.5). Argon2id + PHC string format; pure Rust, no system library,
+# so — unlike `alsa` — it needs no target gating and the Windows/macOS desktop bridge builds with it.
+# Default features give `password-hash` (the PasswordHasher/PasswordVerifier traits) and `rand`
+# (OsRng, used for the salt AND for session tokens, so no separate `rand` dep).
+argon2 = "0.5"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+# USB-MIDI-in ingest (story 6.1): rawmidi capture + card enumeration via libasound, which exists
+# ONLY on Linux. Target-gated (story 7.4) so the Windows/macOS desktop bridge builds at all —
+# alsa-sys needs pkg-config + libasound, absent off Linux, and an unconditional dep broke the
+# Windows build. The Bela (aarch64-linux) and the Linux host-test box are UNAFFECTED (still get it).
+# midi.rs cfg-gates the ALSA ingest to match; the portable core (MappingEngine/resolver/MidiParser)
+# stays cross-platform.
+[target.'cfg(target_os = "linux")'.dependencies]
+alsa = "0.9"
+
+# Host CPU / RAM / temperature for the navbar stats on the DESKTOP bridge (2026-11-30). Linux (the
+# Bela) reads /proc + /sys directly in host_metrics.rs, so the appliance never builds this crate.
+# default-features off: only the "system" (CPU, memory) and "component" (sensors) parts are used.
+[target.'cfg(not(target_os = "linux"))'.dependencies]
+sysinfo = { version = "0.37", default-features = false, features = ["system", "component"] }
+
+# Windows meter reader (story 7.2): named-file-mapping backend in meters.rs.
+# Target-gated so the aarch64-Linux (Bela) cross-build is UNAFFECTED — this
+# dependency is never compiled for the appliance. COMPILE-VERIFIED only until
+# story 7.4 runs the bridge on Windows; confirm the exact API with
+# `cargo build --target x86_64-pc-windows-msvc`.
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.59", features = ["Win32_Foundation", "Win32_System_Memory"] }
+
+# Small, fast binary for the Bela (size + no debug bloat).
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"

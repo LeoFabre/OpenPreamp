@@ -1,0 +1,4 @@
+masterRmsL 0.21124825
+masterRmsR 0.10658649
+loopRms 0.21124828
+hfRatio 0.87696117

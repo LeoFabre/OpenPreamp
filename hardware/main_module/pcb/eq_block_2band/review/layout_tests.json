@@ -1,0 +1,5 @@
+{
+  "result": "PASS",
+  "tests": 20,
+  "suite": "hardware/main_module/faceplate/main_module_faceplate/test_layout.py"
+}

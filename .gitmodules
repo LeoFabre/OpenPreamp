@@ -1,0 +1,7 @@
+[submodule "desktop/iplug2"]
+	path = desktop/iplug2
+	url = https://github.com/iPlug2/iPlug2.git
+	ignore = dirty
+[submodule "third_party/dubplex-siren-core"]
+	path = third_party/dubplex-siren-core
+	url = https://github.com/Dubplex-Audio/dubplex-siren-core.git

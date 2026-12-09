@@ -1,0 +1,56 @@
+OpenPreamp patch 0009 — "webview-page-owns-keys": the WebView shows a whole web app (story 7-11), not a
+plug-in UI made for iPlug2.
+
+Altered files (zlib licence, clause 2 — marked as changed from the iPlug2 d54f690 originals):
+  IPlug/Extras/WebView/IPlugWebView_mac.mm  under OPENPREAMP_WEBVIEW, no injected viewport meta
+                                            (user-scalable=no, an iOS fix) and no global keydown /
+                                            keyup forwarding: that script calls preventDefault() on
+                                            every key outside an <input type="text">, which made
+                                            password, number and search fields untypeable.
+  IPlug/Extras/WebView/IPlugWebView_win.cpp under OPENPREAMP_WEBVIEW, no key forwarding either
+                                            (no preventDefault there, but nothing on our side reads it).
+IPlugSendMsg (the JS -> C++ channel) is kept. Applied at configure time by desktop/CMakeLists.txt;
+never commit inside desktop/iplug2.
+
+diff --git a/IPlug/Extras/WebView/IPlugWebView_mac.mm b/IPlug/Extras/WebView/IPlugWebView_mac.mm
+index 0d5b1541e..eaf518cd0 100644
+--- a/IPlug/Extras/WebView/IPlugWebView_mac.mm
++++ b/IPlug/Extras/WebView/IPlugWebView_mac.mm
+@@ -189,6 +189,7 @@ of this software and associated documentation files (the "Software"), to deal
+                              injectionTime:WKUserScriptInjectionTimeAtDocumentStart
+                              forMainFrameOnly:YES]];
+ 
++#ifndef OPENPREAMP_WEBVIEW // OpenPreamp (patch 0009): the page is a whole web app, it keeps its own viewport and keys
+   // this script prevents view scaling on iOS
+   [controller addUserScript:[[WKUserScript alloc] initWithSource:
+                              @"var meta = document.createElement('meta'); meta.name = 'viewport'; \
+@@ -210,6 +211,8 @@ of this software and associated documentation files (the "Software"), to deal
+                              injectionTime:WKUserScriptInjectionTimeAtDocumentStart
+                              forMainFrameOnly:YES]];
+   
++#endif
++
+   IPLUG_WKWEBVIEW* wkWebView = [[IPLUG_WKWEBVIEW alloc] initWithFrame: CGRectMake(x, y, w, h) configuration:webConfig];
+   
+   const auto isTransparent = !mIWebView->IsOpaque();
+diff --git a/IPlug/Extras/WebView/IPlugWebView_win.cpp b/IPlug/Extras/WebView/IPlugWebView_win.cpp
+index cf859c733..4b66ae06d 100755
+--- a/IPlug/Extras/WebView/IPlugWebView_win.cpp
++++ b/IPlug/Extras/WebView/IPlugWebView_win.cpp
+@@ -166,6 +166,7 @@ void* IWebViewImpl::OpenWebView(void* pParent, float,float,float,float,float)
+                 return S_OK;
+               }).Get());
+ 
++#ifndef OPENPREAMP_WEBVIEW // OpenPreamp (patch 0009): the page is a whole web app, it keeps its own keys
+             // this script receives global key down events and forwards them to the C++ side
+             mCoreWebView->AddScriptToExecuteOnDocumentCreated(
+               L"document.addEventListener('keydown', function(e) { if(document.activeElement.type != \"text\") { IPlugSendMsg({'msg': 'SKPFUI', 'keyCode': e.keyCode, 'utf8': e.key, 'S': e.shiftKey, 'C': e.ctrlKey, 'A': e.altKey, 'isUp': false}); }});",
+@@ -176,6 +177,8 @@ void* IWebViewImpl::OpenWebView(void* pParent, float,float,float,float,float)
+               L"document.addEventListener('keyup', function(e) { if(document.activeElement.type != \"text\") { IPlugSendMsg({'msg': 'SKPFUI', 'keyCode': e.keyCode, 'utf8': e.key, 'S': e.shiftKey, 'C': e.ctrlKey, 'A': e.altKey, 'isUp': true}); }});",
+               Callback<ICoreWebView2AddScriptToExecuteOnDocumentCreatedCompletedHandler>([this](HRESULT error, PCWSTR id) -> HRESULT { return S_OK; }).Get());
+ 
++#endif
++
+             mCoreWebView->add_WebMessageReceived(
+               Callback<ICoreWebView2WebMessageReceivedEventHandler>([this](
+                                                                       ICoreWebView2* sender,

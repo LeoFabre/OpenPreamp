@@ -1,0 +1,3 @@
+"OPENPREAMP_TITLE" = "OpenPreamp";
+"CHOICE_APP_TITLE" = "OpenPreamp application";
+"CHOICE_APP_DESC" = "The OpenPreamp desktop host: the preamp engine, its web control surface and the local bridge, installed in /Applications.";

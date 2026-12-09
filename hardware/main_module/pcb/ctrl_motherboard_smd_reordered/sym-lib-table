@@ -1,0 +1,1 @@
+(sym_lib_table (lib (name "motherboard_smd")(type "KiCad")(uri "${KIPRJMOD}/motherboard_smd.kicad_sym")(options "")(descr "Project-local Pico AGND and flattened SMD FET")) (lib (name "nexus")(type "KiCad")(uri "${KIPRJMOD}/../../../common/kicad/symbols/nexus.kicad_sym")(options "")(descr "Symboles maison nexus (CMC_ACT45B, LM393_1U)")))

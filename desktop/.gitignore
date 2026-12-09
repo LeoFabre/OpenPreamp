@@ -1,0 +1,3 @@
+build*/
+# configure-time copy of resources/mainmenu/OpenPreamp-macOS-MainMenu.xib (see CMakeLists.txt)
+resources/OpenPreamp-macOS-MainMenu.xib

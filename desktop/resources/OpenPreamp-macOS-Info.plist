@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- desktop/resources/OpenPreamp-macOS-Info.plist — the standalone's Info.plist (story 7-10 D7).
+     CFBundleExecutable = the binary APP.cmake produces (OUTPUT_NAME = project name "OpenPreamp").
+     CFBundleIdentifier MUST equal the BUNDLE_ID iPlug2 composes from config.h:
+     BUNDLE_DOMAIN.BUNDLE_MFR.app.BUNDLE_NAME = dev.openpreamp.app.OpenPreamp
+     (IPlugPaths.mm loads resources via bundleWithIdentifier(BUNDLE_ID)).
+     The two usage strings are story 7.8's: the Core Audio process tap is gated by its OWN TCC
+     service (NSAudioCaptureUsageDescription); without it the tap delivers silence. -->
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>English</string>
+	<key>CFBundleExecutable</key>
+	<string>OpenPreamp</string>
+	<key>CFBundleGetInfoString</key>
+	<string>OpenPreamp v0.1.0 Copyright 2026 Leo Fabre</string>
+	<key>CFBundleIconFile</key>
+	<string>OpenPreamp.icns</string>
+	<key>CFBundleIdentifier</key>
+	<string>dev.openpreamp.app.OpenPreamp</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>OpenPreamp</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>0.1.0</string>
+	<key>CFBundleSignature</key>
+	<string>OpPr</string>
+	<key>CFBundleVersion</key>
+	<string>0.1.0</string>
+	<key>CSResourcesFileMapped</key>
+	<true/>
+	<key>LSApplicationCategoryType</key>
+	<string>public.app-category.music</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>11.0</string>
+	<key>LSMultipleInstancesProhibited</key>
+	<true/>
+	<key>NSMainNibFile</key>
+	<string>OpenPreamp-macOS-MainMenu</string>
+	<key>NSPrincipalClass</key>
+	<string>SWELLApplication</string>
+	<key>NSHighResolutionCapable</key>
+	<true/>
+	<key>NSAudioCaptureUsageDescription</key>
+	<string>OpenPreamp captures your computer's audio output so you can hear it through the preamp.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>OpenPreamp plays your audio interface's inputs through the preamp.</string>
+</dict>
+</plist>

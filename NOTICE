@@ -1,0 +1,63 @@
+OpenPreamp — notices
+
+OpenPreamp is Copyright 2026 Leo Fabre and licensed under the PolyForm Shield
+License 1.0.0 (see LICENSE). This file lists the third-party components that
+ship inside the repository or inside the built artifacts, with the terms they
+keep. Each component's own licence governs that component; the Shield licence
+governs everything else, including the way they are combined here.
+
+Engine (native-preamp/)
+
+  dubplex-siren-core — third_party/dubplex-siren-core/
+    The siren. Same licensor, PolyForm Shield 1.0.0 with its own additional
+    permission (LICENSE-ADDITIONAL.md in that directory).
+
+  Freeverb — native-preamp/dsp/freeverb/
+    Written by Jezar at Dreampoint, June 2000. Public domain.
+
+  StrangeReturns (the Dubwize echo is derived from it) — native-preamp/dsp/dubwize/
+    Copyright JackWithOneEye, https://github.com/JackWithOneEye/StrangeReturns
+    Licensed under the Apache License, Version 2.0. Modified by Leo Fabre /
+    Dubplex (the DubwizeEcho plug-in), then ported header-only into this engine.
+    The modifications are under the Shield licence; the Apache notices in those
+    files are kept, as the Apache licence requires.
+
+  dr_wav, dr_flac, dr_mp3 — native-preamp/dsp/sampletower/dr_*.h
+    By David Reid. Public domain / MIT No Attribution, at your choice.
+
+  nlohmann/json — native-preamp/dsp/sampletower/json.hpp
+    Copyright Niels Lohmann. MIT License.
+
+Desktop host (desktop/)
+
+  See desktop/NOTICE: iPlug2, WDL (SWELL, WDL_Resampler) (zlib), RtAudio
+  and RtMidi (MIT-style, Gary P. Scavone), Univox Dubplex (CC0); on
+  Windows the WebView2 SDK (BSD 3-clause, Microsoft), WIL (MIT) and the
+  WebView2 Runtime bootstrapper (Microsoft); and the Steinberg ASIO SDK
+  terms once a build enables it.
+
+Hardware (hardware/)
+
+  Manrope — hardware/common/fonts/
+    Copyright 2018 The Manrope Project Authors. SIL Open Font License 1.1
+    (hardware/common/fonts/OFL-Manrope.txt).
+
+  KiCad symbol and footprint libraries referenced by the projects are KiCad's
+  own (CC-BY-SA 4.0 with the KiCad exception) and are not copied here.
+
+Web UI (webapp/frontend, a separate repository)
+
+  Its npm dependencies keep their own licences (see its package.json and the
+  licence files under node_modules at build time). The built bundle shipped in
+  the installers is the Shield-licensed OpenPreamp UI plus those components.
+
+Device (not in this repository)
+
+  The appliance runs on the Bela platform's Debian image and Bela libraries,
+  which are not part of this repository and keep their own terms.
+
+Wire protocol
+
+  The bridge speaks a sushi_rpc-compatible gRPC-Web protocol. The protocol
+  definition (sushi_rpc.proto) originates from Elk Audio's Sushi and keeps its
+  terms; the implementation in this repository is OpenPreamp's own.

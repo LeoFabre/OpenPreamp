@@ -1,0 +1,138 @@
+#!/usr/bin/env bash
+# Launches the OpenPreamp desktop app built by desktop/scripts/build-app (macOS).
+#
+#   ./desktop/scripts/run-app                launch (if already running: brings its window forward)
+#   ./desktop/scripts/run-app --restart      quit the running instance first, then launch
+#   ./desktop/scripts/run-app --open-ui      also open the web UI in the browser once the bridge answers
+#   ./desktop/scripts/run-app --log          then follow the host log (Ctrl-C stops following, not the app)
+#   ./desktop/scripts/run-app --foreground   run the executable in this terminal (stdout/stderr here,
+#                                            Ctrl-C quits the app); implies --restart
+#   ./desktop/scripts/run-app --stop         quit the running instance and exit
+#   ./desktop/scripts/run-app --debug        the Debug build (desktop/build-debug) instead of Release
+#   ./desktop/scripts/run-app --app PATH     any other OpenPreamp.app (e.g. the one in /Applications)
+#
+# The app is single-instance per user, and its bridge child is cleaned up on a clean quit (and by
+# the next launch's pidfile check otherwise). Data root: ~/Library/Application Support/OpenPreamp/.
+# Written for macOS's bash 3.2.
+
+set -uo pipefail
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"      # desktop/
+
+die()  { echo "ERROR: $*" >&2; exit 1; }
+
+BUNDLE_ID="dev.openpreamp.app.OpenPreamp"     # config.h: BUNDLE_DOMAIN.BUNDLE_MFR.app.BUNDLE_NAME
+DATA="$HOME/Library/Application Support/OpenPreamp"
+LOG="$DATA/logs/openpreamp.log"
+PIDFILE="$DATA/bridge.pid"
+
+APP="$ROOT/build/out/OpenPreamp.app"; RESTART=0; OPEN_UI=0; FOLLOW=0; FOREGROUND=0; STOP=0
+while [ $# -gt 0 ]; do
+    case "$1" in
+        --debug)      APP="$ROOT/build-debug/out/OpenPreamp.app" ;;
+        --app)        [ $# -ge 2 ] || die "--app needs a path"; APP="$2"; shift ;;
+        --restart)    RESTART=1 ;;
+        --open-ui)    OPEN_UI=1 ;;
+        --log)        FOLLOW=1 ;;
+        --foreground) FOREGROUND=1; RESTART=1 ;;
+        --stop)       STOP=1 ;;
+        -h|--help)    sed -n '2,15p' "$0"; exit 0 ;;
+        *)            die "unknown option: $1 (see --help)" ;;
+    esac
+    shift
+done
+
+[ "$(uname -s)" = Darwin ] || die "macOS only"
+
+# Every running OpenPreamp, whichever bundle it was launched from.
+app_pids() { pgrep -f '/OpenPreamp\.app/Contents/MacOS/OpenPreamp$' ; }
+
+quit_app() {
+    app_pids > /dev/null || { echo "OpenPreamp is not running."; return 0; }
+    echo "Quitting OpenPreamp..."
+    # A clean quit first: it stops the audio stream, the bridge child, and removes the pidfile.
+    osascript -e "tell application id \"$BUNDLE_ID\" to quit" > /dev/null 2>&1
+    local i
+    for i in 1 2 3 4 5 6 7 8 9 10; do
+        app_pids > /dev/null || { echo "   stopped."; return 0; }
+        sleep 0.5
+    done
+    echo "   no clean quit after 5 s: SIGTERM" >&2
+    pkill -TERM -f '/OpenPreamp\.app/Contents/MacOS/OpenPreamp$'
+    sleep 1
+    app_pids > /dev/null && { pkill -KILL -f '/OpenPreamp\.app/Contents/MacOS/OpenPreamp$'; sleep 0.5; }
+    # A killed host leaves its bridge: the next launch cleans it via the pidfile, but say so.
+    [ -f "$PIDFILE" ] && echo "   (bridge pidfile left behind: the next launch kills that bridge)"
+    return 0
+}
+
+if [ "$STOP" = 1 ]; then quit_app; exit 0; fi
+
+[ -d "$APP" ] || die "no app at $APP — build it first: ./desktop/scripts/build-app$( [ "$APP" = "$ROOT/build-debug/out/OpenPreamp.app" ] && echo ' --debug')"
+APP="$(cd "$APP" && pwd)"
+EXE="$APP/Contents/MacOS/OpenPreamp"
+[ -x "$EXE" ] || die "$EXE missing or not executable (rebuild with --clean)"
+[ -x "$APP/Contents/Resources/nexus-bridge" ] \
+    || echo "WARNING: no bundled bridge: the app will look for webapp/backend/target/release, else run without UI" >&2
+
+[ "$RESTART" = 1 ] && quit_app
+
+# The UI port: the one the app's OWN bridge child listens on (pid from the pidfile), not just any
+# process answering on 8088 — the supervisor moves to the next free port when 8088 is taken.
+bridge_url() {
+    local pid port
+    [ -f "$PIDFILE" ] || return 1
+    pid=$(head -1 "$PIDFILE" | tr -d '\r ')
+    [ -n "$pid" ] && kill -0 "$pid" 2> /dev/null || return 1
+    port=$(lsof -nP -a -p "$pid" -iTCP -sTCP:LISTEN 2> /dev/null \
+        | awk 'NR > 1 { n = split($9, a, ":"); print a[n] }' | sort -n | head -1)
+    [ -n "$port" ] || return 1
+    curl -fsS -m 1 "http://127.0.0.1:$port/api/health" > /dev/null 2>&1 || return 1
+    echo "http://127.0.0.1:$port"
+}
+
+wait_ui() {
+    local i url
+    for i in $(seq 1 60); do        # 30 s: the first launch also creates the data root
+        url=$(bridge_url) && { echo "$url"; return 0; }
+        sleep 0.5
+    done
+    return 1
+}
+
+# Brings the launcher window to the front. Launched from a script (or from another app in front),
+# the app starts behind the current window: macOS's cooperative activation does not hand it focus.
+# Also runs AFTER the browser opens, so the launcher ends up on top rather than under the web UI.
+bring_to_front() {
+    local i
+    for i in $(seq 1 20); do app_pids > /dev/null && break; sleep 0.25; done
+    osascript -e "tell application id \"$BUNDLE_ID\" to activate" > /dev/null 2>&1 \
+        || echo "WARNING: could not bring the launcher to the front (look for it behind your windows)" >&2
+}
+
+after_launch() {
+    if [ "$OPEN_UI" = 1 ]; then
+        echo "Waiting for the bridge..."
+        if URL=$(wait_ui); then echo "Web UI: $URL"; open "$URL"; sleep 1
+        else echo "WARNING: the bridge did not answer within 30 s (see $LOG)" >&2; fi
+    fi
+    bring_to_front
+}
+
+if [ "$FOREGROUND" = 1 ]; then
+    echo "Running $EXE (Ctrl-C quits)"
+    "$EXE" &
+    APP_PID=$!
+    trap 'kill -TERM $APP_PID 2> /dev/null; wait $APP_PID 2> /dev/null; exit 130' INT TERM
+    after_launch
+    wait $APP_PID
+    exit $?
+fi
+
+echo "Launching $APP"
+open "$APP" || die "open failed"
+after_launch
+echo "Host log: $LOG"
+if [ "$FOLLOW" = 1 ]; then
+    for i in 1 2 3 4 5 6 7 8 9 10; do [ -f "$LOG" ] && break; sleep 0.5; done
+    exec tail -n 50 -F "$LOG"
+fi

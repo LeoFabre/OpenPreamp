@@ -1,0 +1,131 @@
+OpenPreamp patch 0007 — "app-no-io": run iPlug2's APP target with the plug-in owning audio.
+
+Altered files (zlib licence, clause 2 — marked as changed from the iPlug2 d54f690 originals):
+  IPlug/APP/IPlugAPP_main.cpp   force IPlugAPPHost::SetNoIO(true) at both entry points when
+                                OPENPREAMP_EXTERNAL_AUDIO is defined
+  IPlug/APP/IPlugAPP_host.cpp   in no-I/O mode, Init() skips InitState() (no settings.ini) and
+                                the audio/MIDI probing, which would dereference null RtMidi objects
+  Scripts/cmake/APP.cmake       IPLUG2_APP_DISABLE_ASIO leaves the Steinberg ASIO SDK out of
+                                the Windows build (story 7-10 D8) and then defines
+                                IPLUG2_APP_NO_ASIO for the APP sources
+  IPlug/APP/IPlugAPP_dialog.cpp under IPLUG2_APP_NO_ASIO, no "ASIO" driver entry and no
+                                ASIOControlPanel() call (the SDK symbol is absent)
+Applied at configure time by desktop/CMakeLists.txt; never commit inside desktop/iplug2.
+
+diff --git a/IPlug/APP/IPlugAPP_dialog.cpp b/IPlug/APP/IPlugAPP_dialog.cpp
+index 9919d55..7b9b508 100644
+--- a/IPlug/APP/IPlugAPP_dialog.cpp
++++ b/IPlug/APP/IPlugAPP_dialog.cpp
+@@ -272,7 +272,9 @@ bool IPlugAPPHost::PopulateMidiDialogs(HWND hwndDlg)
+ void IPlugAPPHost::PopulatePreferencesDialog(HWND hwndDlg)
+ {
+   SendDlgItemMessage(hwndDlg,IDC_COMBO_AUDIO_DRIVER,CB_ADDSTRING,0,(LPARAM)"DirectSound");
++#ifndef IPLUG2_APP_NO_ASIO
+   SendDlgItemMessage(hwndDlg,IDC_COMBO_AUDIO_DRIVER,CB_ADDSTRING,0,(LPARAM)"ASIO");
++#endif
+   SendDlgItemMessage(hwndDlg,IDC_COMBO_AUDIO_DRIVER,CB_SETCURSEL, mState.mAudioDriverType, 0);
+ 
+   PopulateAudioDialogs(hwndDlg);
+@@ -467,9 +469,11 @@ WDL_DLGRET IPlugAPPHost::PreferencesDlgProc(HWND hwndDlg, UINT uMsg, WPARAM wPar
+         case IDC_BUTTON_OS_DEV_SETTINGS:
+           if (HIWORD(wParam) == BN_CLICKED)
+           {
+-            #ifdef OS_WIN
++            #if defined OS_WIN && !defined IPLUG2_APP_NO_ASIO
+             if ( (_this->mState.mAudioDriverType == kDeviceASIO) && (_this->mDAC->isStreamRunning() == true)) // TODO: still not right
+               ASIOControlPanel();
++            #elif defined OS_WIN
++            // OpenPreamp (patch 0007): built without the Steinberg ASIO SDK, there is no control panel.
+             #elif defined OS_MAC
+             if (SWELL_GetOSXVersion() >= 0x1200)
+             {
+diff --git a/IPlug/APP/IPlugAPP_host.cpp b/IPlug/APP/IPlugAPP_host.cpp
+index 9a356d6..9df0d03 100644
+--- a/IPlug/APP/IPlugAPP_host.cpp
++++ b/IPlug/APP/IPlugAPP_host.cpp
+@@ -56,6 +56,19 @@ IPlugAPPHost* IPlugAPPHost::Create()
+ bool IPlugAPPHost::Init()
+ {
+   mIPlug->SetHost("standalone", mIPlug->GetPluginVersion(false));
++
++#ifdef OPENPREAMP_EXTERNAL_AUDIO
++  // OpenPreamp (patch 0007): in no-I/O mode skip InitState() entirely. Stock InitState() creates
++  // <app data>/BUNDLE_NAME/settings.ini on every launch (mode 0777 on macOS) for audio/MIDI
++  // settings this app never uses, and the MIDI selection below would dereference RtMidi objects
++  // that InitMidi() never created.
++  if (mNoIO)
++  {
++    mIPlug->OnParamReset(kReset);
++    mIPlug->OnActivate(true);
++    return true;
++  }
++#endif
+     
+   if (!InitState())
+     return false;
+diff --git a/IPlug/APP/IPlugAPP_main.cpp b/IPlug/APP/IPlugAPP_main.cpp
+index ca03517..4e7fc1e 100644
+--- a/IPlug/APP/IPlugAPP_main.cpp
++++ b/IPlug/APP/IPlugAPP_main.cpp
+@@ -153,6 +153,12 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpszCmdPa
+ 
+     IPlugAPPHost* pAppHost = IPlugAPPHost::Create();
+ 
++#ifdef OPENPREAMP_EXTERNAL_AUDIO
++    // OpenPreamp (patch 0007): the plug-in owns its own RtAudio stream and has no MIDI;
++    // the APP host must not open audio, probe MIDI, or write a settings.ini.
++    pAppHost->SetNoIO(true);
++#endif
++
+     // Parse command line arguments
+     if (lpszCmdParam && lpszCmdParam[0])
+     {
+@@ -382,6 +388,11 @@ INT_PTR SWELLAppMain(int msg, INT_PTR parm1, INT_PTR parm2)
+     {
+       pAppHost = IPlugAPPHost::Create();
+ 
++#ifdef OPENPREAMP_EXTERNAL_AUDIO
++      // OpenPreamp (patch 0007): see WinMain above.
++      pAppHost->SetNoIO(true);
++#endif
++
+       // Set CLI options
+       if (gScreenshotPath.GetLength() > 0)
+       {
+diff --git a/Scripts/cmake/APP.cmake b/Scripts/cmake/APP.cmake
+index 8850d07..7739353 100644
+--- a/Scripts/cmake/APP.cmake
++++ b/Scripts/cmake/APP.cmake
+@@ -45,16 +45,25 @@ if(NOT TARGET iPlug2::APP)
+   )
+   
+   if(WIN32)
+-    target_sources(iPlug2::APP INTERFACE
+-      ${RTAUDIO_DIR}/include/asio.cpp
+-      ${RTAUDIO_DIR}/include/asiodrivers.cpp
+-      ${RTAUDIO_DIR}/include/asiolist.cpp
+-      ${RTAUDIO_DIR}/include/iasiothiscallresolver.cpp
+-    )
++    # OpenPreamp (patch 0007): the Steinberg ASIO SDK is compiled in only when the consumer did
++    # not set IPLUG2_APP_DISABLE_ASIO. Shipping a binary built on the SDK needs Steinberg's
++    # countersigned licence agreement, so the build has to be able to leave it out.
++    if(NOT IPLUG2_APP_DISABLE_ASIO)
++      target_sources(iPlug2::APP INTERFACE
++        ${RTAUDIO_DIR}/include/asio.cpp
++        ${RTAUDIO_DIR}/include/asiodrivers.cpp
++        ${RTAUDIO_DIR}/include/asiolist.cpp
++        ${RTAUDIO_DIR}/include/iasiothiscallresolver.cpp
++      )
++      target_compile_definitions(iPlug2::APP INTERFACE __WINDOWS_ASIO__)
++    else()
++      # IPlugAPP_dialog.cpp references ASIOControlPanel() unconditionally on Windows: tell it the
++      # SDK is absent (unresolved external otherwise — desktop-windows run 40623935091).
++      target_compile_definitions(iPlug2::APP INTERFACE IPLUG2_APP_NO_ASIO)
++    endif()
+     target_compile_definitions(iPlug2::APP INTERFACE 
+       __WINDOWS_DS__ 
+       __WINDOWS_MM__ 
+-      __WINDOWS_ASIO__
+     )
+     target_link_libraries(iPlug2::APP INTERFACE 
+       dsound.lib 

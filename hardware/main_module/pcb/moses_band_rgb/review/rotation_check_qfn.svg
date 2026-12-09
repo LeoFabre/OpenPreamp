@@ -1,0 +1,213 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1055" viewBox="0 0 900 1055" font-family="DejaVu Sans, Helvetica, Arial, sans-serif"><rect width="900" height="1055" fill="#ffffff"/>
+<text x="26" y="32" font-size="18" font-weight="bold" fill="#111">Moses RGB-2 — ou doit tomber la broche 1 de U1 / U2 / U3</text>
+<text x="26" y="52" font-size="11.5" fill="#666">Reference pour controler la previsualisation CPL de JLCPCB. Les trois QFN-44 sont au VERSO, rotation CPL 90 deg.</text>
+<text x="30" y="98" font-size="13.5" font-weight="bold" fill="#111">1 — carte vue de DESSUS</text>
+<text x="30" y="114" font-size="10.5" fill="#777">repere du .kicad_pcb : x vers l'est, y vers le sud</text>
+<rect x="30.0" y="126.0" width="226.2" height="411.6" fill="#fcfcf9" stroke="#aaa"/>
+<rect x="237.2" y="220.9" width="3.2" height="1.6" fill="#d3d9e2"/>
+<rect x="237.2" y="273.1" width="3.2" height="1.6" fill="#d3d9e2"/>
+<rect x="198.0" y="168.7" width="3.2" height="1.6" fill="#d3d9e2"/>
+<rect x="198.0" y="186.1" width="3.2" height="1.6" fill="#d3d9e2"/>
+<rect x="198.0" y="429.7" width="3.2" height="1.6" fill="#d3d9e2"/>
+<rect x="198.0" y="307.9" width="3.2" height="1.6" fill="#d3d9e2"/>
+<rect x="198.0" y="360.1" width="3.2" height="1.6" fill="#d3d9e2"/>
+<rect x="198.0" y="290.5" width="3.2" height="1.6" fill="#d3d9e2"/>
+<rect x="237.2" y="429.7" width="3.2" height="1.6" fill="#d3d9e2"/>
+<rect x="198.0" y="255.7" width="3.2" height="1.6" fill="#d3d9e2"/>
+<rect x="198.0" y="325.3" width="3.2" height="1.6" fill="#d3d9e2"/>
+<rect x="237.2" y="360.1" width="3.2" height="1.6" fill="#d3d9e2"/>
+<rect x="198.0" y="377.5" width="3.2" height="1.6" fill="#d3d9e2"/>
+<rect x="237.2" y="151.3" width="3.2" height="1.6" fill="#d3d9e2"/>
+<rect x="198.0" y="273.1" width="3.2" height="1.6" fill="#d3d9e2"/>
+<rect x="237.2" y="325.3" width="3.2" height="1.6" fill="#d3d9e2"/>
+<rect x="237.2" y="186.1" width="3.2" height="1.6" fill="#d3d9e2"/>
+<rect x="198.0" y="412.3" width="3.2" height="1.6" fill="#d3d9e2"/>
+<rect x="237.2" y="377.5" width="3.2" height="1.6" fill="#d3d9e2"/>
+<rect x="237.2" y="412.3" width="3.2" height="1.6" fill="#d3d9e2"/>
+<rect x="237.2" y="168.7" width="3.2" height="1.6" fill="#d3d9e2"/>
+<rect x="237.2" y="238.3" width="3.2" height="1.6" fill="#d3d9e2"/>
+<rect x="237.2" y="203.5" width="3.2" height="1.6" fill="#d3d9e2"/>
+<rect x="237.2" y="342.7" width="3.2" height="1.6" fill="#d3d9e2"/>
+<rect x="237.2" y="394.9" width="3.2" height="1.6" fill="#d3d9e2"/>
+<rect x="198.0" y="342.7" width="3.2" height="1.6" fill="#d3d9e2"/>
+<rect x="237.2" y="290.5" width="3.2" height="1.6" fill="#d3d9e2"/>
+<rect x="198.0" y="203.5" width="3.2" height="1.6" fill="#d3d9e2"/>
+<rect x="237.2" y="255.7" width="3.2" height="1.6" fill="#d3d9e2"/>
+<rect x="198.0" y="151.3" width="3.2" height="1.6" fill="#d3d9e2"/>
+<rect x="198.0" y="220.9" width="3.2" height="1.6" fill="#d3d9e2"/>
+<rect x="237.2" y="307.9" width="3.2" height="1.6" fill="#d3d9e2"/>
+<rect x="198.0" y="394.9" width="3.2" height="1.6" fill="#d3d9e2"/>
+<rect x="237.2" y="133.9" width="3.2" height="1.6" fill="#d3d9e2"/>
+<rect x="198.0" y="133.9" width="3.2" height="1.6" fill="#d3d9e2"/>
+<rect x="198.0" y="238.3" width="3.2" height="1.6" fill="#d3d9e2"/>
+<rect x="207.9" y="375.7" width="22.6" height="22.6" fill="#e7ebf1" stroke="#667"/>
+<circle cx="208.8" cy="395.7" r="3.8" fill="#d00"/>
+<text x="219.2" y="391.0" font-size="10.5" font-weight="bold" fill="#334" text-anchor="middle">U1</text>
+<rect x="207.9" y="271.3" width="22.6" height="22.6" fill="#e7ebf1" stroke="#667"/>
+<circle cx="208.8" cy="291.3" r="3.8" fill="#d00"/>
+<text x="219.2" y="286.6" font-size="10.5" font-weight="bold" fill="#334" text-anchor="middle">U2</text>
+<rect x="207.9" y="166.9" width="22.6" height="22.6" fill="#e7ebf1" stroke="#667"/>
+<circle cx="208.8" cy="186.9" r="3.8" fill="#d00"/>
+<text x="219.2" y="182.2" font-size="10.5" font-weight="bold" fill="#334" text-anchor="middle">U3</text>
+<text x="326.2" y="98" font-size="13.5" font-weight="bold" fill="#111">2 — carte vue du VERSO (miroir)</text>
+<text x="326.2" y="114" font-size="10.5" fill="#777">ce que l'oeil voit face a la carte retournee</text>
+<rect x="326.2" y="126.0" width="226.2" height="411.6" fill="#fcfcf9" stroke="#aaa"/>
+<rect x="342.0" y="220.9" width="3.2" height="1.6" fill="#d3d9e2"/>
+<rect x="342.0" y="273.1" width="3.2" height="1.6" fill="#d3d9e2"/>
+<rect x="381.1" y="168.7" width="3.2" height="1.6" fill="#d3d9e2"/>
+<rect x="381.1" y="186.1" width="3.2" height="1.6" fill="#d3d9e2"/>
+<rect x="381.1" y="429.7" width="3.2" height="1.6" fill="#d3d9e2"/>
+<rect x="381.1" y="307.9" width="3.2" height="1.6" fill="#d3d9e2"/>
+<rect x="381.1" y="360.1" width="3.2" height="1.6" fill="#d3d9e2"/>
+<rect x="381.1" y="290.5" width="3.2" height="1.6" fill="#d3d9e2"/>
+<rect x="342.0" y="429.7" width="3.2" height="1.6" fill="#d3d9e2"/>
+<rect x="381.1" y="255.7" width="3.2" height="1.6" fill="#d3d9e2"/>
+<rect x="381.1" y="325.3" width="3.2" height="1.6" fill="#d3d9e2"/>
+<rect x="342.0" y="360.1" width="3.2" height="1.6" fill="#d3d9e2"/>
+<rect x="381.1" y="377.5" width="3.2" height="1.6" fill="#d3d9e2"/>
+<rect x="342.0" y="151.3" width="3.2" height="1.6" fill="#d3d9e2"/>
+<rect x="381.1" y="273.1" width="3.2" height="1.6" fill="#d3d9e2"/>
+<rect x="342.0" y="325.3" width="3.2" height="1.6" fill="#d3d9e2"/>
+<rect x="342.0" y="186.1" width="3.2" height="1.6" fill="#d3d9e2"/>
+<rect x="381.1" y="412.3" width="3.2" height="1.6" fill="#d3d9e2"/>
+<rect x="342.0" y="377.5" width="3.2" height="1.6" fill="#d3d9e2"/>
+<rect x="342.0" y="412.3" width="3.2" height="1.6" fill="#d3d9e2"/>
+<rect x="342.0" y="168.7" width="3.2" height="1.6" fill="#d3d9e2"/>
+<rect x="342.0" y="238.3" width="3.2" height="1.6" fill="#d3d9e2"/>
+<rect x="342.0" y="203.5" width="3.2" height="1.6" fill="#d3d9e2"/>
+<rect x="342.0" y="342.7" width="3.2" height="1.6" fill="#d3d9e2"/>
+<rect x="342.0" y="394.9" width="3.2" height="1.6" fill="#d3d9e2"/>
+<rect x="381.1" y="342.7" width="3.2" height="1.6" fill="#d3d9e2"/>
+<rect x="342.0" y="290.5" width="3.2" height="1.6" fill="#d3d9e2"/>
+<rect x="381.1" y="203.5" width="3.2" height="1.6" fill="#d3d9e2"/>
+<rect x="342.0" y="255.7" width="3.2" height="1.6" fill="#d3d9e2"/>
+<rect x="381.1" y="151.3" width="3.2" height="1.6" fill="#d3d9e2"/>
+<rect x="381.1" y="220.9" width="3.2" height="1.6" fill="#d3d9e2"/>
+<rect x="342.0" y="307.9" width="3.2" height="1.6" fill="#d3d9e2"/>
+<rect x="381.1" y="394.9" width="3.2" height="1.6" fill="#d3d9e2"/>
+<rect x="342.0" y="133.9" width="3.2" height="1.6" fill="#d3d9e2"/>
+<rect x="381.1" y="133.9" width="3.2" height="1.6" fill="#d3d9e2"/>
+<rect x="381.1" y="238.3" width="3.2" height="1.6" fill="#d3d9e2"/>
+<rect x="351.9" y="375.7" width="22.6" height="22.6" fill="#e7ebf1" stroke="#667"/>
+<circle cx="373.6" cy="395.7" r="3.8" fill="#d00"/>
+<text x="363.2" y="391.0" font-size="10.5" font-weight="bold" fill="#334" text-anchor="middle">U1</text>
+<rect x="351.9" y="271.3" width="22.6" height="22.6" fill="#e7ebf1" stroke="#667"/>
+<circle cx="373.6" cy="291.3" r="3.8" fill="#d00"/>
+<text x="363.2" y="286.6" font-size="10.5" font-weight="bold" fill="#334" text-anchor="middle">U2</text>
+<rect x="351.9" y="166.9" width="22.6" height="22.6" fill="#e7ebf1" stroke="#667"/>
+<circle cx="373.6" cy="186.9" r="3.8" fill="#d00"/>
+<text x="363.2" y="182.2" font-size="10.5" font-weight="bold" fill="#334" text-anchor="middle">U3</text>
+<text x="82" y="602" font-size="13.5" font-weight="bold" fill="#111">3 — U1 en gros plan, DESSUS</text>
+<text x="82" y="618" font-size="10.5" fill="#777">broche 1 en bas-GAUCHE du boitier</text>
+<rect x="105.5" y="653.5" width="253.0" height="253.0" fill="#f3f5f8" stroke="#667" rx="7"/>
+<circle cx="122.2" cy="872.0" r="6.5" fill="#d00"/>
+<circle cx="115.3" cy="853.6" r="2.4" fill="#9aa3b2"/>
+<circle cx="115.3" cy="835.2" r="2.4" fill="#9aa3b2"/>
+<circle cx="115.3" cy="816.8" r="2.4" fill="#9aa3b2"/>
+<circle cx="115.3" cy="798.4" r="2.4" fill="#9aa3b2"/>
+<circle cx="115.3" cy="780.0" r="2.4" fill="#9aa3b2"/>
+<circle cx="115.3" cy="761.6" r="2.4" fill="#9aa3b2"/>
+<circle cx="115.3" cy="743.2" r="2.4" fill="#9aa3b2"/>
+<circle cx="115.3" cy="724.8" r="2.4" fill="#9aa3b2"/>
+<circle cx="115.3" cy="706.4" r="2.4" fill="#9aa3b2"/>
+<circle cx="122.2" cy="688.0" r="2.4" fill="#9aa3b2"/>
+<circle cx="140.0" cy="670.2" r="2.4" fill="#9aa3b2"/>
+<circle cx="158.4" cy="663.3" r="2.4" fill="#9aa3b2"/>
+<circle cx="176.8" cy="663.3" r="2.4" fill="#9aa3b2"/>
+<circle cx="195.2" cy="663.3" r="2.4" fill="#9aa3b2"/>
+<circle cx="213.6" cy="663.3" r="2.4" fill="#9aa3b2"/>
+<circle cx="232.0" cy="663.3" r="3.6" fill="#e29b2c"/>
+<circle cx="250.4" cy="663.3" r="2.4" fill="#9aa3b2"/>
+<circle cx="268.8" cy="663.3" r="2.4" fill="#9aa3b2"/>
+<circle cx="287.2" cy="663.3" r="2.4" fill="#9aa3b2"/>
+<circle cx="305.6" cy="663.3" r="2.4" fill="#9aa3b2"/>
+<circle cx="324.0" cy="670.2" r="2.4" fill="#9aa3b2"/>
+<circle cx="341.8" cy="688.0" r="2.4" fill="#9aa3b2"/>
+<circle cx="348.7" cy="706.4" r="2.4" fill="#9aa3b2"/>
+<circle cx="348.7" cy="724.8" r="2.4" fill="#9aa3b2"/>
+<circle cx="348.7" cy="743.2" r="2.4" fill="#9aa3b2"/>
+<circle cx="348.7" cy="761.6" r="2.4" fill="#9aa3b2"/>
+<circle cx="348.7" cy="780.0" r="2.4" fill="#9aa3b2"/>
+<circle cx="348.7" cy="798.4" r="2.4" fill="#9aa3b2"/>
+<circle cx="348.7" cy="816.8" r="2.4" fill="#9aa3b2"/>
+<circle cx="348.7" cy="835.2" r="2.4" fill="#9aa3b2"/>
+<circle cx="348.7" cy="853.6" r="2.4" fill="#9aa3b2"/>
+<circle cx="341.8" cy="872.0" r="2.4" fill="#9aa3b2"/>
+<circle cx="324.0" cy="889.8" r="2.4" fill="#9aa3b2"/>
+<circle cx="305.6" cy="896.7" r="2.4" fill="#9aa3b2"/>
+<circle cx="287.2" cy="896.7" r="2.4" fill="#9aa3b2"/>
+<circle cx="268.8" cy="896.7" r="3.6" fill="#e29b2c"/>
+<circle cx="250.4" cy="896.7" r="3.6" fill="#e29b2c"/>
+<circle cx="232.0" cy="896.7" r="3.6" fill="#e29b2c"/>
+<circle cx="213.6" cy="896.7" r="3.6" fill="#e29b2c"/>
+<circle cx="195.2" cy="896.7" r="3.6" fill="#e29b2c"/>
+<circle cx="176.8" cy="896.7" r="3.6" fill="#e29b2c"/>
+<circle cx="158.4" cy="896.7" r="2.4" fill="#9aa3b2"/>
+<circle cx="140.0" cy="889.8" r="2.4" fill="#9aa3b2"/>
+<text x="176.8" y="918.7" font-size="9" fill="#9a6a12" text-anchor="middle">SCL</text>
+<text x="195.2" y="918.7" font-size="9" fill="#9a6a12" text-anchor="middle">SDA</text>
+<text x="213.6" y="918.7" font-size="9" fill="#9a6a12" text-anchor="middle">REXT</text>
+<text x="232.0" y="918.7" font-size="9" fill="#9a6a12" text-anchor="middle">GND</text>
+<text x="341.8" y="677.0" font-size="9" fill="#667" text-anchor="middle">br. 23</text>
+<line x1="122.2" y1="872.0" x2="60.2" y2="912.0" stroke="#d00" stroke-width="1.7"/>
+<text x="60.2" y="927.0" font-size="13" font-weight="bold" fill="#d00" text-anchor="middle">broche 1</text>
+<text x="232" y="785" font-size="16" font-weight="bold" fill="#445" text-anchor="middle">U1</text>
+<text x="500" y="602" font-size="13.5" font-weight="bold" fill="#111">4 — le meme U1, vu du VERSO</text>
+<text x="500" y="618" font-size="10.5" fill="#777">broche 1 en bas-DROITE du boitier</text>
+<rect x="523.5" y="653.5" width="253.0" height="253.0" fill="#f3f5f8" stroke="#667" rx="7"/>
+<circle cx="759.8" cy="872.0" r="6.5" fill="#d00"/>
+<circle cx="766.7" cy="853.6" r="2.4" fill="#9aa3b2"/>
+<circle cx="766.7" cy="835.2" r="2.4" fill="#9aa3b2"/>
+<circle cx="766.7" cy="816.8" r="2.4" fill="#9aa3b2"/>
+<circle cx="766.7" cy="798.4" r="2.4" fill="#9aa3b2"/>
+<circle cx="766.7" cy="780.0" r="2.4" fill="#9aa3b2"/>
+<circle cx="766.7" cy="761.6" r="2.4" fill="#9aa3b2"/>
+<circle cx="766.7" cy="743.2" r="2.4" fill="#9aa3b2"/>
+<circle cx="766.7" cy="724.8" r="2.4" fill="#9aa3b2"/>
+<circle cx="766.7" cy="706.4" r="2.4" fill="#9aa3b2"/>
+<circle cx="759.8" cy="688.0" r="2.4" fill="#9aa3b2"/>
+<circle cx="742.0" cy="670.2" r="2.4" fill="#9aa3b2"/>
+<circle cx="723.6" cy="663.3" r="2.4" fill="#9aa3b2"/>
+<circle cx="705.2" cy="663.3" r="2.4" fill="#9aa3b2"/>
+<circle cx="686.8" cy="663.3" r="2.4" fill="#9aa3b2"/>
+<circle cx="668.4" cy="663.3" r="2.4" fill="#9aa3b2"/>
+<circle cx="650.0" cy="663.3" r="3.6" fill="#e29b2c"/>
+<circle cx="631.6" cy="663.3" r="2.4" fill="#9aa3b2"/>
+<circle cx="613.2" cy="663.3" r="2.4" fill="#9aa3b2"/>
+<circle cx="594.8" cy="663.3" r="2.4" fill="#9aa3b2"/>
+<circle cx="576.4" cy="663.3" r="2.4" fill="#9aa3b2"/>
+<circle cx="558.0" cy="670.2" r="2.4" fill="#9aa3b2"/>
+<circle cx="540.2" cy="688.0" r="2.4" fill="#9aa3b2"/>
+<circle cx="533.3" cy="706.4" r="2.4" fill="#9aa3b2"/>
+<circle cx="533.3" cy="724.8" r="2.4" fill="#9aa3b2"/>
+<circle cx="533.3" cy="743.2" r="2.4" fill="#9aa3b2"/>
+<circle cx="533.3" cy="761.6" r="2.4" fill="#9aa3b2"/>
+<circle cx="533.3" cy="780.0" r="2.4" fill="#9aa3b2"/>
+<circle cx="533.3" cy="798.4" r="2.4" fill="#9aa3b2"/>
+<circle cx="533.3" cy="816.8" r="2.4" fill="#9aa3b2"/>
+<circle cx="533.3" cy="835.2" r="2.4" fill="#9aa3b2"/>
+<circle cx="533.3" cy="853.6" r="2.4" fill="#9aa3b2"/>
+<circle cx="540.2" cy="872.0" r="2.4" fill="#9aa3b2"/>
+<circle cx="558.0" cy="889.8" r="2.4" fill="#9aa3b2"/>
+<circle cx="576.4" cy="896.7" r="2.4" fill="#9aa3b2"/>
+<circle cx="594.8" cy="896.7" r="2.4" fill="#9aa3b2"/>
+<circle cx="613.2" cy="896.7" r="3.6" fill="#e29b2c"/>
+<circle cx="631.6" cy="896.7" r="3.6" fill="#e29b2c"/>
+<circle cx="650.0" cy="896.7" r="3.6" fill="#e29b2c"/>
+<circle cx="668.4" cy="896.7" r="3.6" fill="#e29b2c"/>
+<circle cx="686.8" cy="896.7" r="3.6" fill="#e29b2c"/>
+<circle cx="705.2" cy="896.7" r="3.6" fill="#e29b2c"/>
+<circle cx="723.6" cy="896.7" r="2.4" fill="#9aa3b2"/>
+<circle cx="742.0" cy="889.8" r="2.4" fill="#9aa3b2"/>
+<text x="705.2" y="918.7" font-size="9" fill="#9a6a12" text-anchor="middle">SCL</text>
+<text x="686.8" y="918.7" font-size="9" fill="#9a6a12" text-anchor="middle">SDA</text>
+<text x="668.4" y="918.7" font-size="9" fill="#9a6a12" text-anchor="middle">REXT</text>
+<text x="650.0" y="918.7" font-size="9" fill="#9a6a12" text-anchor="middle">GND</text>
+<text x="540.2" y="677.0" font-size="9" fill="#667" text-anchor="middle">br. 23</text>
+<line x1="759.8" y1="872.0" x2="821.8" y2="912.0" stroke="#d00" stroke-width="1.7"/>
+<text x="821.8" y="927.0" font-size="13" font-weight="bold" fill="#d00" text-anchor="middle">broche 1</text>
+<text x="650" y="785" font-size="16" font-weight="bold" fill="#445" text-anchor="middle">U1</text>
+<text x="26" y="999" font-size="11.5" fill="#222"><tspan font-weight="bold">Broche 1 attendue</tspan> (coordonnees KiCad, mm) :  U1 = 41,114 / 62,000   ·   U2 = 41,114 / 38,000   ·   U3 = 41,114 / 14,000</text>
+<text x="26" y="1019" font-size="11.5" fill="#222">Repere sans ambiguite : broche 1 = premiere du cote OUEST au coin sud-ouest, contre la rangee orange SCL/SDA/REXT/GND — diagonalement opposee a la broche 23.</text>
+<text x="26" y="1041" font-size="11.5" font-weight="bold" fill="#a00">Le x se miroite selon le cote d'ou l'on regarde, les coordonnees non. En cas de doute, se fier aux coordonnees.</text>
+</svg>

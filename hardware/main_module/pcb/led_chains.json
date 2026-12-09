@@ -1,0 +1,163 @@
+{
+  "protocol": "WS2812B",
+  "bitrate": 800000,
+  "colour_order": "GRB",
+  "reset_us": 300,
+  "timing_us": {
+    "t0h_min": 0.22,
+    "t0h_max": 0.38,
+    "t0h_typ": 0.3,
+    "t0l_min": 0.58,
+    "t0l_max": 1.0,
+    "t0l_typ": 0.95,
+    "t1h_min": 0.58,
+    "t1h_max": 1.0,
+    "t1h_typ": 0.65,
+    "t1l_min": 0.58,
+    "t1l_max": 1.0,
+    "t1l_typ": 0.6,
+    "period_min": 1.25,
+    "period_typ": 1.25,
+    "reset_min": 280
+  },
+  "led": "WS2812B-2020-V6 (LCSC C52917434)",
+  "ma_per_channel": 12.0,
+  "ma_idle_per_led": 0.001,
+  "instrument_leds": 224,
+  "instrument_5v_current_a_white": 8.064,
+  "power_rule": "SENSE_5V (GP28 / ADC2, pont 100k/10k) surveille EN CONTINU : lignes basses tant que < 0.39 V (+5V < 4.3 V), trame noire immediate des que >= 0.39 V, retour aux lignes basses a la perte du 5 V (le Pico peut rester alimente par USB a travers D1).",
+  "lines": [
+    {
+      "gpio": 2,
+      "pico_pin": 4,
+      "net": "VU0_DATA",
+      "boards": [
+        {
+          "connector": "J10",
+          "board": "moses_band_rgb",
+          "leds": 36,
+          "first": "D1",
+          "last": "D36"
+        }
+      ],
+      "length": 36
+    },
+    {
+      "gpio": 3,
+      "pico_pin": 5,
+      "net": "VU1_DATA",
+      "boards": [
+        {
+          "connector": "J11",
+          "board": "moses_band_rgb",
+          "leds": 36,
+          "first": "D1",
+          "last": "D36"
+        }
+      ],
+      "length": 36
+    },
+    {
+      "gpio": 4,
+      "pico_pin": 6,
+      "net": "VU2_DATA",
+      "boards": [
+        {
+          "connector": "J12",
+          "board": "moses_band_rgb",
+          "leds": 36,
+          "first": "D1",
+          "last": "D36"
+        }
+      ],
+      "length": 36
+    },
+    {
+      "gpio": 5,
+      "pico_pin": 7,
+      "net": "VU3_DATA",
+      "boards": [
+        {
+          "connector": "J13",
+          "board": "moses_band_rgb",
+          "leds": 36,
+          "first": "D1",
+          "last": "D36"
+        }
+      ],
+      "length": 36
+    },
+    {
+      "gpio": 9,
+      "pico_pin": 12,
+      "net": "VU4_DATA",
+      "boards": [
+        {
+          "connector": "J14",
+          "board": "vu_strip_rgb",
+          "leds": 37,
+          "first": "D1",
+          "last": "D37"
+        }
+      ],
+      "length": 37
+    },
+    {
+      "gpio": 15,
+      "pico_pin": 20,
+      "net": "VU5_DATA",
+      "boards": [
+        {
+          "connector": "J15",
+          "board": "vu_strip_rgb",
+          "leds": 37,
+          "first": "D1",
+          "last": "D37"
+        },
+        {
+          "connector": "J20",
+          "board": "input_strip_rgb",
+          "leds": 1,
+          "first": "D1",
+          "last": "D1"
+        },
+        {
+          "connector": "J21",
+          "board": "input_strip_rgb",
+          "leds": 1,
+          "first": "D1",
+          "last": "D1"
+        },
+        {
+          "connector": "J22",
+          "board": "input_strip_rgb",
+          "leds": 1,
+          "first": "D1",
+          "last": "D1"
+        },
+        {
+          "connector": "J23",
+          "board": "input_strip_rgb",
+          "leds": 1,
+          "first": "D1",
+          "last": "D1"
+        },
+        {
+          "connector": "J24",
+          "board": "fx_returns_rgb",
+          "leds": 1,
+          "first": "D1",
+          "last": "D1"
+        },
+        {
+          "connector": "J25",
+          "board": "fx_returns_rgb",
+          "leds": 1,
+          "first": "D1",
+          "last": "D1"
+        }
+      ],
+      "length": 43
+    }
+  ]
+}

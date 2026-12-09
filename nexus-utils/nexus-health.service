@@ -1,0 +1,26 @@
+[Unit]
+# Persistent health sampler — see nexus-utils/health-logger.sh for why this writes
+# to the SD card rather than tmpfs (short version: evidence that dies with the box
+# is not evidence).
+Description=nexus health sampler (1 line/min to persistent storage)
+After=local-fs.target
+
+[Service]
+Type=simple
+ExecStart=/root/nexus-utils/health-logger.sh
+Restart=always
+RestartSec=10
+
+# Stay off the isolated RT cores. isolcpus=1-3 carries the audio thread; core 0 is
+# the non-isolated core the bridge already lives on, and this samples once a minute.
+CPUAffinity=0
+Nice=19
+IOSchedulingClass=idle
+
+# It reads /proc, /sys and /dev/shm and writes exactly one log file.
+ProtectSystem=full
+ReadWritePaths=/var/log
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=multi-user.target

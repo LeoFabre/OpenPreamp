@@ -1,0 +1,37 @@
+{
+  "outline_mm": [
+    51.0,
+    18.0
+  ],
+  "shaft_centres_mm": [
+    [
+      6.849999999999994,
+      6.25
+    ],
+    [
+      25.5,
+      6.25
+    ],
+    [
+      44.150000000000006,
+      6.25
+    ]
+  ],
+  "instances": [
+    "EQ 31-50",
+    "EQ 63-125",
+    "EQ 250-1k"
+  ],
+  "layers": 2,
+  "track_segments": "route_generic",
+  "nets": 5,
+  "vias": 0,
+  "connector": "JST PH 1x5 2.00mm, back side",
+  "pinout": {
+    "1": "/POT_EQ_1",
+    "2": "/POT_EQ_2",
+    "3": "/POT_EQ_3",
+    "4": "+3V3",
+    "5": "GND"
+  }
+}

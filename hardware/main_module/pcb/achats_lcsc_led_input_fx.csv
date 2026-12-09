@@ -1,0 +1,5 @@
+Quantity,LCSC Part Number,Comment,Designators
+215,C52917434,WS2812B-2020-V6 LED RGB adressable 2020 top view,"input_strip_rgb x8 : D1 | fx_returns_rgb x4 : D1 (2 preamplis) + rab de reprise ; 215 = palier a 0,0647 $ qui supprime les frais de traitement et donne 3 $ de remise de port (16/10)"
+30,C9136,"BOOMELE 2.54-2*6P embase IDC 2x6 verticale (box header), nappes Input/FX","2 preamplis : 6 mere + 6 filles = 12 par preampli, 24 + 6 de rab (multiple de 5)"
+30,C5274609,"ZHOURI FC-2.54-12P connecteur IDC femelle 2x6 a sertir avec capot serre-cable","2 preamplis : 6 nappes x 2 bouts = 12 par preampli, 24 + 6 de rab (multiple de 5)"
+20,C157953,"JST PHR-5 boitier PH 5 pts, cables EQ cote carte (en rupture chez Mouser le 16/10)","5 par preampli (EQ x3 + EQ 2 bandes x2), lot de 20"

@@ -1,0 +1,213 @@
+name: desktop-windows
+
+# Builds the OpenPreamp Windows installer (Inno Setup: OpenPreamp.exe + the bundled nexus-bridge.exe
+# + the SPA) and, on tags, attaches it to the DRAFT release shared with desktop-macos.yml. Adapted
+# from dpx-njd/build-windows.yml (story 7-10 Task 6). The installer is UNSIGNED (no Authenticode
+# certificate): SmartScreen warns at first launch, documented in desktop/README.md.
+#
+# Runs on every push/PR touching the desktop host so a broken .iss or a Windows compile error shows
+# in the PR that breaks it, not on release day.
+on:
+  push:
+    branches: [master]
+    paths: ['desktop/**', 'webapp/**', 'native-preamp/**', 'third_party/**', '.github/workflows/desktop-windows.yml', '!**/*.md']
+    tags: ['v*']
+  pull_request:
+    paths: ['desktop/**', 'webapp/**', 'native-preamp/**', 'third_party/**', '.github/workflows/desktop-windows.yml', '!**/*.md']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  INNO_SETUP_VERSION: 6.7.1   # pinned: the installer must not change because jrsoftware shipped a release
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - name: Submodules (iPlug2 and the siren core, both public; the web UI is vendored in webapp/frontend)
+        run: |
+          git submodule update --init --depth 1 desktop/iplug2
+          git submodule update --init --depth 1 third_party/dubplex-siren-core
+
+      # MSVC, not MinGW: iPlug2 has no MinGW support at all. Ninja (single-config) so
+      # CMAKE_BUILD_TYPE is really defined.
+      - uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-pc-windows-msvc
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      # Static CRT for the bridge too: the installer ships no VC++ redistributable, and the dumpbin
+      # check below refuses a binary that would need one.
+      # The job runs under `bash` (Git for Windows), which puts coreutils' /usr/bin/link.exe ahead of
+      # MSVC's link.exe in PATH, so rustc links with the wrong `link` ("extra operand ... .rcgu.o",
+      # first CI run 2026-10-28). Point cargo at the real linker via the VCToolsInstallDir that
+      # ilammy/msvc-dev-cmd exported; host == target triple here, so build scripts use it too.
+      - name: Build nexus-bridge (host)
+        working-directory: webapp/backend
+        env:
+          RUSTFLAGS: -C target-feature=+crt-static
+        run: |
+          set -euo pipefail
+          linker_u="$(cygpath -u "$VCToolsInstallDir")bin/Hostx64/x64/link.exe"
+          test -f "$linker_u" || { echo "::error::MSVC link.exe not found at $linker_u"; exit 1; }
+          export CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_LINKER="$(cygpath -w "$linker_u")"
+          cargo build --release --locked --target x86_64-pc-windows-msvc
+          mkdir -p "$GITHUB_WORKSPACE/stage"
+          cp target/x86_64-pc-windows-msvc/release/nexus-bridge.exe "$GITHUB_WORKSPACE/stage/"
+
+      - name: Build SPA
+        working-directory: webapp/frontend
+        run: |
+          set -euo pipefail
+          npm ci
+          npm run build
+          test -f dist/index.html
+          cp -R dist "$GITHUB_WORKSPACE/stage/dist"
+
+      # ASIO stays OFF until Steinberg countersigns the agreement (story 7-10 D8): flip to ON here
+      # (and in the README's driver list) when the signed PDF is in hand.
+      - name: Configure
+        run: >-
+          cmake -S desktop -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+          -DIPLUG_DEPLOY_PLUGINS=OFF -DOPENPREAMP_ASIO=OFF
+          -DNEXUS_BRIDGE_BINARY="$GITHUB_WORKSPACE/stage/nexus-bridge.exe"
+          -DNEXUS_SPA_DIST="$GITHUB_WORKSPACE/stage/dist"
+
+      - name: Build
+        run: |
+          cmake --build build -j 4
+          test -f build/out/OpenPreamp.exe   || { echo "::error::no OpenPreamp.exe produced"; exit 1; }
+          test -f build/out/nexus-bridge.exe || { echo "::error::nexus-bridge.exe was not staged beside the exe"; exit 1; }
+          test -d build/out/dist             || { echo "::error::dist/ was not staged beside the exe"; exit 1; }
+
+      - name: Desktop lifecycle tests
+        run: ctest --test-dir build --output-on-failure
+
+      # iPlug2 forces the static C++ runtime (/MT) and the bridge is built with +crt-static: the
+      # installer ships no redistributable, so neither binary may claim a runtime DLL.
+      - name: Check runtime DLL deps (must be system-only)
+        run: |
+          for BIN in build/out/OpenPreamp.exe build/out/nexus-bridge.exe; do
+            dumpbin //dependents "$BIN"
+            if dumpbin //dependents "$BIN" | grep -iE "msvcp[0-9]+|vcruntime[0-9]+|ucrtbase|api-ms-win-crt"; then
+              echo "::error::$BIN depends on the MSVC runtime DLLs"; exit 1
+            fi
+          done
+
+      - name: Inno Setup
+        shell: pwsh
+        run: |
+          choco install innosetup --version $env:INNO_SETUP_VERSION -y --no-progress --force
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) { Write-Output "::error::ISCC.exe not found"; exit 1 }
+          "ISCC=$iscc" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+
+      # Microsoft's Evergreen WebView2 bootstrapper, embedded in the installer and run only when the runtime
+      # is missing (spec 2026-12-01 D6). Fetched at build time (Microsoft keeps it current) and refused
+      # unless Authenticode-signed by Microsoft.
+      - name: WebView2 bootstrapper
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force dist-installer | Out-Null
+          $f = "dist-installer/MicrosoftEdgeWebview2Setup.exe"
+          Invoke-WebRequest -Uri "https://go.microsoft.com/fwlink/p/?LinkId=2124703" -OutFile $f
+          $sig = Get-AuthenticodeSignature $f
+          if ($sig.Status -ne 'Valid' -or $sig.SignerCertificate.Subject -notmatch 'O=Microsoft Corporation') {
+            Write-Output "::error::WebView2 bootstrapper: signature $($sig.Status), signer '$($sig.SignerCertificate.Subject)'"; exit 1
+          }
+          $i = Get-Item $f
+          Write-Output "WebView2 bootstrapper: $($i.Length) bytes, '$($i.VersionInfo.FileDescription)' $($i.VersionInfo.FileVersion)"
+
+      # The version comes from desktop/config.h, as the .pkg's comes from the Info.plist. On a tag
+      # they must agree.
+      - name: Build installer
+        run: |
+          set -euo pipefail
+          VERSION=$(sed -n 's/^#define PLUG_VERSION_STR *"\(.*\)".*/\1/p' desktop/config.h)
+          [ -n "$VERSION" ] || { echo "::error::PLUG_VERSION_STR unreadable in desktop/config.h"; exit 1; }
+          if [[ "$GITHUB_REF" == refs/tags/v* ]] && [ "$GITHUB_REF_NAME" != "v$VERSION" ]; then
+            echo "::error::tag $GITHUB_REF_NAME, but PLUG_VERSION_STR is $VERSION"; exit 1
+          fi
+          # The installers embed LICENSE as the click-through text and the About box says PolyForm
+          # Shield: a release must not ship while the file is still the pre-decision AGPL
+          # (docs/superpowers/specs/2026-10-25-licensing-shield-cla-decision.md, step 1).
+          if [[ "$GITHUB_REF" == refs/tags/v* ]] && ! grep -q "PolyForm Shield" LICENSE; then
+            echo "::error::LICENSE is not the PolyForm Shield text yet — run the licensing checklist before tagging a release"; exit 1
+          fi
+          mkdir -p dist-installer
+          { printf '\xEF\xBB\xBF'; cat LICENSE; } > dist-installer/license.txt   # UTF-8 WITH BOM for Inno
+          # The shipped NOTICE: desktop/NOTICE, then the licence texts of the WebView2 SDK (BSD-3, clause 2
+          # asks for it with binaries) and WIL (MIT) exactly as their packages ship them.
+          WV2_LIC=$(find build/_deps/webview2 -maxdepth 1 -iname 'license*' | head -1)
+          WIL_LIC=$(find build/_deps/wil-src -maxdepth 1 -iname 'license*' | head -1)
+          [ -n "$WV2_LIC" ] && [ -n "$WIL_LIC" ] || { echo "::error::WebView2 SDK or WIL licence file not found under build/_deps"; exit 1; }
+          { cat desktop/NOTICE
+            printf '\n\n==== Microsoft.Web.WebView2 SDK: %s ====\n\n' "$(basename "$WV2_LIC")"; cat "$WV2_LIC"
+            printf '\n\n==== WIL (Windows Implementation Libraries): %s ====\n\n' "$(basename "$WIL_LIC")"; cat "$WIL_LIC"
+          } > dist-installer/NOTICE.txt
+          "$(cygpath -u "$ISCC")" -Q "-DAppVersion=$VERSION" "-DProducts=$(cygpath -aw build/out)" \
+            "-DLicenseTxt=$(cygpath -aw dist-installer/license.txt)" "-DNoticeTxt=$(cygpath -aw dist-installer/NOTICE.txt)" \
+            "-DWebView2Setup=$(cygpath -aw dist-installer/MicrosoftEdgeWebview2Setup.exe)" \
+            "-O$(cygpath -aw dist-installer)" desktop/resources/installer/OpenPreamp.iss
+          test -f "dist-installer/OpenPreamp-$VERSION-setup.exe" || { echo "::error::OpenPreamp-$VERSION-setup.exe was not produced"; exit 1; }
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+
+      # The symbols beside the installer (Release: /Z7 + /DEBUG, pdb in build/symbols/). They
+      # translate a crash report's addresses for THIS binary and cannot be regenerated later.
+      - name: Symbols
+        shell: pwsh
+        run: |
+          if (-not (Test-Path "build/symbols/OpenPreamp-app.pdb")) { Write-Output "::error::build/symbols/OpenPreamp-app.pdb missing: the Release build did not write its symbols"; exit 1 }
+          Compress-Archive -Path build/symbols/OpenPreamp-app.pdb -DestinationPath "dist-installer/OpenPreamp-$env:VERSION-windows-symbols.zip"
+
+      - name: Upload installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: OpenPreamp-windows-setup-${{ github.sha }}
+          path: |
+            dist-installer/OpenPreamp-*-setup.exe
+            dist-installer/OpenPreamp-*-windows-symbols.zip
+          if-no-files-found: error
+
+  # See desktop-macos.yml: the shared DRAFT release, gated on DESKTOP_PUBLISH_ENABLED (7.5 done).
+  release:
+    needs: windows
+    if: startsWith(github.ref, 'refs/tags/v') && vars.DESKTOP_PUBLISH_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: desktop-release-${{ github.ref_name }}
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: OpenPreamp-windows-setup-${{ github.sha }}
+          path: dist
+      - name: Draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          EXE=$(ls dist/OpenPreamp-*-setup.exe)
+          SYM=$(ls dist/OpenPreamp-*-windows-symbols.zip)
+          if gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" "$EXE" "$SYM" --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" "$EXE" "$SYM" --draft --title "OpenPreamp $GITHUB_REF_NAME" --generate-notes
+          fi

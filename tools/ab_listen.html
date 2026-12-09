@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A/B listen — multitrack solo</title>
+<style>
+  :root { --bg:#0e1116; --panel:#161b22; --line:#222b36; --txt:#c9d4e0; --dim:#5a6b7d;
+          --accent:#5cc8ff; --accentdim:#2b5066; --wave-dim:#33414f; --head:#ff5c7a; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; height:100%; background:var(--bg); color:var(--txt);
+              font:13px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace; }
+  header { display:flex; align-items:center; gap:14px; padding:10px 16px;
+           background:var(--panel); border-bottom:1px solid var(--line); position:sticky; top:0; z-index:5; }
+  header h1 { font-size:13px; font-weight:600; margin:0; letter-spacing:.04em; color:#fff; }
+  button { background:#21303f; color:var(--txt); border:1px solid var(--line); border-radius:6px;
+           padding:6px 12px; cursor:pointer; font:inherit; }
+  button:hover { background:#2a3d4f; }
+  button.primary { background:var(--accent); color:#04121c; border-color:var(--accent); font-weight:600; }
+  #time { font-variant-numeric:tabular-nums; color:#fff; min-width:120px; }
+  label.chk { color:var(--dim); cursor:pointer; user-select:none; }
+  .hint { color:var(--dim); margin-left:auto; font-size:11px; }
+  #drop { margin:40px auto; max-width:680px; padding:48px; text-align:center; color:var(--dim);
+          border:2px dashed var(--line); border-radius:12px; }
+  #drop.hot { border-color:var(--accent); color:var(--txt); background:#10202c; }
+  #drop input { display:none; }
+  #drop .pick { color:var(--accent); text-decoration:underline; cursor:pointer; }
+  #tracks { position:relative; padding:0; }
+  .row { display:grid; grid-template-columns:230px 1fr; align-items:stretch;
+         border-bottom:1px solid var(--line); height:84px; cursor:pointer; }
+  .row .label { padding:8px 12px; overflow:hidden; border-right:1px solid var(--line);
+                display:flex; flex-direction:column; justify-content:center; gap:3px; }
+  .row .label .nm { color:var(--dim); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .row .label .meta { color:#3f4d5c; font-size:11px; }
+  .row.solo { background:#0f1d28; }
+  .row.solo .label .nm { color:var(--accent); font-weight:600; }
+  .row .wave { position:relative; overflow:hidden; }
+  .row canvas { position:absolute; inset:0; width:100%; height:100%; display:block; }
+  #playhead { position:absolute; top:0; bottom:0; width:1px; background:var(--head);
+              pointer-events:none; z-index:3; box-shadow:0 0 6px var(--head); }
+  #playhead::before { content:""; position:absolute; top:-1px; left:-4px; border:5px solid transparent;
+                      border-top-color:var(--head); }
+</style>
+</head>
+<body>
+<header>
+  <h1>A/B LISTEN</h1>
+  <button id="play" class="primary" disabled>▶ Play</button>
+  <span id="time">0:00.00 / 0:00.00</span>
+  <label class="chk"><input type="checkbox" id="loop" checked> loop</label>
+  <button id="reload" style="display:none">＋ add files…</button>
+  <span class="hint">click line = solo · drag = scrub · space = play/pause · 1–9 = solo</span>
+</header>
+
+<div id="drop">
+  <p style="font-size:15px;color:var(--txt)">Drop your <b>.wav</b> files here</p>
+  <p>or <span class="pick" id="pick">choose files…</span></p>
+  <p style="font-size:11px">Loading is additive — drop the renders, then drop the original from its folder.<br>Sorted by name; the first line is soloed on start.</p>
+  <input type="file" id="file" multiple accept=".wav,audio/wav,audio/x-wav">
+</div>
+
+<div id="tracks"></div>
+
+<script>
+const PEAK_BUCKETS = 6000;          // resolution of the precomputed waveform overview
+const $ = s => document.querySelector(s);
+const fmt = t => { t=Math.max(0,t); const m=Math.floor(t/60), s=t%60;
+  return m + ':' + (s<10?'0':'') + s.toFixed(2); };
+
+let ctx = null;
+let tracks = [];                    // {name, buf, gainNode, src, canvas, peaks:{min,max}}
+let duration = 0;
+let soloIndex = 0;                  // null = play all
+let playing = false;
+let startCtxTime = 0, startOffset = 0, pausedAt = 0;
+let raf = 0;
+
+// ---------- file loading ----------
+const drop = $('#drop');
+$('#pick').onclick = () => $('#file').click();
+$('#file').onchange = e => { loadFiles([...e.target.files]); e.target.value=''; };
+$('#reload').onclick = () => { drop.style.display=''; };   // show picker again; loading is additive
+
+// Accept drops anywhere on the window (the drop zone hides after first load).
+['dragenter','dragover'].forEach(ev => window.addEventListener(ev, e => { e.preventDefault(); if(drop.style.display!=='none') drop.classList.add('hot'); }));
+['dragleave','drop'].forEach(ev => window.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove('hot'); }));
+window.addEventListener('drop', e => {
+  const fs = [...(e.dataTransfer.files||[])].filter(f => /\.wav$/i.test(f.name));
+  if (fs.length) loadFiles(fs);
+});
+
+// Additive: decode any new files, dedupe by name, re-sort. Lets you pull the
+// original from one folder and the rendered rungs from another, in any order.
+async function loadFiles(files) {
+  files = files.filter(f => /\.wav$/i.test(f.name));
+  if (!files.length) return;
+  ctx = ctx || new (window.AudioContext||window.webkitAudioContext)();
+  stop();
+  drop.style.display = 'none';
+  const have = new Set(tracks.map(t=>t.name));
+  for (const f of files) {
+    if (have.has(f.name)) continue;
+    try {
+      const ab = await f.arrayBuffer();
+      const buf = await ctx.decodeAudioData(ab);
+      tracks.push({ name:f.name, buf, peaks:computePeaks(buf), gainNode:null, src:null, canvas:null,
+                    meta:`${(buf.sampleRate/1000).toFixed(1)}k · ${buf.duration.toFixed(1)}s · ${buf.numberOfChannels}ch` });
+      have.add(f.name);
+    } catch(err) { console.warn('decode failed', f.name, err); }
+  }
+  if (!tracks.length) { drop.style.display=''; alert('Could not decode any of those wavs.'); return; }
+  const soloName = tracks[soloIndex] ? tracks[soloIndex].name : null;
+  tracks.sort((a,b)=>a.name.localeCompare(b.name));
+  soloIndex = Math.max(0, tracks.findIndex(t=>t.name===soloName));
+  duration = Math.max(...tracks.map(t=>t.buf.duration));
+  pausedAt = Math.min(pausedAt, duration);
+  buildRows();
+  $('#play').disabled = false; $('#reload').style.display='';
+  updateTimeLabel();
+}
+
+function computePeaks(buf) {
+  const ch = buf.numberOfChannels, len = buf.length;
+  const data = []; for (let c=0;c<ch;c++) data.push(buf.getChannelData(c));
+  const min = new Float32Array(PEAK_BUCKETS), max = new Float32Array(PEAK_BUCKETS);
+  const step = len / PEAK_BUCKETS;
+  for (let i=0;i<PEAK_BUCKETS;i++) {
+    const a = Math.floor(i*step), b = Math.min(len, Math.floor((i+1)*step));
+    let lo=0, hi=0;
+    for (let n=a;n<b;n++){ let s=0; for(let c=0;c<ch;c++) s+=data[c][n]; s/=ch;
+      if (s<lo) lo=s; if (s>hi) hi=s; }
+    min[i]=lo; max[i]=hi;
+  }
+  return {min,max};
+}
+
+// ---------- rows / waveforms ----------
+let ro = null;
+function buildRows() {
+  const wrap = $('#tracks'); wrap.innerHTML = '';
+  tracks.forEach((t,i) => {
+    const row = document.createElement('div'); row.className='row'; row.dataset.i=i;
+    row.innerHTML = `<div class="label"><div class="nm">${i+1}. ${t.name}</div><div class="meta">${t.meta}</div></div>`;
+    const wave = document.createElement('div'); wave.className='wave';
+    const cv = document.createElement('canvas'); cv.__track=t; wave.appendChild(cv); row.appendChild(wave);
+    wrap.appendChild(row); t.canvas = cv;
+  });
+  const head = document.createElement('div'); head.id='playhead'; head.style.left='230px'; wrap.appendChild(head);
+  // Size each canvas bitmap from its actual laid-out box and redraw. Fires once
+  // on observe() (after layout) and again on any resize / scrollbar / zoom — so
+  // the waveform always matches its row, never the canvas's intrinsic 150px.
+  if (ro) ro.disconnect();
+  ro = new ResizeObserver(sizeAndDraw);
+  tracks.forEach(t => ro.observe(t.canvas));
+  applySolo();
+  attachPointer();
+}
+
+function sizeAndDraw(entries) {
+  const dpr = window.devicePixelRatio||1;
+  for (const e of entries) {
+    const t = e.target.__track; if (!t) continue;
+    const w=Math.max(1,Math.floor(e.contentRect.width*dpr)), h=Math.max(1,Math.floor(e.contentRect.height*dpr));
+    if (t.canvas.width!==w)  t.canvas.width  = w;
+    if (t.canvas.height!==h) t.canvas.height = h;
+    drawTrack(t, soloIndex===null || tracks.indexOf(t)===soloIndex);
+  }
+  updatePlayhead();
+}
+window.addEventListener('resize', () => { if (tracks.length) updatePlayhead(); });
+
+function drawTrack(t, active) {
+  const cv=t.canvas, g=cv.getContext('2d'), W=cv.width, H=cv.height, mid=H/2;
+  g.clearRect(0,0,W,H);
+  g.fillStyle = '#0c1117'; g.fillRect(0,0,W,H);
+  g.strokeStyle = '#19222c'; g.beginPath(); g.moveTo(0,mid); g.lineTo(W,mid); g.stroke();  // center line
+  const {min,max}=t.peaks, n=min.length;
+  g.fillStyle = active ? '#5cc8ff' : '#33414f';
+  for (let x=0;x<W;x++){
+    const bi=Math.min(n-1, Math.floor(x/W*n));
+    const y1=mid - max[bi]*mid*0.95, y2=mid - min[bi]*mid*0.95;
+    g.fillRect(x, y1, 1, Math.max(1,y2-y1));
+  }
+}
+
+function applySolo() {
+  tracks.forEach((t,i)=>{
+    const on = (soloIndex===null || i===soloIndex);
+    if (t.gainNode) t.gainNode.gain.value = on ? 1 : 0;
+    const row = $(`.row[data-i="${i}"]`);
+    if (row) row.classList.toggle('solo', soloIndex===i);
+    drawTrack(t, on);
+  });
+}
+
+function setSolo(i){ if (i===soloIndex) return; soloIndex = i; applySolo(); }  // clicking the soloed line does nothing
+
+// ---------- transport ----------
+function buildGraph(offset){
+  tracks.forEach((t,i)=>{
+    const src=ctx.createBufferSource(); src.buffer=t.buf;
+    const gn=ctx.createGain(); gn.gain.value=(soloIndex===null||i===soloIndex)?1:0;
+    src.connect(gn).connect(ctx.destination);
+    t.src=src; t.gainNode=gn;
+    src.start(0, Math.min(offset, t.buf.duration));
+  });
+  startCtxTime=ctx.currentTime; startOffset=offset;
+}
+function teardown(){ tracks.forEach(t=>{ if(t.src){ try{t.src.stop();}catch(e){} t.src.disconnect(); t.src=null; } }); }
+
+function play(offset){
+  if (ctx.state==='suspended') ctx.resume();
+  teardown(); buildGraph(offset==null?pausedAt:offset);
+  playing=true; $('#play').textContent='❚❚ Pause'; tick();
+}
+function pause(){ pausedAt=now(); teardown(); playing=false; $('#play').textContent='▶ Play'; cancelAnimationFrame(raf); updateTimeLabel(); }
+function stop(){ teardown(); playing=false; pausedAt=0; cancelAnimationFrame(raf); if($('#play')){$('#play').textContent='▶ Play';} }
+function togglePlay(){ if(!tracks.length) return; playing?pause():play(); }
+function now(){ return playing ? startOffset+(ctx.currentTime-startCtxTime) : pausedAt; }
+
+function seek(t){
+  t=Math.max(0,Math.min(duration,t)); pausedAt=t;
+  if (playing) play(t); else { updatePlayhead(); updateTimeLabel(); }
+}
+
+function tick(){
+  const t=now();
+  if (t>=duration){
+    if ($('#loop').checked) { play(0); return; }
+    pause(); seek(0); return;
+  }
+  updatePlayhead(); updateTimeLabel();
+  raf=requestAnimationFrame(tick);
+}
+
+function waveRect(){ // bounding rect of the waveform column (in page coords)
+  const cv=tracks[0].canvas; return cv.getBoundingClientRect();
+}
+function updatePlayhead(){
+  if (!tracks.length) return;
+  const r=waveRect(), wrap=$('#tracks').getBoundingClientRect();
+  const frac=duration?now()/duration:0;
+  const x=(r.left-wrap.left)+frac*r.width;
+  $('#playhead').style.left=x+'px';
+}
+function updateTimeLabel(){ $('#time').textContent = fmt(now())+' / '+fmt(duration); }
+
+$('#play').onclick = togglePlay;
+
+// ---------- pointer: click=solo, drag=scrub ----------
+function attachPointer(){
+  const wrap=$('#tracks');
+  let down=null, moved=false;
+  const fracFromX = x => { const r=waveRect(); return Math.max(0,Math.min(1,(x-r.left)/r.width)); };
+  wrap.addEventListener('pointerdown', e=>{
+    const row=e.target.closest('.row'); if(!row) return;
+    down={x:e.clientX,y:e.clientY,i:+row.dataset.i}; moved=false;
+    wrap.setPointerCapture(e.pointerId);
+  });
+  wrap.addEventListener('pointermove', e=>{
+    if(!down) return;
+    if(!moved && Math.hypot(e.clientX-down.x,e.clientY-down.y)>4) moved=true;
+    if(moved) seek(fracFromX(e.clientX)*duration);
+  });
+  wrap.addEventListener('pointerup', e=>{
+    if(!down) return;
+    if(!moved) setSolo(down.i);          // a click → solo that line
+    down=null;
+  });
+}
+
+// ---------- keyboard ----------
+window.addEventListener('keydown', e=>{
+  if (!tracks.length) return;
+  if (e.code==='Space'){ e.preventDefault(); togglePlay(); }
+  else if (/^[1-9]$/.test(e.key)){ const i=+e.key-1; if(i<tracks.length) setSolo(i); }
+  else if (e.key==='ArrowLeft'){ seek(now()-2); }
+  else if (e.key==='ArrowRight'){ seek(now()+2); }
+});
+</script>
+</body>
+</html>

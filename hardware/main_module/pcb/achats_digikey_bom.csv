@@ -1,0 +1,21 @@
+Manufacturer Part Number,Manufacturer,Quantity,Customer Reference
+RK09L1140A2U,Alps Alpine,45,Pots 10k lin sans cran (40 + 5 rab ; les 25 a cran RK09L114001T sont commandes a part)
+MN11B2B1W03,NKK Switches,5,Toggle KILL Moses (4 + 1)
+61201621621,Wurth Elektronik,14,Embase IDC 2x8 (Moses/VU + mere)
+61201623021,Wurth Elektronik,14,Femelle IDC 2x8 a sertir
+63911615521CAB,Wurth Elektronik,5,Cable plat 16 voies 1.27 mm (5 m)
+63911215521CAB,Wurth Elektronik,5,Cable plat 12 voies 1.27 mm (5 m)
+B5B-XH-A(LF)(SN),JST,8,Embase XH 5 pts (mere EQ + CAN)
+B4B-XH-A(LF)(SN),JST,2,Embase XH 4 pts (I2C Bela)
+B5B-PH-K-S(LF)(SN),JST,6,Embase PH 5 pts (cartes EQ)
+SPH-002T-P0.5S,JST,40,Contacts PH a sertir
+1729128,Phoenix Contact,2,Bornier 2 pts 5.08 (J1 5 V / J5 12 V)
+SC0917,Raspberry Pi,1,Pico H
+SSW-120-01-T-S,Samtec,2,Barrette femelle 1x20 (support Pico)
+NC5FD-L-1,Neutrik,2,XLR5 femelle CAN IN
+NC5MD-L-1,Neutrik,2,XLR5 male CAN OUT
+K104K15X7RF5TL2,Vishay BC Components,60,100 nF radial 2.54
+MBA02040C3309FC100,Vishay Beyschlag,10,33 ohm 0204 (R1 DOUT)
+ECA-1AM102,Panasonic,4,1000 uF 10 V radial (C4 mere)
+SMD291,Chip Quik,1,Flux
+60-2-5,Chemtronics,1,Tresse a dessouder

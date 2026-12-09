@@ -1,0 +1,259 @@
+#!/usr/bin/env bash
+# Builds the macOS installer of OpenPreamp: a Developer ID-signed, notarized, stapled .pkg.
+# Adapted from dpx-njd/scripts/macos-pkg (story 7-10 Task 6): app only — no plug-in formats, no
+# appex/framework, no licence-key scan — plus the bundled nexus-bridge checked universal and signed
+# before the app, and the app signed WITH its entitlements (audio-input for the process tap).
+#
+#   ./desktop/scripts/macos-pkg --bridge <nexus-bridge> --spa <dist/>    full chain
+#   ./desktop/scripts/macos-pkg ... --no-notarize                         everything but the Apple submission
+#   ./desktop/scripts/macos-pkg ... --adhoc --no-notarize                 no certificate (local tests)
+#   ./desktop/scripts/macos-pkg --products DIR                            package an already-built out/ dir
+#   ./desktop/scripts/macos-pkg --out DIR                                 output (default: desktop/build-macos-pkg)
+#   ./desktop/scripts/macos-pkg --keep-stage                              keep the signed stage/
+#
+# It never sees a secret: it only knows the NAME of a keychain identity and of a notarytool profile
+# (openpreamp-notary), created by `xcrun notarytool store-credentials` (CI: desktop-macos.yml).
+# Written for macOS's bash 3.2: no associative arrays, no ${x^^}.
+
+set -uo pipefail
+CALLER="$PWD"
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"      # desktop/
+REPO="$(cd "$ROOT/.." && pwd)"
+
+TEAM="${OPENPREAMP_TEAM_ID:?set OPENPREAMP_TEAM_ID to your Apple Developer team ID}"   # CI: the repo variable OPENPREAMP_TEAM_ID
+NOTARY_PROFILE="openpreamp-notary"
+PKG_ID="dev.openpreamp.pkg.OpenPreamp"
+ENTITLEMENTS="$ROOT/resources/OpenPreamp.entitlements"
+INSTALLER_RES="$ROOT/resources/installer"
+
+die()  { echo "ERROR: $*" >&2; exit 1; }
+step() { echo; echo "== $*"; }
+abs()  { case "$1" in /*) echo "$1" ;; *) echo "$CALLER/$1" ;; esac; }
+
+ADHOC=0; NOTARIZE=1; PRODUCTS=""; OUT="$ROOT/build-macos-pkg"; KEEP_STAGE=0; BUILT_HERE=0
+BRIDGE=""; SPA=""
+while [ $# -gt 0 ]; do
+    case "$1" in
+        --adhoc)       ADHOC=1 ;;
+        --no-notarize) NOTARIZE=0 ;;
+        --products)    [ $# -ge 2 ] || die "--products needs a directory"; PRODUCTS="$(abs "$2")"; shift ;;
+        --out)         [ $# -ge 2 ] || die "--out needs a directory"; OUT="$(abs "$2")"; shift ;;
+        --bridge)      [ $# -ge 2 ] || die "--bridge needs a file"; BRIDGE="$(abs "$2")"; shift ;;
+        --spa)         [ $# -ge 2 ] || die "--spa needs a directory"; SPA="$(abs "$2")"; shift ;;
+        --keep-stage)  KEEP_STAGE=1 ;;
+        -h|--help)     sed -n '2,18p' "$0"; exit 0 ;;
+        *)             die "unknown option: $1 (see --help)" ;;
+    esac
+    shift
+done
+[ "$ADHOC" = 1 ] && [ "$NOTARIZE" = 1 ] && die "an ad-hoc signature cannot be notarized: add --no-notarize"
+
+# --- 1. identities -------------------------------------------------------------
+# By NAME AND TEAM: a keychain may hold several Developer IDs. -p basic for the Installer identity.
+find_identity() {
+    local lines n
+    ID_HASH=""; ID_NAME=""
+    lines=$(security find-identity -v -p "$2" 2>/dev/null \
+        | sed -n "s/^ *[0-9]*) \([0-9A-Fa-f]\{40\}\) \"\($1: .*($TEAM)\)\"\$/\1 \2/p" | sort -u)
+    [ -n "$lines" ] || return 0
+    n=$(wc -l <<< "$lines" | tr -d ' ')
+    if [ "$n" -gt 1 ]; then
+        die "$n valid identities « $1 ... ($TEAM) »:
+$lines
+  Remove the old certificate in Keychain Access, then retry."
+    fi
+    ID_HASH="${lines%% *}"; ID_NAME="${lines#* }"
+}
+
+step "Identities"
+if [ "$ADHOC" = 1 ]; then
+    SIGN_APP="-"; SIGN_PKG=""
+    echo "  ad-hoc signature (no certificate)"
+else
+    find_identity "Developer ID Application" codesigning
+    SIGN_APP="$ID_HASH"; NAME_APP="$ID_NAME"
+    [ -n "$SIGN_APP" ] || die "no « Developer ID Application ... ($TEAM) » identity.
+  Xcode > Settings > Accounts > Manage Certificates > + > Developer ID Application"
+    find_identity "Developer ID Installer" basic
+    SIGN_PKG="$ID_NAME"
+    [ -n "$SIGN_PKG" ] || die "no « Developer ID Installer ... ($TEAM) » identity."
+    echo "  $NAME_APP ($SIGN_APP)"
+    echo "  $SIGN_PKG"
+fi
+if [ "$NOTARIZE" = 1 ]; then
+    xcrun notarytool history --keychain-profile "$NOTARY_PROFILE" >/dev/null 2>&1 \
+        || die "notarytool profile « $NOTARY_PROFILE » missing or refused.
+  xcrun notarytool store-credentials $NOTARY_PROFILE --key <AuthKey.p8> --key-id <ID> --issuer <ID>"
+    echo "  notarytool profile: $NOTARY_PROFILE"
+fi
+
+# --- 2. products ---------------------------------------------------------------
+# A RELEASE build in its own folder, with the bridge + SPA staged into the bundle by CMake.
+if [ -z "$PRODUCTS" ]; then
+    [ -n "$BRIDGE" ] && [ -f "$BRIDGE" ] || die "--bridge <universal nexus-bridge> is required to build (or use --products)"
+    [ -n "$SPA" ] && [ -d "$SPA" ]       || die "--spa <frontend dist/> is required to build (or use --products)"
+    BUILD="$OUT/build"
+    mkdir -p "$OUT" || die "cannot create $OUT"
+    step "Release build (log: $OUT/build.log)"
+    # A stale bundle goes BEFORE the configure: CMake writes Contents/Info.plist at generate time and
+    # the build never re-creates it (CI run 40622969078 staged an app without Info.plist).
+    rm -rf "$BUILD"/out/OpenPreamp.app
+    cmake -S "$ROOT" -B "$BUILD" -G Ninja -DCMAKE_BUILD_TYPE=Release -DIPLUG_DEPLOY_PLUGINS=OFF \
+          -DOPENPREAMP_BUILD_TESTS=ON -DNEXUS_BRIDGE_BINARY="$BRIDGE" -DNEXUS_SPA_DIST="$SPA" > "$OUT/cmake.log" 2>&1 \
+        || { tail -25 "$OUT/cmake.log" >&2; die "CMake configure refused (log: $OUT/cmake.log)"; }
+    cmake --build "$BUILD" -j "$(sysctl -n hw.ncpu)" > "$OUT/build.log" 2>&1 \
+        || { tail -25 "$OUT/build.log" >&2; die "build failed (log: $OUT/build.log)"; }
+    PRODUCTS="$BUILD/out"; BUILT_HERE=1
+fi
+[ -d "$PRODUCTS" ] || die "products directory not found: $PRODUCTS"
+
+step "Products: $PRODUCTS"
+[ -d "$PRODUCTS/OpenPreamp.app" ] || die "OpenPreamp.app missing in $PRODUCTS"
+RES="$PRODUCTS/OpenPreamp.app/Contents/Resources"
+[ -f "$RES/nexus-bridge" ] || die "the bundle has no Contents/Resources/nexus-bridge (NEXUS_BRIDGE_BINARY not staged?)"
+[ -d "$RES/dist" ]         || die "the bundle has no Contents/Resources/dist (NEXUS_SPA_DIST not staged?)"
+[ -f "$RES/OpenPreamp-macOS-MainMenu.nib" ] || die "the bundle has no main nib: the app would start without a window"
+
+# --- 3. stage -------------------------------------------------------------------
+STAGE="$OUT/stage"; PKGS="$OUT/pkgs"
+rm -rf "$STAGE" "$PKGS" "$OUT"/OpenPreamp-*.pkg
+mkdir -p "$STAGE/app" "$PKGS" || die "cannot create $OUT"
+ditto "$PRODUCTS/OpenPreamp.app" "$STAGE/app/OpenPreamp.app" || die "copying OpenPreamp.app"
+xattr -cr "$STAGE" || die "xattr -cr $STAGE"   # Finder/quarantine attributes make codesign refuse
+
+APP="$STAGE/app/OpenPreamp.app"
+BIN="$APP/Contents/MacOS/$(plutil -extract CFBundleExecutable raw -o - "$APP/Contents/Info.plist")"
+BRIDGE_BIN="$APP/Contents/Resources/nexus-bridge"
+
+# Universal or nothing: an arm64-only binary crashes at launch on Intel, and LSMinimumSystemVersion
+# 11.0 promises Intel. The bridge is checked too — it is the part built outside CMake.
+check_universal() {
+    local archs
+    archs=$(lipo -archs "$1" 2>/dev/null)
+    for a in arm64 x86_64; do
+        case " $archs " in *" $a "*) ;; *) die "$1 lacks the $a architecture (has: ${archs:-none})" ;; esac
+    done
+}
+check_universal "$BIN"
+check_universal "$BRIDGE_BIN"
+# ... and each slice really built for 11.0: CMAKE_OSX_DEPLOYMENT_TARGET is FORCE-set after project(),
+# which CMake documents as too late — the load command is the proof, not the variable.
+check_minos() {
+    local minos
+    for a in arm64 x86_64; do
+        minos=$(xcrun vtool -arch "$a" -show-build "$1" 2>/dev/null | sed -n 's/^ *minos  *//p' | head -1)
+        [ "$minos" = "11.0" ] || die "$1 ($a) has minos '${minos:-?}', expected 11.0 (LSMinimumSystemVersion promises it)"
+    done
+}
+check_minos "$BIN"
+# Licence + third-party notices inside the bundle (PolyForm Shield "Notices"; zlib clause 2 for the
+# altered iPlug2 files; the ASIO mention — D8 §3.1.b asks for at least one bundled document).
+cp "$REPO/LICENSE" "$APP/Contents/Resources/LICENSE.txt" || die "LICENSE into the bundle"
+cp "$ROOT/NOTICE"  "$APP/Contents/Resources/NOTICE.txt"  || die "NOTICE into the bundle"
+
+# --- 3 bis. symbols --------------------------------------------------------------
+VERSION=$(plutil -extract CFBundleShortVersionString raw -o - "$APP/Contents/Info.plist") \
+    || die "version unreadable in OpenPreamp.app/Contents/Info.plist"
+step "Symbols ($VERSION)"
+SYMS="$OUT/symbols"; DSYMS="$SYMS/OpenPreamp-$VERSION-macos-dSYM"
+SYMZIP="$OUT/OpenPreamp-$VERSION-macos-symbols.zip"
+rm -rf "$SYMS" "$OUT"/OpenPreamp-*-macos-symbols.zip
+mkdir -p "$DSYMS" || die "cannot create $DSYMS"
+dsymutil "$BIN" -o "$DSYMS/OpenPreamp.app.dSYM" > "$SYMS/dsymutil.log" 2>&1 || { cat "$SYMS/dsymutil.log" >&2; die "dsymutil"; }
+lines=$(dwarfdump --debug-line "$DSYMS/OpenPreamp.app.dSYM" 2>/dev/null | head -40)
+grep -q "Line table prologue" <<< "$lines" \
+    || die "OpenPreamp has no debug symbols (built without -g, or with its build tree gone?)"
+ditto -c -k --keepParent "$DSYMS" "$SYMZIP" || die "zipping the symbols"
+rm -rf "$SYMS"
+echo "  $SYMZIP"
+
+# --- 4. signature, inside out ----------------------------------------------------
+# The bridge FIRST (a nested Mach-O inside Resources), then the app WITH its entitlements. No
+# --deep: it would re-sign the bridge without the hardened runtime options we want.
+sign() {
+    local args
+    args=(--force --options runtime -s "$SIGN_APP")
+    if [ "$ADHOC" = 1 ]; then args+=(--timestamp=none); else args+=(--timestamp); fi
+    [ $# -ge 2 ] && args+=(--entitlements "$2")
+    codesign "${args[@]}" "$1" || die "signature refused: $1"
+}
+step "Signature"
+sign "$BRIDGE_BIN"
+sign "$APP" "$ENTITLEMENTS"
+codesign --verify --strict --deep "$APP" || die "signature verification: OpenPreamp.app"
+ENT=$(codesign -d --entitlements - "$APP" 2>&1)
+grep -q "com.apple.security.device.audio-input" <<< "$ENT" || die "the app lost its audio-input entitlement at signing"
+echo "  signatures verified"
+
+# --- 5. component package ----------------------------------------------------------
+step "Package ($VERSION)"
+plist="$PKGS/app.plist"
+pkgbuild --analyze --root "$STAGE/app" "$plist" >/dev/null || die "pkgbuild --analyze"
+# BundleIsRelocatable NO: otherwise the Installer finds a same-id bundle elsewhere (a dev copy) and
+# updates THAT instead of installing into /Applications.
+i=0
+while plutil -extract "$i" xml1 -o /dev/null "$plist" 2>/dev/null; do
+    plutil -replace "$i.BundleIsRelocatable" -bool NO "$plist" || die "component plist"
+    i=$((i + 1))
+done
+[ "$i" -gt 0 ] || die "pkgbuild found no bundle"
+pkgbuild --root "$STAGE/app" --component-plist "$plist" --identifier "$PKG_ID.app" --version "$VERSION" \
+         --install-location /Applications "$PKGS/app.pkg" >/dev/null || die "pkgbuild"
+echo "  app.pkg -> /Applications"
+
+# --- 6. distribution.xml + resources -----------------------------------------------
+NL=$'\n'
+OUTLINE="        <line choice=\"app\"/>$NL"
+CHOICES="    <choice id=\"app\" title=\"CHOICE_APP_TITLE\" description=\"CHOICE_APP_DESC\">$NL        <pkg-ref id=\"$PKG_ID.app\"/>$NL    </choice>$NL"
+PKGREFS="    <pkg-ref id=\"$PKG_ID.app\" version=\"$VERSION\" onConclusion=\"none\">app.pkg</pkg-ref>$NL"
+DIST=$(cat "$INSTALLER_RES/distribution.xml.in") || die "distribution.xml.in not found"
+DIST="${DIST//@OUTLINE@/$OUTLINE}"
+DIST="${DIST//@CHOICES@/$CHOICES}"
+DIST="${DIST//@PKGREFS@/$PKGREFS}"
+printf '%s\n' "$DIST" > "$PKGS/distribution.xml"
+RESD="$PKGS/resources"
+mkdir -p "$RESD" || die "cannot create $RESD"
+for lang in en fr; do
+    ditto "$INSTALLER_RES/$lang.lproj" "$RESD/$lang.lproj" || die "resources $lang"
+    cp "$REPO/LICENSE" "$RESD/$lang.lproj/license.txt" || die "LICENSE"   # a COPY, not a second text
+done
+
+# --- 7. the product ----------------------------------------------------------------
+PKG="$OUT/OpenPreamp-$VERSION.pkg"
+step "Product: $PKG"
+SIGN_ARGS=()
+[ -n "$SIGN_PKG" ] && SIGN_ARGS=(--sign "$SIGN_PKG" --timestamp)
+productbuild --distribution "$PKGS/distribution.xml" --resources "$RESD" \
+             --package-path "$PKGS" ${SIGN_ARGS[@]+"${SIGN_ARGS[@]}"} "$PKG" || die "productbuild"
+[ "$ADHOC" = 1 ] && echo "  (unsigned: ad-hoc mode)"
+
+# --- 8. notarization, staple, check -------------------------------------------------
+if [ "$NOTARIZE" = 1 ]; then
+    step "Notarization (seconds to minutes)"
+    LOG="$OUT/notary-log.json"
+    rm -f "$LOG"
+    # --timeout: a stalled notary service must not hold a macOS runner (10× minutes) for hours.
+    RESULT=$(xcrun notarytool submit "$PKG" --keychain-profile "$NOTARY_PROFILE" --wait --timeout 45m --output-format json 2>&1)
+    SUBMIT_RC=$?
+    ID=$(plutil -extract id raw -o - - <<< "$RESULT" 2>/dev/null)
+    STATUS=$(plutil -extract status raw -o - - <<< "$RESULT" 2>/dev/null)
+    if [ -z "$ID" ]; then echo "$RESULT" >&2; die "notarytool submit: no submission id (code $SUBMIT_RC)"; fi
+    echo "  submission $ID: ${STATUS:-?}"
+    if [ "$SUBMIT_RC" != 0 ] || [ "$STATUS" != "Accepted" ]; then
+        xcrun notarytool log "$ID" --keychain-profile "$NOTARY_PROFILE" "$LOG" || echo "  (notarization log not retrieved)" >&2
+        [ -f "$LOG" ] && cat "$LOG" >&2
+        die "notarization refused (${STATUS:-?}, code $SUBMIT_RC). Log: $LOG"
+    fi
+    step "Staple"
+    xcrun stapler staple "$PKG" || die "stapler staple"
+    xcrun stapler validate "$PKG" || die "stapler validate"
+    spctl --assess --type install -vv "$PKG" || die "Gatekeeper refuses the package"
+else
+    echo; echo "  notarization skipped (--no-notarize)"
+fi
+
+# --- 9. cleanup ----------------------------------------------------------------------
+if [ "$KEEP_STAGE" = 0 ]; then
+    rm -rf "$STAGE"
+fi
+echo; echo "Ready: $PKG"
