@@ -45,7 +45,7 @@ Hardware (hardware/)
   KiCad symbol and footprint libraries referenced by the projects are KiCad's
   own (CC-BY-SA 4.0 with the KiCad exception) and are not copied here.
 
-Web UI (webapp/frontend, a separate repository)
+Web UI (webapp/frontend)
 
   Its npm dependencies keep their own licences (see its package.json and the
   licence files under node_modules at build time). The built bundle shipped in
@@ -55,6 +55,26 @@ Device (not in this repository)
 
   The appliance runs on the Bela platform's Debian image and Bela libraries,
   which are not part of this repository and keep their own terms.
+
+Cross-build sysroot (release asset crossbuild-sysroot-fb362a5, not in the tree)
+
+  tools/crossbuild/ downloads a tarball of the Bela-specific build inputs,
+  extracted from a device by tools/crossbuild/extract-sysroot.sh and published
+  as a release asset of this repository. It is redistributed unmodified:
+
+  Bela core — root/Bela/include, root/Bela/build (headers and prebuilt objects),
+  root/Bela/libraries/WSServer
+    Copyright Augmented Instruments Ltd and the Bela contributors.
+    GNU Lesser General Public License v3. Source: https://github.com/BelaPlatform/Bela
+
+  libevl and the EVL headers — usr/evl
+    Copyright Philippe Gerum and the EVL contributors. libevl: MIT License;
+    kernel UAPI headers: GPL-2.0 WITH Linux-syscall-note.
+    Source: https://source.denx.de/Xenomai/xenomai4/libevl
+
+  Seasocks — usr/local/include/seasocks, usr/local/lib/libseasocks.so*
+    Copyright Matt Godbolt and the Seasocks contributors. BSD 2-Clause License.
+    Source: https://github.com/mattgodbolt/seasocks
 
 Wire protocol
 
