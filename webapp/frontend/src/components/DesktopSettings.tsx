@@ -182,6 +182,13 @@ export function DesktopAbout() {
     return (
         <>
             <p className="px-2 py-1.5 text-sm">OpenPreamp {state.app.version}</p>
+            {state.app.updater && (
+                <div className="px-2 pb-1.5">
+                    <Button size="sm" variant="outline" onClick={() => sendToHost({op: 'update.check'})}>
+                        Check for updates
+                    </Button>
+                </div>
+            )}
             <p className="px-2 pb-3 text-xs text-muted-foreground whitespace-pre-line">{state.app.about}</p>
         </>
     );

@@ -87,6 +87,7 @@ jobs:
           -DIPLUG_DEPLOY_PLUGINS=OFF -DOPENPREAMP_ASIO=OFF
           -DNEXUS_BRIDGE_BINARY="$GITHUB_WORKSPACE/stage/nexus-bridge.exe"
           -DNEXUS_SPA_DIST="$GITHUB_WORKSPACE/stage/dist"
+          ${{ vars.OPENPREAMP_UPDATE_PUBKEY != '' && format('-DOPENPREAMP_UPDATER=ON -DOPENPREAMP_UPDATE_PUBKEY={0} -DOPENPREAMP_UPDATE_FEED_BASE=https://github.com/{1}/releases/latest/download', vars.OPENPREAMP_UPDATE_PUBKEY, github.repository) || '' }}
 
       - name: Build
         run: |
@@ -198,6 +199,31 @@ jobs:
         with:
           name: OpenPreamp-windows-setup-${{ github.sha }}
           path: dist
+      # The self-update feed (desktop/src/Updater.h): only when the repo has an update key (forks without one
+      # ship apps without the updater). The feed points at this tag's asset; "releases/latest/download/"
+      # serves it to the apps once the draft is PUBLISHED.
+      - uses: actions/checkout@v5
+        if: vars.OPENPREAMP_UPDATE_PUBKEY != ''
+        with:
+          persist-credentials: false
+          sparse-checkout: desktop/scripts
+          path: src   # not the workspace root: checkout would empty it, dist/ included
+      - uses: actions/setup-python@v5
+        if: vars.OPENPREAMP_UPDATE_PUBKEY != ''
+        with:
+          python-version: '3.x'
+      - name: Update feed
+        if: vars.OPENPREAMP_UPDATE_PUBKEY != ''
+        env:
+          OPENPREAMP_UPDATE_KEY: ${{ secrets.OPENPREAMP_UPDATE_KEY }}
+          OPENPREAMP_UPDATE_PUBKEY: ${{ vars.OPENPREAMP_UPDATE_PUBKEY }}
+        run: |
+          set -euo pipefail
+          pip install --quiet cryptography
+          F=$(ls dist/OpenPreamp-*-setup.exe)
+          python3 src/desktop/scripts/appcast.py write --os windows --file "$F" --version "${GITHUB_REF_NAME#v}" \
+            --url "https://github.com/$GITHUB_REPOSITORY/releases/download/$GITHUB_REF_NAME/$(basename "$F")" \
+            --out dist/appcast-windows.xml
       - name: Draft release
         env:
           GH_TOKEN: ${{ github.token }}
@@ -206,8 +232,9 @@ jobs:
           set -euo pipefail
           EXE=$(ls dist/OpenPreamp-*-setup.exe)
           SYM=$(ls dist/OpenPreamp-*-windows-symbols.zip)
+          FEED=$(ls dist/appcast-windows.xml 2>/dev/null || true)
           if gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1; then
-            gh release upload "$GITHUB_REF_NAME" "$EXE" "$SYM" --clobber
+            gh release upload "$GITHUB_REF_NAME" "$EXE" "$SYM" $FEED --clobber
           else
-            gh release create "$GITHUB_REF_NAME" "$EXE" "$SYM" --draft --title "OpenPreamp $GITHUB_REF_NAME" --generate-notes
+            gh release create "$GITHUB_REF_NAME" "$EXE" "$SYM" $FEED --draft --title "OpenPreamp $GITHUB_REF_NAME" --generate-notes
           fi

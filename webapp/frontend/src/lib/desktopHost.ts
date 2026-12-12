@@ -13,7 +13,7 @@
  */
 import {useSyncExternalStore} from 'react';
 
-export const DESKTOP_HOST_VERSION = 1;
+export const DESKTOP_HOST_VERSION = 2; // 2: update.check + app.updater
 export const HOST_EVENT = 'openpreamp-host';
 
 export type AudioChoice = {
@@ -42,7 +42,7 @@ export type HostState = {
     };
     network: {exposed: boolean; busy: boolean; urls: string[]};
     settings: {confirmQuit: boolean};
-    app: {version: string; about: string};
+    app: {version: string; about: string; updater: boolean};
 };
 
 export type HostDevices = {
@@ -62,7 +62,8 @@ export type HostMessage =
     | {op: 'network.set'; open: boolean}
     | {op: 'settings.set'; confirmQuit: boolean}
     | {op: 'openExternal'; url: string}
-    | {op: 'quit'};
+    | {op: 'quit'}
+    | {op: 'update.check'};
 
 type HostWindow = {IPlugSendMsg?: (m: unknown) => void};
 

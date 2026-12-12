@@ -12,7 +12,7 @@
 # Bela project globs native-preamp/*.cpp, so a second main() under native-preamp/ would break it.
 
 cmake_minimum_required(VERSION 3.22)
-project(OpenPreamp VERSION 0.1.0 LANGUAGES C CXX)
+project(OpenPreamp VERSION 0.1.1 LANGUAGES C CXX)
 
 # ONE version, five copies (review 2026-10-28): config.h (PLUG_VERSION_STR + PLUG_VERSION_HEX, the
 # Windows installer's name and the About box), this project(), the Info.plist (the .pkg's name) and
@@ -264,6 +264,59 @@ if(NEXUS_SPA_DIST)
         COMMAND ${CMAKE_COMMAND} -E rm -rf "${OP_BUNDLED_DIR}/dist"
         COMMAND ${CMAKE_COMMAND} -E copy_directory "${NEXUS_SPA_DIST}" "${OP_BUNDLED_DIR}/dist"
         COMMENT "staging SPA dist/ into the bundled layout" VERBATIM)
+endif()
+
+# ── Self-update: Sparkle 2 (macOS) / WinSparkle (Windows), src/Updater.h ──────────────────────────
+# OFF by default: dev builds stay offline and the stub answers "no updater". CI release builds turn it on
+# with the repo variable OPENPREAMP_UPDATE_PUBKEY (the public half of the key desktop/scripts/appcast.py
+# signs with). The libraries are fetched as their official binary releases, pinned by SHA-256.
+option(OPENPREAMP_UPDATER "Compile the self-update in (downloads Sparkle / WinSparkle at configure)" OFF)
+set(OPENPREAMP_UPDATE_PUBKEY "" CACHE STRING "Ed25519 public key (base64) the updates are signed with")
+set(OPENPREAMP_UPDATE_FEED_BASE "https://github.com/LeoFabre/OpenPreamp/releases/latest/download"
+    CACHE STRING "Where appcast-macos.xml / appcast-windows.xml are served")
+if(OPENPREAMP_UPDATER AND (APPLE OR WIN32))
+    if(NOT OPENPREAMP_UPDATE_PUBKEY MATCHES "^[A-Za-z0-9+/]+=*$")
+        message(FATAL_ERROR "OPENPREAMP_UPDATER=ON needs -DOPENPREAMP_UPDATE_PUBKEY=<base64 Ed25519 public key>")
+    endif()
+    include(FetchContent)
+    if(APPLE)
+        FetchContent_Declare(sparkle
+            URL https://github.com/sparkle-project/Sparkle/releases/download/2.10.1/Sparkle-2.10.1.tar.xz
+            URL_HASH SHA256=1a856d2a9edb8e628de88121d7be04cf0e2167f8641650b78fca00b14244cf27)
+        FetchContent_MakeAvailable(sparkle)
+        target_sources(OpenPreamp-app PRIVATE src/Updater_mac.mm)
+        set_source_files_properties(src/Updater_mac.mm PROPERTIES COMPILE_OPTIONS "-fobjc-arc;-F${sparkle_SOURCE_DIR}")
+        target_link_options(OpenPreamp-app PRIVATE "-F${sparkle_SOURCE_DIR}" "-Wl,-rpath,@executable_path/../Frameworks")
+        target_link_libraries(OpenPreamp-app PRIVATE "-framework Sparkle")
+        set(op_contents "$<TARGET_BUNDLE_CONTENT_DIR:OpenPreamp-app>")
+        # ditto, not copy_directory: a framework is made of symlinks, and a copy that follows them breaks it.
+        add_custom_command(TARGET OpenPreamp-app POST_BUILD
+            COMMAND rm -rf "${op_contents}/Frameworks/Sparkle.framework"
+            COMMAND ditto "${sparkle_SOURCE_DIR}/Sparkle.framework" "${op_contents}/Frameworks/Sparkle.framework"
+            COMMAND plutil -replace SUFeedURL -string "${OPENPREAMP_UPDATE_FEED_BASE}/appcast-macos.xml" "${op_contents}/Info.plist"
+            COMMAND plutil -replace SUPublicEDKey -string "${OPENPREAMP_UPDATE_PUBKEY}" "${op_contents}/Info.plist"
+            COMMENT "embedding Sparkle.framework + feed and key" VERBATIM)
+    else()
+        FetchContent_Declare(winsparkle
+            URL https://github.com/vslavik/winsparkle/releases/download/v0.9.4/WinSparkle-0.9.4.zip
+            URL_HASH SHA256=6037df37fc263bd1650a1c4949681a9d40ffe991d01f35892a406cb5d103c976)
+        FetchContent_MakeAvailable(winsparkle)
+        set(ws "${winsparkle_SOURCE_DIR}/WinSparkle-0.9.4")   # the zip also holds __MACOSX/, so its top folder is not stripped
+        target_sources(OpenPreamp-app PRIVATE src/Updater_win.cpp)
+        target_include_directories(OpenPreamp-app PRIVATE "${ws}/include")
+        target_link_libraries(OpenPreamp-app PRIVATE "${ws}/x64/Release/WinSparkle.lib")
+        target_compile_definitions(OpenPreamp-app PRIVATE
+            "OPENPREAMP_UPDATE_FEED=\"${OPENPREAMP_UPDATE_FEED_BASE}/appcast-windows.xml\""
+            "OPENPREAMP_UPDATE_PUBKEY=\"${OPENPREAMP_UPDATE_PUBKEY}\""
+            "OPENPREAMP_VERSION=\"${PROJECT_VERSION}\"")
+        add_custom_command(TARGET OpenPreamp-app POST_BUILD
+            COMMAND ${CMAKE_COMMAND} -E copy_if_different "${ws}/x64/Release/WinSparkle.dll"
+                    "$<TARGET_FILE_DIR:OpenPreamp-app>/"
+            COMMENT "staging WinSparkle.dll beside the exe" VERBATIM)
+    endif()
+    message(STATUS "OpenPreamp: self-update ON, feed ${OPENPREAMP_UPDATE_FEED_BASE}")
+else()
+    target_sources(OpenPreamp-app PRIVATE src/Updater_stub.cpp)
 endif()
 
 # ── macOS dev signature ────────────────────────────────────────────────────────────────────────────

@@ -80,6 +80,10 @@ Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{
 [Files]
 Source: "{#Products}\OpenPreamp.exe"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#Products}\nexus-bridge.exe"; DestDir: "{app}"; Flags: ignoreversion
+#if FileExists(AddBackslash(Products) + "WinSparkle.dll")
+; The self-update (desktop/src/Updater.h), present when the app was built with OPENPREAMP_UPDATER=ON.
+Source: "{#Products}\WinSparkle.dll"; DestDir: "{app}"; Flags: ignoreversion
+#endif
 Source: "{#Products}\dist\*"; DestDir: "{app}\dist"; Flags: ignoreversion recursesubdirs createallsubdirs
 ; The licence text and the third-party notices travel with every copy (PolyForm Shield "Notices";
 ; zlib clause 2 for the altered iPlug2 files; the ASIO mention once -DOPENPREAMP_ASIO=ON — D8 §3.1.b).
@@ -94,6 +98,8 @@ Name: "{autodesktop}\OpenPreamp"; Filename: "{app}\OpenPreamp.exe"; Tasks: deskt
 [Run]
 Filename: "{tmp}\MicrosoftEdgeWebview2Setup.exe"; Parameters: "/silent /install"; StatusMsg: "Installing the Microsoft Edge WebView2 Runtime..."; Check: not WebView2Installed
 Filename: "{app}\OpenPreamp.exe"; Description: "{cm:LaunchProgram,OpenPreamp}"; Flags: nowait postinstall skipifsilent
+; A self-update runs this installer with /SILENT /UPDATE=1 (desktop/scripts/appcast.py): reopen the app it closed.
+Filename: "{app}\OpenPreamp.exe"; Flags: nowait; Check: IsSelfUpdate
 
 [Code]
 // The WebView2 runtime is there when either registration has a version above 0.0.0.0 (Microsoft's
@@ -109,4 +115,9 @@ function WebView2Installed: Boolean;
 begin
   Result := WebView2Version(HKLM32, 'SOFTWARE\Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}')
          or WebView2Version(HKCU, 'Software\Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}');
+end;
+
+function IsSelfUpdate: Boolean;
+begin
+  Result := WizardSilent and (ExpandConstant('{param:UPDATE|0}') = '1');
 end;

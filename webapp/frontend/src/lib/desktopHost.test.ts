@@ -23,7 +23,7 @@ const state = (audio: Partial<HostState['audio']>): HostState => ({
         bufferFrames: 256, inputs: 2, outputs: 2, xruns: 0, ...audio},
     network: {exposed: false, busy: false, urls: ['http://127.0.0.1:8088/']},
     settings: {confirmQuit: true},
-    app: {version: '1.0.0', about: ''},
+    app: {version: '1.0.0', about: '', updater: false},
 });
 
 // The status line.
