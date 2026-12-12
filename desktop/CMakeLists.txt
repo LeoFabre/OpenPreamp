@@ -12,7 +12,7 @@
 # Bela project globs native-preamp/*.cpp, so a second main() under native-preamp/ would break it.
 
 cmake_minimum_required(VERSION 3.22)
-project(OpenPreamp VERSION 0.1.1 LANGUAGES C CXX)
+project(OpenPreamp VERSION 0.1.2 LANGUAGES C CXX)
 
 # ONE version, five copies (review 2026-10-28): config.h (PLUG_VERSION_STR + PLUG_VERSION_HEX, the
 # Windows installer's name and the About box), this project(), the Info.plist (the .pkg's name) and
