@@ -301,15 +301,16 @@ if(OPENPREAMP_UPDATER AND (APPLE OR WIN32))
             URL https://github.com/vslavik/winsparkle/releases/download/v0.9.4/WinSparkle-0.9.4.zip
             URL_HASH SHA256=6037df37fc263bd1650a1c4949681a9d40ffe991d01f35892a406cb5d103c976)
         FetchContent_MakeAvailable(winsparkle)
+        set(ws "${winsparkle_SOURCE_DIR}/WinSparkle-0.9.4")   # the zip also holds __MACOSX/, so its top folder is not stripped
         target_sources(OpenPreamp-app PRIVATE src/Updater_win.cpp)
-        target_include_directories(OpenPreamp-app PRIVATE "${winsparkle_SOURCE_DIR}/include")
-        target_link_libraries(OpenPreamp-app PRIVATE "${winsparkle_SOURCE_DIR}/x64/Release/WinSparkle.lib")
+        target_include_directories(OpenPreamp-app PRIVATE "${ws}/include")
+        target_link_libraries(OpenPreamp-app PRIVATE "${ws}/x64/Release/WinSparkle.lib")
         target_compile_definitions(OpenPreamp-app PRIVATE
             "OPENPREAMP_UPDATE_FEED=\"${OPENPREAMP_UPDATE_FEED_BASE}/appcast-windows.xml\""
             "OPENPREAMP_UPDATE_PUBKEY=\"${OPENPREAMP_UPDATE_PUBKEY}\""
             "OPENPREAMP_VERSION=\"${PROJECT_VERSION}\"")
         add_custom_command(TARGET OpenPreamp-app POST_BUILD
-            COMMAND ${CMAKE_COMMAND} -E copy_if_different "${winsparkle_SOURCE_DIR}/x64/Release/WinSparkle.dll"
+            COMMAND ${CMAKE_COMMAND} -E copy_if_different "${ws}/x64/Release/WinSparkle.dll"
                     "$<TARGET_FILE_DIR:OpenPreamp-app>/"
             COMMENT "staging WinSparkle.dll beside the exe" VERBATIM)
     endif()
