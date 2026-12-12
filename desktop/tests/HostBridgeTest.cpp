@@ -31,6 +31,7 @@ int main()
     check ("hello", p (R"({"op":"hello"})").op == Op::Hello);
     check ("retry", p (R"({"op":"retry"})").op == Op::Retry);
     check ("quit", p (R"({"op":"quit"})").op == Op::Quit);
+    check ("update.check", p (R"({"op":"update.check"})").op == Op::UpdateCheck);
     check ("audio.list, no api", p (R"({"op":"audio.list"})").op == Op::AudioList);
     check ("audio.list, api", p (R"({"op":"audio.list","api":"core"})").api == "core");
     check ("audio.list, bad api", p (R"({"op":"audio.list","api":7})").op == Op::Invalid);

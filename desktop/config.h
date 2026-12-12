@@ -8,8 +8,8 @@
 
 #define PLUG_NAME           "OpenPreamp"
 #define PLUG_MFR            "OpenPreamp"
-#define PLUG_VERSION_HEX    0x00000100
-#define PLUG_VERSION_STR    "0.1.0"
+#define PLUG_VERSION_HEX    0x00000101
+#define PLUG_VERSION_STR    "0.1.1"
 #define PLUG_UNIQUE_ID      'OpPa'
 #define PLUG_MFR_ID         'OpPr'
 #define PLUG_URL_STR        "https://github.com/LeoFabre/OpenPreamp"

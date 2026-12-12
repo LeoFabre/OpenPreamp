@@ -9,6 +9,7 @@
 #include "AppHooks.h"
 #include "WebPages.h"
 #include "HostBridgeProtocol.h"
+#include "Updater.h"
 
 #include "IPlug_include_in_plug_src.h"   // MakePlug() for the APP target
 #include "resource.h"                    // ID_QUIT
@@ -95,6 +96,7 @@ void OpenPreampApp::shutdownNow()
     if (shutDown_) return;
     shutDown_ = true;
     quitting_.store (true);
+    nxdesk::updater::stop();
     if (restartThread_.joinable()) restartThread_.join();
     if (audioThread_.joinable())   audioThread_.join();   // an open still waiting on the OS ends first
     bridge_.stop();
@@ -347,6 +349,9 @@ void OpenPreampApp::OnMessageFromWebView (const char* jsonStr)
         case hb::Op::Quit:
             nxdesk::platform::requestClose (parentWindow());   // the close button's path, confirmation included
             break;
+        case hb::Op::UpdateCheck:
+            nxdesk::updater::checkNow();
+            break;
         case hb::Op::Unknown:
             log ("OpenPreamp: unknown WebView message op '" + rq.name + "'");
             break;
@@ -391,6 +396,7 @@ void OpenPreampApp::pushHostState (bool force)
     st.urls           = urls_;
     st.confirmQuit    = settings_.confirmQuit;
     st.appVersion     = PLUG_VERSION_STR;
+    st.updater        = nxdesk::updater::available();
     st.about          = kCaveat;
     const std::string js = hb::dispatchScript (hb::stateJson (st));
     if (! force && js == lastHostState_) return;
@@ -452,6 +458,19 @@ void OpenPreampApp::setupLifecycle()
     });
    #ifdef __APPLE__
     nxdesk::platform::onDockReopen ([this] { nxdesk::platform::restoreWindow (parentWindow()); });
+    // Sparkle calls this on the main thread right before it terminates the app itself.
+    nxdesk::updater::start ([this] { log ("OpenPreamp: quitting to install an update"); quitConfirmed_ = true; });
+   #else
+    // WinSparkle calls this on its own thread once the installer is running: quit, without asking.
+    nxdesk::updater::start ([this]
+    {
+        post ([this]
+        {
+            log ("OpenPreamp: quitting to install an update");
+            quitConfirmed_ = true;
+            nxdesk::platform::requestClose (parentWindow());
+        });
+    });
    #endif
 }
 

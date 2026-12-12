@@ -17,6 +17,7 @@
 //     settings.set  {confirmQuit}
 //     openExternal  {url}                    http(s) only, to the system browser
 //     quit                                   the same confirmation as the close button
+//     update.check                           "Check for updates" (state.app.updater says it exists)
 //     retry                                  the local start page's button (the only op it may send)
 //
 //   host -> SPA   window event 'openpreamp-host', detail {op:'state'|'devices', version, ...}
@@ -34,13 +35,13 @@ namespace nxdesk::hostbridge
 {
 using json = nlohmann::json;
 
-constexpr int kVersion = 1;
+constexpr int kVersion = 2;   // 2: update.check + app.updater
 constexpr const char* kEvent = "openpreamp-host";
 
 inline const std::vector<unsigned>& sampleRates()  { static const std::vector<unsigned> v { 44100u, 48000u }; return v; }
 inline const std::vector<unsigned>& bufferSizes()  { static const std::vector<unsigned> v { 64u, 128u, 256u, 512u, 1024u }; return v; }
 
-enum class Op { Invalid, Unknown, Hello, Retry, AudioList, AudioSet, NetworkSet, SettingsSet, OpenExternal, Quit };
+enum class Op { Invalid, Unknown, Hello, Retry, AudioList, AudioSet, NetworkSet, SettingsSet, OpenExternal, Quit, UpdateCheck };
 
 struct Request
 {
@@ -104,6 +105,7 @@ inline Request parse (const json& j)
     if (r.name == "hello")  { r.op = Op::Hello; return r; }
     if (r.name == "retry")  { r.op = Op::Retry; return r; }
     if (r.name == "quit")   { r.op = Op::Quit;  return r; }
+    if (r.name == "update.check") { r.op = Op::UpdateCheck; return r; }
     if (r.name == "audio.list")
     {
         r.op = Op::AudioList;
@@ -167,6 +169,7 @@ struct State
     std::vector<std::string> urls;                  // [0] = this computer, then the network addresses
     bool                     confirmQuit = true;
     std::string              appVersion;
+    bool                     updater = false;       // the self-update is compiled in and running
     std::string              about;                 // the desktop-vs-appliance caveat (story 7.1 AC9)
 };
 
@@ -187,7 +190,7 @@ inline json stateJson (const State& s)
                      { "inputs", a.inputs }, { "outputs", a.outputs }, { "xruns", a.xruns } } },
         { "network", { { "exposed", s.networkExposed }, { "busy", s.networkBusy }, { "urls", s.urls } } },
         { "settings", { { "confirmQuit", s.confirmQuit } } },
-        { "app", { { "version", s.appVersion }, { "about", s.about } } },
+        { "app", { { "version", s.appVersion }, { "about", s.about }, { "updater", s.updater } } },
     };
 }
 

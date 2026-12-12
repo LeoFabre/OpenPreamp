@@ -99,7 +99,10 @@ if [ -z "$PRODUCTS" ]; then
     # the build never re-creates it (CI run 40622969078 staged an app without Info.plist).
     rm -rf "$BUILD"/out/OpenPreamp.app
     cmake -S "$ROOT" -B "$BUILD" -G Ninja -DCMAKE_BUILD_TYPE=Release -DIPLUG_DEPLOY_PLUGINS=OFF \
-          -DOPENPREAMP_BUILD_TESTS=ON -DNEXUS_BRIDGE_BINARY="$BRIDGE" -DNEXUS_SPA_DIST="$SPA" > "$OUT/cmake.log" 2>&1 \
+          -DOPENPREAMP_BUILD_TESTS=ON -DNEXUS_BRIDGE_BINARY="$BRIDGE" -DNEXUS_SPA_DIST="$SPA" \
+          ${OPENPREAMP_UPDATE_PUBKEY:+-DOPENPREAMP_UPDATER=ON -DOPENPREAMP_UPDATE_PUBKEY="$OPENPREAMP_UPDATE_PUBKEY"} \
+          ${OPENPREAMP_UPDATE_FEED_BASE:+-DOPENPREAMP_UPDATE_FEED_BASE="$OPENPREAMP_UPDATE_FEED_BASE"} \
+          > "$OUT/cmake.log" 2>&1 \
         || { tail -25 "$OUT/cmake.log" >&2; die "CMake configure refused (log: $OUT/cmake.log)"; }
     cmake --build "$BUILD" -j "$(sysctl -n hw.ncpu)" > "$OUT/build.log" 2>&1 \
         || { tail -25 "$OUT/build.log" >&2; die "build failed (log: $OUT/build.log)"; }
@@ -179,6 +182,21 @@ sign() {
 }
 step "Signature"
 sign "$BRIDGE_BIN"
+# The self-update (OPENPREAMP_UPDATE_PUBKEY set): Sparkle's helpers are signed inside out, as Sparkle documents
+# for a Developer ID app; the Downloader keeps its own entitlements.
+SPARKLE="$APP/Contents/Frameworks/Sparkle.framework"
+if [ -d "$SPARKLE" ]; then
+    sign "$SPARKLE/Versions/B/XPCServices/Installer.xpc"
+    codesign --force --options runtime --preserve-metadata=entitlements -s "$SIGN_APP" \
+        $([ "$ADHOC" = 1 ] && echo --timestamp=none || echo --timestamp) \
+        "$SPARKLE/Versions/B/XPCServices/Downloader.xpc" || die "signature refused: Downloader.xpc"
+    sign "$SPARKLE/Versions/B/Autoupdate"
+    sign "$SPARKLE/Versions/B/Updater.app"
+    sign "$SPARKLE"
+    plutil -extract SUPublicEDKey raw -o - "$APP/Contents/Info.plist" >/dev/null 2>&1 \
+        || die "Sparkle is embedded but Info.plist has no SUPublicEDKey"
+    echo "  self-update: Sparkle signed"
+fi
 sign "$APP" "$ENTITLEMENTS"
 codesign --verify --strict --deep "$APP" || die "signature verification: OpenPreamp.app"
 ENT=$(codesign -d --entitlements - "$APP" 2>&1)

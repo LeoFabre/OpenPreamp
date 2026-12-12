@@ -148,6 +148,16 @@ attach their installer and the debug symbols to one **draft** release, and only 
 variable `DESKTOP_PUBLISH_ENABLED` is `true` — the gate that keeps story 7.5's bridge-exposure
 work from shipping before it is done.
 
+**Self-update** (`src/Updater.h`: Sparkle 2 on macOS, WinSparkle on Windows, Settings › About › "Check for
+updates"). Compiled in only when the repo variable `OPENPREAMP_UPDATE_PUBKEY` is set (dev builds and forks
+without it get the stub). Each tag's release job signs the `.pkg` / `setup.exe` with the secret
+`OPENPREAMP_UPDATE_KEY` (Ed25519, `desktop/scripts/appcast.py`) and attaches `appcast-macos.xml` /
+`appcast-windows.xml`; the apps read `releases/latest/download/appcast-*.xml`, so **publishing the draft is
+what ships the update**. The private key lives in the secret and in Bitwarden only: lose it and the
+installed apps can never be updated again (a new key needs a manual reinstall). The first automatic check
+asks the user first (both libraries' default). Windows updates rerun the installer with
+`/SILENT /UPDATE=1`, which reopens the app.
+
 To reproduce the macOS package locally (same inputs as CI):
 
 ```sh
